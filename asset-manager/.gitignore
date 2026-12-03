@@ -1,0 +1,14 @@
+/node_modules
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env*.local
+
+# SQLite database, uploads and any real inventory spreadsheets.
+# The real workbook contains staff names: never commit it.
+/data/
+*.xlsx
+*.xls

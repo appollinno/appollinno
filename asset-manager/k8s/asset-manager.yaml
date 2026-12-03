@@ -1,0 +1,102 @@
+# Single-replica deployment: SQLite lives on a ReadWriteOnce volume, so do not
+# scale beyond 1 replica (move to Postgres first). Works on K3s, AKS and EKS.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: asset-manager
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: asset-manager-admin
+  namespace: asset-manager
+type: Opaque
+stringData:
+  ADMIN_EMAIL: admin@example.org
+  ADMIN_PASSWORD: change-me-before-applying # or: kubectl create secret generic ...
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: asset-data
+  namespace: asset-manager
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: asset-manager
+  namespace: asset-manager
+  labels: { app: asset-manager }
+spec:
+  replicas: 1
+  strategy: { type: Recreate } # RWO volume + SQLite: never run two pods at once
+  selector:
+    matchLabels: { app: asset-manager }
+  template:
+    metadata:
+      labels: { app: asset-manager }
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        fsGroup: 1001
+      containers:
+        - name: app
+          image: ghcr.io/OWNER/ict-asset-manager:latest # set by CI / kustomize
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - secretRef: { name: asset-manager-admin }
+          env:
+            - { name: SEED_DEMO, value: "false" }
+            - { name: COOKIE_SECURE, value: "true" }
+          volumeMounts:
+            - { name: data, mountPath: /data }
+          readinessProbe:
+            httpGet: { path: /healthz, port: 3000 }
+            initialDelaySeconds: 5
+          livenessProbe:
+            httpGet: { path: /healthz, port: 3000 }
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests: { cpu: 100m, memory: 192Mi }
+            limits: { cpu: "1", memory: 512Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            capabilities: { drop: ["ALL"] }
+      volumes:
+        - name: data
+          persistentVolumeClaim: { claimName: asset-data }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: asset-manager
+  namespace: asset-manager
+spec:
+  selector: { app: asset-manager }
+  ports:
+    - port: 80
+      targetPort: 3000
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: asset-manager
+  namespace: asset-manager
+spec:
+  rules:
+    - host: assets.example.org
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: { name: asset-manager, port: { number: 80 } }

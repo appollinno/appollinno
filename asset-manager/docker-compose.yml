@@ -1,0 +1,21 @@
+services:
+  asset-manager:
+    build: .
+    image: ict-asset-manager:latest
+    container_name: ict-asset-manager
+    ports:
+      - "3000:3000"
+    environment:
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@example.org}
+      # Set ADMIN_PASSWORD in a .env file (never commit it). If unset, a random
+      # password is generated and printed once in `docker compose logs`.
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      # Set to "true" when served over HTTPS (behind a reverse proxy/ingress).
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+    volumes:
+      - asset-data:/data
+    restart: unless-stopped
+
+volumes:
+  asset-data:

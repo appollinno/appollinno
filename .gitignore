@@ -49,3 +49,5 @@ next-env.d.ts
 .claude-flow/logs/
 .claude-flow/sessions/
 .swarm/
+.claude-flow/mods/session.json
+.claude-flow/protector-mod/

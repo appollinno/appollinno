@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+/*
+  Mr. Faife — brand tokens.
+
+  Colours sampled from the restaurant's existing site, then adjusted only
+  where the original failed WCAG. Contrast ratios below were computed with
+  the WCAG 2 formula, not estimated:
+
+    ink   on bone  16.88:1
+    bone  on ink   16.88:1
+    ember on ink    6.72:1  (AA text)
+    ember on bone   2.51:1  -> FAILS. Never use --ember for text on light;
+                               use --ember-ink (5.32:1) instead.
+    muted on bone   6.37:1
+    muted on ink    9.22:1
+*/
+:root {
+  --ink: #0f1015;
+  --ink-soft: #191b22;
+  --ink-line: #2a2d36;
+
+  --bone: #f4f1ed;
+  --paper: #faf8f5;
+  --bone-line: #e2ddd5;
+
+  --ember: #ff6b3d;        /* graphics, borders, icons, text on dark */
+  --ember-ink: #b23a14;    /* ember as text on light surfaces */
+  --ember-glow: #ff8a5c;
+
+  --muted-on-bone: #5b5751;
+  --muted-on-ink: #b9b4ad;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-line: var(--ink-line);
+  --color-bone: var(--bone);
+  --color-paper: var(--paper);
+  --color-bone-line: var(--bone-line);
+  --color-ember: var(--ember);
+  --color-ember-ink: var(--ember-ink);
+  --color-ember-glow: var(--ember-glow);
+  --color-muted-bone: var(--muted-on-bone);
+  --color-muted-ink: var(--muted-on-ink);
+
+  --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-script: var(--font-script), cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* the sticky header must not cover anchored sections */
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background: var(--bone);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  /* Visible, high-contrast focus on both surfaces. */
+  :focus-visible {
+    outline: 3px solid var(--ember);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Respect the OS "reduce motion" setting. */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Paper-ish texture used by the original site, rebuilt as a gradient so it
+     costs no extra request. */
+  .bg-grain {
+    background-color: var(--bone);
+    background-image:
+      radial-gradient(circle at 20% 15%, rgba(0, 0, 0, 0.025) 0, transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(0, 0, 0, 0.02) 0, transparent 40%);
+  }
+
+  .rule-ember {
+    background: linear-gradient(90deg, var(--ember), transparent);
+  }
+}

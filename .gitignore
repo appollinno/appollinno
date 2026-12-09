@@ -51,3 +51,7 @@ next-env.d.ts
 .swarm/
 .claude-flow/mods/session.json
 .claude-flow/protector-mod/
+.claude-flow/policy/state.json
+.claude-flow/policy/ledger-anchors.json
+.claude-flow/cost/
+.claude-flow/system/

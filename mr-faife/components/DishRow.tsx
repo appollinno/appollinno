@@ -16,14 +16,17 @@ export function DishRow({ dish }: { dish: Dish }) {
       ) : null}
 
       <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h4 className="font-sans text-base font-semibold sm:text-lg">{dish.name}</h4>
+        {/* never wrap the price onto its own line: with a photo beside it the
+            row is narrow, and a dropped price breaks the column the eye reads
+            down. The name wraps instead. */}
+        <div className="flex items-baseline justify-between gap-x-3">
+          <h4 className="min-w-0 font-sans text-base font-semibold sm:text-lg">{dish.name}</h4>
           {/* dotted leader keeps the price readable at any width */}
           <span
             aria-hidden
             className="mx-2 hidden h-px flex-1 self-center border-b border-dotted border-bone-line sm:block"
           />
-          <p className="whitespace-nowrap font-sans text-base font-semibold text-ember-ink">
+          <p className="flex-none whitespace-nowrap font-sans text-base font-semibold text-ember-ink">
             {formatPrice(dish)}
           </p>
         </div>

@@ -41,3 +41,6 @@ next-env.d.ts
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Ruflo plugin runtime state (plugins loaded in-session keep writing this)
+.claude-flow/

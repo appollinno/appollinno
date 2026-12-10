@@ -12,14 +12,17 @@ export default function Home() {
       {/* ---------------------------------------------------------------- hero */}
       <section className="relative isolate flex min-h-[88vh] items-center justify-center overflow-hidden bg-ink text-bone">
         <Image
-          src="/img/fachada.webp"
-          alt={`Fachada do ${restaurant.legalName} em ${restaurant.address.district}, ${restaurant.address.city}`}
+          src="/img/hero-brasa.webp"
+          alt={`Carne na brasa no ${restaurant.legalName}, ${restaurant.address.district}, ${restaurant.address.city}`}
           fill
           priority
           sizes="100vw"
           className="-z-10 object-cover"
         />
-        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/75 via-ink/45 to-ink/90" />
+        {/* this frame is already dark above the grill, where the wordmark sits,
+            so the scrim only has to hold the lower half: a heavier one greys
+            the flames out and the warmth is the point. */}
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/70 via-ink/55 to-ink/92" />
 
         <div className="mx-auto max-w-3xl px-5 py-24 text-center sm:px-8">
           <h1 className="sr-only">
@@ -137,11 +140,14 @@ export default function Home() {
                     aria-hidden
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    className="object-cover opacity-55 transition-transform duration-500 group-hover:scale-105"
+                    className="object-cover opacity-45 transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-transparent" />
+                  {/* the blurb sits over a photograph, so the scrim has to be
+                      strong enough that the text never depends on which part
+                      of the image is behind it. */}
+                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/30" />
                   <h3 className="relative font-display text-2xl">{c.name}</h3>
-                  <p className="relative mt-2 text-sm leading-relaxed text-muted-ink">{c.blurb}</p>
+                  <p className="relative mt-2 text-sm leading-relaxed text-bone/80">{c.blurb}</p>
                 </Link>
               </li>
             ))}
@@ -156,11 +162,11 @@ export default function Home() {
                   aria-hidden
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  className="object-cover opacity-55 transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover opacity-45 transition-transform duration-500 group-hover:scale-105"
                 />
-                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-transparent" />
+                <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/30" />
                 <h3 className="relative font-display text-2xl">Bar</h3>
-                <p className="relative mt-2 text-sm leading-relaxed text-muted-ink">
+                <p className="relative mt-2 text-sm leading-relaxed text-bone/80">
                   Coquetelaria de assinatura, gin, whisky, vinhos e cervejas geladas.
                 </p>
               </Link>

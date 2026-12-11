@@ -7,6 +7,13 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
+    "grilling": {
+      "commit": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+      "computedHash": "d5a97de4772ce8bd340be2870235fe94a0c97ec19cfb33f1d9459d59a9dbbd40",
+      "skillPath": "skills/productivity/grilling/SKILL.md",
+      "source": "mattpocock/skills",
+      "sourceType": "github"
+    },
     "hyperframes": {
       "commit": "d636995979e48579efa37abd12d17ba44983722d",
       "computedHash": "d36e2c8b55e7f02cabcda89a380fc99e25d284bf194baa1659e91e5d9e721358",

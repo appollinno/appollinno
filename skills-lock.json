@@ -80,11 +80,43 @@
       "source": "Emmraan/agent-skills",
       "sourceType": "github"
     },
+    "chaos-engineer": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "71636bde71d2fdd7882f0ba19e27f242a655c3a86fee31f0d8c409d7b7dfbc3b",
+      "ref": "main",
+      "skillPath": "skills/devops-cloud/chaos-engineer/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "cloud": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "af2361797a2837e11e595086c8484ece5dba8f9e1bd8f63803a93f606c05239a",
+      "ref": "main",
+      "skillPath": "skills/devops-cloud/cloud/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "devops": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "e49ff8562ef7d92f5bc0b19d478ceb3b40c43931c39b69a2d1300d199fbc00e8",
+      "ref": "main",
+      "skillPath": "skills/devops-cloud/devops/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
     "dpdpa-compliance": {
       "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
       "computedHash": "db6e530def237eb4e2b4a3bd5ad7335f0d56739347aba62faceb6e0be6818db6",
       "ref": "main",
       "skillPath": "skills/backend-apis/dpdpa-compliance/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "embedded-systems": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "6c8400cae358ef9dda68e52a837680d28fae4e43a7c0d19bb3da3429db1799da",
+      "ref": "main",
+      "skillPath": "skills/devops-cloud/embedded-systems/SKILL.md",
       "source": "Emmraan/agent-skills",
       "sourceType": "github"
     },
@@ -268,6 +300,14 @@
       "source": "Emmraan/agent-skills",
       "sourceType": "github"
     },
+    "kubernetes-specialist": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "a65c3ba99403b22c6c4f7fcf7ae2dbc5cc408c16a8644336e0d8f08c19651502",
+      "ref": "main",
+      "skillPath": "skills/devops-cloud/kubernetes-specialist/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
     "lottie-animations": {
       "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
       "computedHash": "8367fe3048e4c8c9d3ef884398b8288c5601ed4b8f4bd3197ec11749b0654f3d",
@@ -304,6 +344,14 @@
       "computedHash": "67cc0b9c076bb829746cb58e589de193de03abd6d4087f006f215d331da8c4e1",
       "ref": "main",
       "skillPath": "skills/backend-apis/microservices-architect/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "monitoring": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "735c4c9d99964fec7683c2c28dd860460158a350f13d34811772af96fa8c9ab8",
+      "ref": "main",
+      "skillPath": "skills/devops-cloud/monitoring/SKILL.md",
       "source": "Emmraan/agent-skills",
       "sourceType": "github"
     },
@@ -409,6 +457,38 @@
       "source": "Emmraan/agent-skills",
       "sourceType": "github"
     },
+    "scalability": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "15fd4a8a112f3503ec24dc3ccb79cffcbe091c7a7191079051a0a4157dbba768",
+      "ref": "main",
+      "skillPath": "skills/devops-cloud/scalability/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "secure-code-guardian": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "251885ac3aeba83b6bc16512447a936a46bf248a50af650032a723bc20162258",
+      "ref": "main",
+      "skillPath": "skills/devops-cloud/secure-code-guardian/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "security": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "31b019f1e51ed19ea3f254cc755afd1ccfdfed400d23710aded773f0e493c6e6",
+      "ref": "main",
+      "skillPath": "skills/devops-cloud/security/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "security-baseline": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "543f378551c9dcd99200469e7aeed944ec6f56aacaeac127baeb13d2610c0a08",
+      "ref": "main",
+      "skillPath": "skills/devops-cloud/security-baseline/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
     "shadcn": {
       "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
       "computedHash": "2489a120bb9eea0410ac3e3a3780f92e0795ceb56e4bb21a792a683d6df7ac8a",
@@ -429,6 +509,14 @@
       "computedHash": "5c5c8e7e14f6b79a980a3445507aa52fe9640733a8753c39eb6a18540d8eedfd",
       "ref": "main",
       "skillPath": "skills/backend-apis/spring-boot-engineer/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "sre-engineer": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "7e2084b4e66f8001ef9da0fd6630a4b6b3f0d726cea6848dc484e17220cdec04",
+      "ref": "main",
+      "skillPath": "skills/devops-cloud/sre-engineer/SKILL.md",
       "source": "Emmraan/agent-skills",
       "sourceType": "github"
     },
@@ -463,6 +551,14 @@
       "source": "Emmraan/agent-skills",
       "sourceType": "github"
     },
+    "terraform-engineer": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "8b11151af2b8114efabbf7fe701df193e8e2f29580e71391200204b83cdb063c",
+      "ref": "main",
+      "skillPath": "skills/devops-cloud/terraform-engineer/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
     "threejs-webgl": {
       "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
       "computedHash": "392441769d350120d025968d3679559f330651e2439d7ef1c3bf89476aed3a80",
@@ -476,6 +572,14 @@
       "computedHash": "2c8a65eb213b6d8e298576f913160abea0ef4278c2aaf622a3cfc0a585a771c6",
       "ref": "main",
       "skillPath": "skills/frontend-ui/typescript/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "version-control": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "c706d711fe48da380e1e781aa44355e019b9e163a48aca69e459fb2fbb2d7afe",
+      "ref": "main",
+      "skillPath": "skills/devops-cloud/version-control/SKILL.md",
       "source": "Emmraan/agent-skills",
       "sourceType": "github"
     },

@@ -1,10 +1,242 @@
 {
   "skills": {
+    "aframe-webxr": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "1bf02d79fb72fd0948419b87b2805a9040ac76ce21227fcc0228d92ec56898dc",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/aframe-webxr/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "angular": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "b01f8d2dc516e550032fe6700352140f1a846c57478276d675ddc8153807898e",
+      "ref": "main",
+      "skillPath": "skills/frontend-ui/angular/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "animejs": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "7d427f8228f798d023c39a0f351cb1282608b1187b09642a071d53511546a299",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/animejs/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "api-design": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "f3fe556a5caf4f7784b2959c8c970c131aba39f370b333d39fe3618a48a3f130",
+      "ref": "main",
+      "skillPath": "skills/backend-apis/api-design/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "authentication": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "7371e1956c939b0ddc36f827dd82ca01a304a7f8411c0c1851c4d25cf6b3708d",
+      "ref": "main",
+      "skillPath": "skills/backend-apis/authentication/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "babylonjs-engine": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "98d2e955a8eb382a45de1380d049b38f13e66d92ca24c59443ce6a079e0715d4",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/babylonjs-engine/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "backend-core": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "57b70772dc9507643cff7f1c353dac89d5c8d62aae1f6416b22b6987ada4c368",
+      "ref": "main",
+      "skillPath": "skills/backend-apis/backend-core/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "backend-craft": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "472c2a13c7ea57841b9e52e2d07544edca88285448e39d48243a3549b6e1edd2",
+      "ref": "main",
+      "skillPath": "skills/backend-apis/backend-craft/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "barba-js": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "1cd121de917254d15c2d3c04c14d0f7fa67494e54b8001d992f870ff5fccf94b",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/barba-js/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "caching": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "a5b559950b32703fbfd815b08189e2aff87ae273bfa7f6d517435383c19b143d",
+      "ref": "main",
+      "skillPath": "skills/backend-apis/caching/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "dpdpa-compliance": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "db6e530def237eb4e2b4a3bd5ad7335f0d56739347aba62faceb6e0be6818db6",
+      "ref": "main",
+      "skillPath": "skills/backend-apis/dpdpa-compliance/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "express": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "704254d1eabb7bb17070581a94893baca0e7071efc1509535e33e2295518407e",
+      "ref": "main",
+      "skillPath": "skills/backend-apis/express/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "fastify": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "357b8eece4f4d38267378c3c20347c33003dc468f0501296a1486b7e1b961b84",
+      "ref": "main",
+      "skillPath": "skills/backend-apis/fastify/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
     "figma": {
       "commit": "d636995979e48579efa37abd12d17ba44983722d",
       "computedHash": "8b33ef0be9ae3900b94dc6ad05b592bb8be200b1ca2b70ae74b615945f4419b2",
       "skillPath": "skills/figma/SKILL.md",
       "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "file-storage": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "792c2745a4d6b8341161e5ecf418bb0ed465ed74d9a8d981bb2cf65de40139a7",
+      "ref": "main",
+      "skillPath": "skills/backend-apis/file-storage/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "flutter-expert": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "07b3e09bc76a63b4cabf83dcff97b0f964725bb39c8b1322ba0e9eb0a52800dd",
+      "ref": "main",
+      "skillPath": "skills/frontend-ui/flutter-expert/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "frontend-core": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "e9847bea1fdd625dde8a1faabbd5f5c2c85e61683c49dec025906e2d8dbc2639",
+      "ref": "main",
+      "skillPath": "skills/frontend-ui/frontend-core/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "frontend-craft": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "b1dff170bb1fb01c9ec3b3e1b8fa1704027bb3a3424385378b6e55dc83b671ce",
+      "ref": "main",
+      "skillPath": "skills/frontend-ui/frontend-craft/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "frontend-performance": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "9224a3e8573a8acf42c296880d4bafb3769acbcd029bbae012aae18a94d7c71d",
+      "ref": "main",
+      "skillPath": "skills/frontend-ui/frontend-performance/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "game-developer": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "a27ec6ccc46af817c965c6c0060a913d165aad8c53f4cf9220c5145fd1e975bf",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/game-developer/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "graphql-architect": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "9f7608f4542ac9ce4fde2b829a76a187eeca69aca4c1e3ea2db934364848e60d",
+      "ref": "main",
+      "skillPath": "skills/backend-apis/graphql-architect/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "gsap-core": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "bf376fcb0b6963a1430566a375f4c0545d0da4af6428235f9bba55c6c8159efd",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/gsap-core/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "gsap-frameworks": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "bb7ba7715396889b1e802aa40ee7aa3f5d0fff46ed30ef3bfbb62f6059bf1de0",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/gsap-frameworks/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "gsap-performance": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "3395984ecc170ed6a9f337ef89082c55338f8f0685a8b18cde3a48f9e2eae667",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/gsap-performance/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "gsap-plugins": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "78ddcac56cb7358d60f290e775854a73e0ec57612446acc9700bc9df05115b47",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/gsap-plugins/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "gsap-react": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "bf400ca037a90dc99d2237b24e385cb5394f872c29be69af7013cf1a7767741f",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/gsap-react/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "gsap-scrolltrigger": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "117fe3ba6e218a68ab112516d61e40b62e70333576399fa90e2f149db76b473b",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/gsap-scrolltrigger/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "gsap-timeline": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "ed995e31a85ad77eedcd6487f39025c5a85b220f1cbf6d0a2cb1599c55c9c360",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/gsap-timeline/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "gsap-utils": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "854ef99f0118bbdbdac5c7665fa53ec7033083837415c861f7cff20c230aaaff",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/gsap-utils/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "high-perf-browser": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "a6475e2acaa6bbcb0f44c2e5a3eb88d39c097d1a23514daf6c051f927ce6b155",
+      "ref": "main",
+      "skillPath": "skills/frontend-ui/high-perf-browser/SKILL.md",
+      "source": "Emmraan/agent-skills",
       "sourceType": "github"
     },
     "hyperframes": {
@@ -28,11 +260,131 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
+    "integrations": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "0384b6c1773afdb92e7d10f353ee2598696640bd7ed7a15ffe6d09f12456eac6",
+      "ref": "main",
+      "skillPath": "skills/backend-apis/integrations/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "lottie-animations": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "8367fe3048e4c8c9d3ef884398b8288c5601ed4b8f4bd3197ec11749b0654f3d",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/lottie-animations/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
     "media-use": {
       "commit": "d636995979e48579efa37abd12d17ba44983722d",
       "computedHash": "1103a9b4584e9255db11345555cbe3beb7b11d9be2f3cec529e0186451ff598d",
       "skillPath": "skills/media-use/SKILL.md",
       "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "messaging": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "b20141432c6b63c7743cdf116ffc50f97c1fe5459d23592abd3f2a051a393451",
+      "ref": "main",
+      "skillPath": "skills/backend-apis/messaging/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "microinteractions": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "b700f050fe93f71f4588d0a8ec9992c5d7476128b16fcd011268f884010d6292",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/microinteractions/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "microservices-architect": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "67cc0b9c076bb829746cb58e589de193de03abd6d4087f006f215d331da8c4e1",
+      "ref": "main",
+      "skillPath": "skills/backend-apis/microservices-architect/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "motion": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "9ab681385b962d198b91d55d82e37192c1343b4cae32397f940defd4df8c2882",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/motion/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "nestjs": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "5c92b0ac133b32347d43382bf6066b29802c807e90026fee943ac58dd05b93f6",
+      "ref": "main",
+      "skillPath": "skills/backend-apis/nestjs/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "nextjs": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "cc756c90cd7851fde2b1c12b7ff1822375596967287d2f5135f3ae627cf8ad86",
+      "ref": "main",
+      "skillPath": "skills/frontend-ui/nextjs/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "node": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "7f8bc2b841ae7f1176c06e8188510dacf73f1ee0efdcdcef902d987b5a16b2b2",
+      "ref": "main",
+      "skillPath": "skills/backend-apis/node/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "nuxt": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "d730512a8d2932412c9c572e9083ff39a8e8b064d577decdeee5b51aaf0dbcfe",
+      "ref": "main",
+      "skillPath": "skills/frontend-ui/nuxt/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "pixijs-2d": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "e059b26411662a99b42ed5681ff2facaba6560e466270cc1aeb2d1842f4e09ea",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/pixijs-2d/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "playcanvas-engine": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "5d9434e11881cb0bd2f828d17e09a4ff842bb5660fb1088d45fb142b7b8b421b",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/playcanvas-engine/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "react": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "4ea616ccbc071bc9845285b9105f6dddd1dc7c427643e0f9282ca444aea469cd",
+      "ref": "main",
+      "skillPath": "skills/frontend-ui/react/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "react-spring-physics": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "011197404011b37339ef35c021cd4e335a2713f9256769d9498e1503c275ba3d",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/react-spring-physics/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "react-three-fiber": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "a91350531f6b862b3db31bbd04586468e268499e559a258ff2d95b86623eb480",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/react-three-fiber/SKILL.md",
+      "source": "Emmraan/agent-skills",
       "sourceType": "github"
     },
     "remotion-to-hyperframes": {
@@ -49,6 +401,22 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
+    "salesforce-developer": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "357ac02f285570edae2a90fd76876c65b639e0b96148f4ed66c96e39c81d9f9a",
+      "ref": "main",
+      "skillPath": "skills/backend-apis/salesforce-developer/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "shadcn": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "2489a120bb9eea0410ac3e3a3780f92e0795ceb56e4bb21a792a683d6df7ac8a",
+      "ref": "main",
+      "skillPath": "skills/frontend-ui/shadcn/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
     "slideshow": {
       "commit": "d636995979e48579efa37abd12d17ba44983722d",
       "computedHash": "b0c3701a36602b39c169cbcbde5918e8c0f5dcadf93535d55f0578deb445f24d",
@@ -56,11 +424,99 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
+    "spring-boot-engineer": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "5c5c8e7e14f6b79a980a3445507aa52fe9640733a8753c39eb6a18540d8eedfd",
+      "ref": "main",
+      "skillPath": "skills/backend-apis/spring-boot-engineer/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "steve-jobs-design-review": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "f4ef378ab197156d6b9ecdd0d5a992dcf0711c31428c2ea777558fdff9a23187",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/steve-jobs-design-review/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
     "style-sampling": {
       "commit": "d636995979e48579efa37abd12d17ba44983722d",
       "computedHash": "2bfbe82c8a15f38ad5f9ce83d06f22e22aaedf3036100c6735aef25ea8e39663",
       "skillPath": "skills/style-sampling/SKILL.md",
       "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "svelte": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "e10b2f772ece489cc948a0a1823855455f916f2dd49149f070cf7f163d2f249e",
+      "ref": "main",
+      "skillPath": "skills/frontend-ui/svelte/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "tailwind-css": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "b51efb0968e872e2538c5239548946e823950fbe66a37f1f5ab05376eea931c3",
+      "ref": "main",
+      "skillPath": "skills/frontend-ui/tailwind-css/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "threejs-webgl": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "392441769d350120d025968d3679559f330651e2439d7ef1c3bf89476aed3a80",
+      "ref": "main",
+      "skillPath": "skills/animation-webgl/threejs-webgl/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "typescript": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "2c8a65eb213b6d8e298576f913160abea0ef4278c2aaf622a3cfc0a585a771c6",
+      "ref": "main",
+      "skillPath": "skills/frontend-ui/typescript/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "vite": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "ce9d965cab79b6524aaeb5a233d201f3b7d60a3f381783269db914cd5e39a5cb",
+      "ref": "main",
+      "skillPath": "skills/frontend-ui/vite/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "vue": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "2730b160daccee10ba2250fb97423bdb4f93acb99a6e61ad51492e2861968957",
+      "ref": "main",
+      "skillPath": "skills/frontend-ui/vue/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "vueuse": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "93e00f0c559f09829360a2d70f63be3cfebc32e9c49bed7478f4dd98d6875301",
+      "ref": "main",
+      "skillPath": "skills/frontend-ui/vueuse/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "webflow": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "e794aa45903e51919bb348e98b7aa151be74124ad6b19d570e23aeb8633fc6b1",
+      "ref": "main",
+      "skillPath": "skills/frontend-ui/webflow/SKILL.md",
+      "source": "Emmraan/agent-skills",
+      "sourceType": "github"
+    },
+    "websocket-engineer": {
+      "commit": "4c2ea06aa2aba5465a0f088228283f34fc9dae5b",
+      "computedHash": "973c088338a75d3cbf8b0789d6fa615994ee0e98ab6034ba230f82186da4551d",
+      "ref": "main",
+      "skillPath": "skills/backend-apis/websocket-engineer/SKILL.md",
+      "source": "Emmraan/agent-skills",
       "sourceType": "github"
     }
   },

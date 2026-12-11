@@ -1,5 +1,12 @@
 {
   "skills": {
+    "ai-ui-ux-motion-engine": {
+      "commit": "c656647a82617b06095a88d6928678d0252e1691",
+      "computedHash": "322607578426e55008ac9dfc21da75c77d779b48173adc12fe455ecb1800b94a",
+      "skillPath": "skills/ai-ui-ux-motion-engine/SKILL.md",
+      "source": "OpaceDigitalAgency/ai-ui-ux-motion-engine",
+      "sourceType": "github"
+    },
     "figma": {
       "commit": "d636995979e48579efa37abd12d17ba44983722d",
       "computedHash": "8b33ef0be9ae3900b94dc6ad05b592bb8be200b1ca2b70ae74b615945f4419b2",

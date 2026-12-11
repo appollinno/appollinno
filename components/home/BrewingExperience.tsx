@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
+import { DURATION, EASE_OUT, OFFSET, STAGGER, VIEWPORT } from "@/lib/motion";
 
 interface Step {
   title: string;
@@ -16,7 +17,7 @@ export function BrewingExperience({ steps }: { steps: Step[] }) {
   return (
     <section className="bg-charcoal py-24 text-cream">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="flex flex-col items-start gap-3 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col items-start gap-3 border-b border-cream/15 pb-6 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-caramel">
               The Ritual
@@ -37,12 +38,16 @@ export function BrewingExperience({ steps }: { steps: Step[] }) {
           {steps.map((step, i) => (
             <motion.div
               key={step.title}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: prefersReducedMotion ? 0 : OFFSET.md }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: prefersReducedMotion ? 0 : i * 0.12 }}
+              viewport={VIEWPORT}
+              transition={{
+                duration: prefersReducedMotion ? 0 : DURATION.base,
+                delay: prefersReducedMotion ? 0 : i * STAGGER * 2,
+                ease: EASE_OUT,
+              }}
             >
-              <div className="relative aspect-square overflow-hidden">
+              <div className="relative aspect-square overflow-hidden ring-1 ring-cream/15">
                 <Image
                   src={step.image.url}
                   alt={step.image.alt}

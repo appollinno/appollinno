@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ProductCard } from "@/components/shop/ProductCard";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Product } from "@/lib/types";
 
 export function BestSellers({ products }: { products: Product[] }) {
@@ -16,34 +17,30 @@ export function BestSellers({ products }: { products: Product[] }) {
   return (
     <section className="bg-surface py-24">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="flex items-end justify-between">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
-              Customer Favourites
-            </p>
-            <h2 className="mt-2 font-display text-4xl tracking-tight-display md:text-5xl">
-              Best Sellers
-            </h2>
-          </div>
-          <div className="hidden gap-2 md:flex">
-            <button
-              type="button"
-              onClick={() => scrollBy(-1)}
-              aria-label="Scroll left"
-              className="flex h-10 w-10 items-center justify-center border border-border text-foreground hover:bg-foreground hover:text-background"
-            >
-              <ChevronLeft size={18} />
-            </button>
-            <button
-              type="button"
-              onClick={() => scrollBy(1)}
-              aria-label="Scroll right"
-              className="flex h-10 w-10 items-center justify-center border border-border text-foreground hover:bg-foreground hover:text-background"
-            >
-              <ChevronRight size={18} />
-            </button>
-          </div>
-        </div>
+        <SectionHeading
+          eyebrow="Customer Favourites"
+          title="Best Sellers"
+          action={
+            <div className="hidden gap-2 md:flex">
+              <button
+                type="button"
+                onClick={() => scrollBy(-1)}
+                aria-label="Scroll left"
+                className="flex h-10 w-10 items-center justify-center border border-border text-foreground hover:bg-foreground hover:text-background"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollBy(1)}
+                aria-label="Scroll right"
+                className="flex h-10 w-10 items-center justify-center border border-border text-foreground hover:bg-foreground hover:text-background"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          }
+        />
 
         <motion.div
           ref={scrollerRef}

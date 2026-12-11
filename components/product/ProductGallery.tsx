@@ -15,7 +15,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
 
   return (
     <div>
-      <div className="relative aspect-square overflow-hidden bg-surface">
+      <div className="relative aspect-square overflow-hidden bg-surface ring-1 ring-border">
         <AnimatePresence mode="wait">
           <motion.div
             key={active}

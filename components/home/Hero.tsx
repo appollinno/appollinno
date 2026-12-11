@@ -5,6 +5,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { useRef } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { DURATION, EASE_OUT, OFFSET, STAGGER } from "@/lib/motion";
 
 interface HeroProps {
   image: { url: string; alt: string };
@@ -14,7 +15,7 @@ export function Hero({ image }: HeroProps) {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], prefersReducedMotion ? [0, 0] : [0, 180]);
+  const y = useTransform(scrollYProgress, [0, 1], prefersReducedMotion ? [0, 0] : [0, 48]);
   const overlayOpacity = useTransform(scrollYProgress, [0, 1], [0.45, 0.75]);
 
   return (
@@ -38,17 +39,17 @@ export function Hero({ image }: HeroProps) {
 
       <div className="relative z-10 flex h-full flex-col items-start justify-end px-5 pb-20 md:px-8 md:pb-28">
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : OFFSET.sm }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          transition={{ duration: DURATION.fast, delay: STAGGER, ease: EASE_OUT }}
           className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-caramel"
         >
           Specialty Coffee, Roasted With Purpose
         </motion.p>
         <motion.h1
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : OFFSET.md }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
+          transition={{ duration: DURATION.base, delay: STAGGER * 2, ease: EASE_OUT }}
           className="font-display text-[14vw] leading-[0.9] tracking-tight-display text-cream sm:text-[11vw] md:text-[8vw] lg:text-[7rem]"
         >
           Wake Up
@@ -56,18 +57,18 @@ export function Hero({ image }: HeroProps) {
           The Beans
         </motion.h1>
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : OFFSET.sm }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
+          transition={{ duration: DURATION.fast, delay: STAGGER * 3, ease: EASE_OUT }}
           className="mt-6 max-w-md text-base text-cream/80 md:text-lg"
         >
           Single-origin lots, sourced directly from the farms that grow them,
           roasted in small batches, and shipped within days of roasting.
         </motion.p>
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : OFFSET.sm }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.55 }}
+          transition={{ duration: DURATION.fast, delay: STAGGER * 4, ease: EASE_OUT }}
           className="mt-8 flex flex-wrap gap-4"
         >
           <Button href="/shop" variant="primary" size="lg" className="bg-caramel text-charcoal">
@@ -91,7 +92,7 @@ export function Hero({ image }: HeroProps) {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 0.6 }}
+        transition={{ delay: STAGGER * 6, duration: DURATION.base, ease: EASE_OUT }}
         className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-cream/70"
         aria-hidden="true"
       >

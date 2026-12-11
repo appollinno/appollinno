@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Star } from "lucide-react";
+import { DURATION, EASE_OUT, OFFSET, VIEWPORT } from "@/lib/motion";
 import type { Product } from "@/lib/types";
 import { formatPrice } from "@/lib/utils";
 
@@ -15,19 +16,20 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product, priority = false }: ProductCardProps) {
+  const prefersReducedMotion = useReducedMotion();
   const cheapestVariant = product.variants[0];
   const inStock = product.variants.some((v) => v.stock > 0);
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: prefersReducedMotion ? 0 : OFFSET.sm }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
+      viewport={VIEWPORT}
+      transition={{ duration: prefersReducedMotion ? 0 : DURATION.fast, ease: EASE_OUT }}
       className="group"
     >
       <Link href={`/shop/${product.slug}`} className="block">
-        <div className="relative aspect-[4/5] overflow-hidden bg-surface">
+        <div className="relative aspect-[4/5] overflow-hidden bg-surface ring-1 ring-border">
           <Image
             src={product.images[0].url}
             alt={product.images[0].alt}

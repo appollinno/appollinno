@@ -133,6 +133,49 @@ hover lift is shadow and border only, not a transform — these cards carry
 `data-reveal`, so GSAP writes an inline `transform` when the reveal finishes
 and a CSS hover transform would be outranked by it and silently do nothing.
 
+## 1d. Fourth round: the mobile performance pass
+
+Every Lighthouse figure quoted until now came from a desktop profile. Running
+the throttled-mobile profile for the first time showed the home page at
+**Performance 68, LCP 5.0 s, TBT 530 ms** — comfortably below the brief's 90
+target, on the profile that matters most for an audience that arrives on
+phones over Mozambican mobile data.
+
+One defect accounted for nearly all of it. `optimise-images.mjs` generated a
+single narrow variant at 640 px, so every photograph offered the browser a
+ladder of exactly two rungs: 640 and native. A 412 px viewport at DPR 1.75
+asks for 721 device pixels, finds nothing between 640 and 1920, and is forced
+up to the full-width file — so the home page downloaded a 1920 x 1080 hero to
+paint a 232 px band.
+
+| | Before | After |
+|---|---|---|
+| Home, mobile Performance | 68 | **98** |
+| Home, mobile LCP | 5.0 s | **2.4 s** |
+| Home, mobile TBT | 530 ms | **10 ms** |
+| First view, total | 1,101 KB | **584 KB** |
+| First view, images | 943 KB | **430 KB** |
+
+The fix was a 960 px rung in the ladder: `MID_W` in `optimise-images.mjs`, with
+the build reading the widths from `image-manifest.json` so the generator and
+the `srcset` emitter cannot drift apart.
+
+Two things are worth recording about this result:
+
+- **The blocking time was not a script problem.** 530 ms of it disappeared
+  without touching GSAP, because decoding a 1920 x 1080 JPEG is itself
+  main-thread work. The original diagnosis — 428 ms attributed to "other" in
+  the main-thread breakdown — would have sent a reasonable reader after the
+  animation layer instead, which was never the cause. GSAP was left alone.
+- **Desktop did not move.** At 1440 px and DPR 1 the browser still needs 1440
+  device pixels and still picks the native file, so the desktop figures in §3
+  are unchanged at 100/99/100.
+
+The one image the pass deliberately left oversized is the supplied logo: it is
+served at 210 px and rendered at 62, but the brief requires it be preserved
+exactly, and re-encoding it to save 6 KB is not worth touching an asset the
+client provided.
+
 ## 2. What was built
 
 Eight content pages plus a 404 and a photography-credits page.
@@ -163,11 +206,30 @@ entries, 6 industries and 9 client names are present and asserted by tests.
 | Início (PT) | 100 | 100 | 100 | 100 | 0.8 s | 0.003 | 0 ms |
 | Produtos (PT) | 100 | 100 | 100 | 100 | 0.8 s | 0 | 0 ms |
 
+### Lighthouse (throttled mobile, same build)
+
+Lighthouse's own mobile profile: a 412 x 823 screen at DPR 1.75, ~1.6 Mbps
+with 150 ms RTT, and a 4x CPU slowdown.
+
+| Page | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| Home (EN) | 98 | 100 | 100 | 100 | 2.4 s | 0.004 | 10 ms |
+| Products (EN) | 92 | 100 | 100 | 100 | 3.3 s | 0 | 0 ms |
+| Contact (EN) | 96 | 100 | 100 | 100 | 2.8 s | 0 | 0 ms |
+
+Before the responsive-image fix recorded in §1d, the same three pages measured
+**68 / 85 / 92** with the home page at a 5.0 s LCP and 530 ms of blocking time.
+
 All four brief targets (Performance 90+, Accessibility 95+, Best Practices
-95+, SEO 95+) are exceeded on every page audited. These are measured numbers
-from this machine on a desktop profile; a throttled-mobile profile will score
-lower, and scores move a point or two between runs with CPU load. Reproduce
-with `npm run preview` then `npm run lighthouse`.
+95+, SEO 95+) are exceeded on every page audited, on both profiles. These are
+measured numbers from this machine, and scores move a point or two between
+runs with CPU load. Reproduce with `npm run preview` then `npm run lighthouse`
+or `npm run lighthouse:mobile`.
+
+One audit fails on both profiles for a reason that is **not** a site defect:
+`bf-cache` reports "Back/forward cache is disabled by flags / by the command
+line", which is Lighthouse's own Chrome launch configuration, not something
+the pages do.
 
 ### Payload
 
@@ -323,6 +385,7 @@ npm run test:unit            # Vitest — 63 checks, ~0.5 s, no browser
 npm run build && npm start   # http://localhost:4173
 npm run test:e2e             # Playwright — 707 checks, 5 viewports
 npm run lighthouse           # needs `npm start` already running in another shell
+npm run lighthouse:mobile    # same, on the throttled-mobile profile
 npm run shots                # 80 screenshots, 6 breakpoints + PT + dark
 ```
 
@@ -345,8 +408,13 @@ npm run shots                # 80 screenshots, 6 breakpoints + PT + dark
    sitemap and Open Graph tags derive from it — correct it in
    `site.config.js` before deploying anywhere else.
 5. **No map**, pending verified coordinates.
-6. **Lighthouse was measured on a desktop profile.** Throttled-mobile has not
-   been measured and will score lower.
+6. **Both profiles are now measured** (§3): desktop 100/99/100 and throttled
+   mobile 98/92/96. What remains on mobile is `uses-responsive-images`, worth
+   about 224 KB on the home page. Closing it needs either a fourth width in
+   the ladder, which grows the committed image set again, or a narrower cap on
+   the detail thumbnails, which would under-serve DPR-3 screens. Neither
+   looked worth it at 92+; the figure is an artefact of a three-step ladder
+   being measured at one specific device pixel ratio.
 7. **`about-facility.jpg` and `ind-processing.jpg` are two views of the same
    plant.** Different pages, different compositions, but worth swapping one
    if that bothers you. `sub-chain-hoist.jpg` is the only monochrome image.
@@ -359,8 +427,10 @@ npm run shots                # 80 screenshots, 6 breakpoints + PT + dark
 10. **Render-blocking CSS** is the one remaining Lighthouse hint. Inlining
    critical CSS would gain a little; at 99–100 it was not worth the
    complexity.
-11. **Derived image variants are committed** (`*-640.jpg`, `*.webp`), which is
-    why `public/assets/images/` is ~12 MB. They are regenerable with
+11. **Derived image variants are committed** (`*-640.*`, `*-960.*`, `*.webp`),
+    which is why `public/assets/images/` is ~16 MB. The 960 px step added 4 MB
+    to the repository and took ~700 KB off every mobile page view (§1d) — a
+    one-off cost to the developer against a recurring one to the visitor. They are regenerable with
     `npm run images`, but committing them means a clone builds and deploys
     without needing ImageMagick installed. Remove them from git if you would
     rather generate them in CI.

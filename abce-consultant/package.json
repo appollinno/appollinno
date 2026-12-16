@@ -21,7 +21,8 @@
     "seo": "node scripts/sitemap.mjs",
     "images": "node scripts/optimise-images.mjs",
     "shots": "node scripts/screenshots.mjs",
-    "shots:full": "node scripts/screenshots.mjs --full"
+    "shots:full": "node scripts/screenshots.mjs --full",
+    "lighthouse:mobile": "ABCE_LH_FORM=mobile node scripts/lighthouse.mjs"
   },
   "dependencies": {
     "gsap": "^3.13.0",

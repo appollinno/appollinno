@@ -99,23 +99,28 @@ function abceHtml() {
       // Build a width-descriptor srcset. Several photographs are used both as
       // a ~300px thumbnail and as a ~640px band image; a single file cannot
       // be the right weight for both, so the browser picks using `sizes`.
-      const set = (ext, hasSmall) =>
+      //
+      // The widths come from the manifest rather than being written here, so
+      // changing the ladder in `optimise-images.mjs` is enough and the two
+      // cannot drift apart.
+      const set = (ext, smallOk, midOk) =>
         [
-          hasSmall ? `${stem}-640.${ext} 640w` : null,
+          smallOk && meta.small ? `${stem}-${meta.small}.${ext} ${meta.small}w` : null,
+          midOk && meta.mid ? `${stem}-${meta.mid}.${ext} ${meta.mid}w` : null,
           `${stem}.${ext} ${meta.width}w`,
         ]
           .filter(Boolean)
           .join(', ');
 
       let out = tag;
-      if (meta.small) {
+      if (meta.small || meta.mid) {
         out = out.replace(/\ssrcset="[^"]*"/, '');
-        out = out.replace(/<img\b/, `<img srcset="${set('jpg', true)}"`);
+        out = out.replace(/<img\b/, `<img srcset="${set('jpg', !!meta.small, !!meta.mid)}"`);
       }
       if (!meta.webp) return out;
 
       return (
-        `<picture><source type="image/webp" srcset="${set('webp', meta.smallWebp)}"` +
+        `<picture><source type="image/webp" srcset="${set('webp', meta.smallWebp, meta.midWebp)}"` +
         `${sizes ? ` sizes="${sizes}"` : ''}>${out}</picture>`
       );
     });

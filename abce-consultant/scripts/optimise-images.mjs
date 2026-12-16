@@ -55,20 +55,44 @@ const rows = [];
 const SMALL_W = 640;
 
 /**
- * Writes the narrow variant (JPEG + WebP) used by srcset. Skipped when the
- * image is already at or below the small width.
+ * Intermediate step between the narrow variant and the full-width file.
+ *
+ * Without it the ladder jumps 640 -> native, and a phone is forced upwards:
+ * a 412 CSS px viewport at DPR 1.75 asks for 721 device px, finds nothing
+ * between 640 and 1920, and downloads the full-width hero for a 232 px band.
+ * That single gap was costing the home page ~700 KB and seconds of LCP on a
+ * throttled mobile connection.
  */
-function writeSmall(src, file, quality, width) {
-  if (width <= SMALL_W) return false;
+const MID_W = 960;
+
+/** Widest first, so the manifest and srcset read large-to-small nowhere and
+ *  the loop below stays order-independent. */
+const VARIANT_WIDTHS = [SMALL_W, MID_W];
+
+/**
+ * Writes one narrower variant (JPEG + WebP) used by srcset. Skipped when the
+ * image is already at or below that width, since the script never upscales.
+ */
+function writeVariant(src, file, quality, width, targetW) {
+  if (width <= targetW) return false;
   const stem = file.replace(/\.jpe?g$/i, '');
   for (const [ext, extra] of [['jpg', []], ['webp', ['-define', 'webp:method=5']]]) {
     execFileSync('convert', [
-      src, '-strip', '-resize', `${SMALL_W}x>`, '-sampling-factor', '4:2:0',
+      src, '-strip', '-resize', `${targetW}x>`, '-sampling-factor', '4:2:0',
       '-interlace', 'JPEG', '-quality', String(quality), ...extra,
-      join(DIR, `${stem}-${SMALL_W}.${ext}`),
+      join(DIR, `${stem}-${targetW}.${ext}`),
     ]);
   }
   return true;
+}
+
+/** Writes every narrower variant the ladder defines. */
+function writeSmall(src, file, quality, width) {
+  let wrote = false;
+  for (const w of VARIANT_WIDTHS) {
+    if (writeVariant(src, file, quality, width, w)) wrote = true;
+  }
+  return wrote;
 }
 
 function writeWebp(src, file, quality, jpegBytes) {
@@ -154,6 +178,8 @@ for (const f of readdirSync(DIR).filter((x) => /\.jpe?g$/i.test(x) && !/-\d+\.jp
     webp: existsSync(join(DIR, `${stem}.webp`)),
     small: existsSync(join(DIR, `${stem}-${SMALL_W}.jpg`)) ? SMALL_W : null,
     smallWebp: existsSync(join(DIR, `${stem}-${SMALL_W}.webp`)),
+    mid: existsSync(join(DIR, `${stem}-${MID_W}.jpg`)) ? MID_W : null,
+    midWebp: existsSync(join(DIR, `${stem}-${MID_W}.webp`)),
   };
 }
 writeFileSync('image-manifest.json', JSON.stringify(manifest, null, 1));

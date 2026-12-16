@@ -5,8 +5,14 @@
  * These are measured numbers from this machine, not targets. Scores vary
  * with CPU load, so treat small differences between runs as noise.
  *
- * Usage: npm run preview   (one shell)
- *        npm run lighthouse
+ * Usage: npm run preview            (one shell)
+ *        npm run lighthouse         desktop
+ *        npm run lighthouse:mobile  throttled mobile
+ *
+ * The mobile profile is Lighthouse's own default: a 412 x 823 screen, ~1.6
+ * Mbps with 150 ms RTT, and a 4x CPU slowdown. It is far harsher than the
+ * desktop profile and is the one that matters for this site's audience, where
+ * most visitors arrive on a phone over mobile data.
  */
 import { writeFileSync, mkdirSync } from 'node:fs';
 import lighthouse from 'lighthouse';
@@ -14,6 +20,22 @@ import { chromium } from 'playwright';
 import { chromiumLaunchOptions } from './chromium.mjs';
 
 const BASE = process.env.ABCE_BASE || 'http://127.0.0.1:4173';
+const FORM = process.env.ABCE_LH_FORM === 'mobile' ? 'mobile' : 'desktop';
+
+// Lighthouse's published defaults for each profile. Kept here rather than
+// relying on its presets so the numbers in the report are auditable.
+const PROFILE = {
+  desktop: {
+    formFactor: 'desktop',
+    screenEmulation: { mobile: false, width: 1440, height: 900, deviceScaleFactor: 1, disabled: false },
+    throttling: { rttMs: 40, throughputKbps: 10 * 1024, cpuSlowdownMultiplier: 1 },
+  },
+  mobile: {
+    formFactor: 'mobile',
+    screenEmulation: { mobile: true, width: 412, height: 823, deviceScaleFactor: 1.75, disabled: false },
+    throttling: { rttMs: 150, throughputKbps: 1638.4, cpuSlowdownMultiplier: 4 },
+  },
+}[FORM];
 const PAGES = process.env.ABCE_LH_PAGES
   ? process.env.ABCE_LH_PAGES.split(',')
   : ['', 'products.html', 'contact.html'];
@@ -40,9 +62,7 @@ try {
         port,
         output: ['json', 'html'],
         logLevel: 'error',
-        formFactor: 'desktop',
-        screenEmulation: { mobile: false, width: 1440, height: 900, deviceScaleFactor: 1, disabled: false },
-        throttling: { rttMs: 40, throughputKbps: 10 * 1024, cpuSlowdownMultiplier: 1 },
+        ...PROFILE,
         onlyCategories: ['performance', 'accessibility', 'best-practices', 'seo'],
       },
     );
@@ -64,7 +84,8 @@ try {
       tbt: result.lhr.audits['total-blocking-time']?.displayValue ?? '—',
     });
 
-    writeFileSync(`docs/lighthouse/${name}.html`, result.report[1]);
+    const suffix = FORM === 'mobile' ? '-mobile' : '';
+    writeFileSync(`docs/lighthouse/${name}${suffix}.html`, result.report[1]);
 
     // Surface what is actually holding a score back.
     const failing = Object.values(result.lhr.audits)
@@ -76,7 +97,7 @@ try {
   await browser.close();
 }
 
-console.log('\nLighthouse (desktop, measured on this machine)\n');
+console.log(`\nLighthouse (${FORM}, measured on this machine)\n`);
 console.log('page        perf  a11y  best  seo   LCP        CLS     TBT');
 for (const r of rows) {
   console.log(
@@ -85,5 +106,8 @@ for (const r of rows) {
     `${r.lcp.padEnd(10)} ${r.cls.padEnd(7)} ${r.tbt}`,
   );
 }
-writeFileSync('docs/lighthouse/summary.json', JSON.stringify(rows, null, 2));
+writeFileSync(
+  `docs/lighthouse/summary${FORM === 'mobile' ? '-mobile' : ''}.json`,
+  JSON.stringify(rows, null, 2),
+);
 console.log('\nFull reports: docs/lighthouse/*.html');

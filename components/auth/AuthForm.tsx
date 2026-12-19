@@ -47,7 +47,7 @@ export function AuthForm({ mode }: AuthFormProps) {
             required
             value={form.name}
             onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-            className="mt-1 w-full border border-border px-3 py-2 outline-none focus-visible:border-primary"
+            className="mt-1 w-full border border-input px-3 py-2 outline-none focus-visible:border-primary"
           />
         </label>
       )}
@@ -58,7 +58,7 @@ export function AuthForm({ mode }: AuthFormProps) {
           required
           value={form.email}
           onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-          className="mt-1 w-full border border-border px-3 py-2 outline-none focus-visible:border-primary"
+          className="mt-1 w-full border border-input px-3 py-2 outline-none focus-visible:border-primary"
         />
       </label>
       <label className="block text-sm">
@@ -69,7 +69,7 @@ export function AuthForm({ mode }: AuthFormProps) {
           minLength={8}
           value={form.password}
           onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
-          className="mt-1 w-full border border-border px-3 py-2 outline-none focus-visible:border-primary"
+          className="mt-1 w-full border border-input px-3 py-2 outline-none focus-visible:border-primary"
         />
       </label>
       {error && <p className="text-sm text-red-600">{error}</p>}

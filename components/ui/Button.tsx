@@ -29,7 +29,7 @@ type ButtonProps = ButtonBaseProps &
 export function Button(props: AnchorProps | ButtonProps) {
   const { variant = "primary", size = "md", className, children, ...rest } = props;
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 font-semibold uppercase tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 font-semibold uppercase tracking-wide transition-colors active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50 disabled:active:translate-y-0",
     VARIANTS[variant],
     SIZES[size],
     className

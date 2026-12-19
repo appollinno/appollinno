@@ -46,7 +46,7 @@ export default function AdminLoginPage() {
               required
               value={form.email}
               onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-              className="mt-1 w-full border border-cream/30 bg-transparent px-3 py-2 outline-none focus-visible:border-caramel"
+              className="mt-1 w-full border border-cream/50 bg-transparent px-3 py-2 outline-none focus-visible:border-caramel"
             />
           </label>
           <label className="block text-sm">
@@ -56,7 +56,7 @@ export default function AdminLoginPage() {
               required
               value={form.password}
               onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
-              className="mt-1 w-full border border-cream/30 bg-transparent px-3 py-2 outline-none focus-visible:border-caramel"
+              className="mt-1 w-full border border-cream/50 bg-transparent px-3 py-2 outline-none focus-visible:border-caramel"
             />
           </label>
           {error && <p className="text-sm text-red-400">{error}</p>}

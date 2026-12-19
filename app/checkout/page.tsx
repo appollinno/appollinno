@@ -278,7 +278,7 @@ export default function CheckoutPage() {
               value={couponInput}
               onChange={(e) => setCouponInput(e.target.value)}
               placeholder="Coupon code"
-              className="flex-1 border border-border px-3 py-2 text-sm outline-none focus-visible:border-primary"
+              className="flex-1 border border-input px-3 py-2 text-sm outline-none focus-visible:border-primary"
             />
             <Button type="button" variant="secondary" onClick={handleCoupon}>
               Apply
@@ -348,7 +348,7 @@ function Field({
         required={required}
         disabled={disabled}
         onChange={(e) => onChange(e.target.value)}
-        className="mt-1 w-full border border-border px-3 py-2 outline-none focus-visible:border-primary disabled:bg-surface disabled:text-foreground-muted"
+        className="mt-1 w-full border border-input px-3 py-2 outline-none focus-visible:border-primary disabled:bg-surface disabled:text-foreground-muted"
       />
     </label>
   );

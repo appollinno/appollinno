@@ -72,7 +72,7 @@ export function OrdersTable({ initialOrders }: { initialOrders: Order[] }) {
                   onChange={(e) =>
                     updateStatus(order.id, e.target.value as Order["fulfillmentStatus"])
                   }
-                  className="border border-border bg-background px-2 py-1 text-xs capitalize outline-none"
+                  className="border border-input bg-background px-2 py-1 text-xs capitalize outline-none"
                 >
                   {STATUS_OPTIONS.map((s) => (
                     <option key={s} value={s}>

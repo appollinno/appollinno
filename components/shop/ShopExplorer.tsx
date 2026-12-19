@@ -87,7 +87,7 @@ function ExplorerInner({ products }: { products: Product[] }) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search coffee, notes…"
               aria-label="Search products"
-              className="w-56 border border-border bg-background py-2 pl-9 pr-3 text-sm outline-none focus-visible:border-primary"
+              className="w-56 border border-input bg-background py-2 pl-9 pr-3 text-sm outline-none focus-visible:border-primary"
             />
           </div>
           <label className="sr-only" htmlFor="shop-sort">
@@ -97,7 +97,7 @@ function ExplorerInner({ products }: { products: Product[] }) {
             id="shop-sort"
             value={sort}
             onChange={(e) => setSort(e.target.value as SortKey)}
-            className="border border-border bg-background px-3 py-2 text-sm outline-none focus-visible:border-primary"
+            className="border border-input bg-background px-3 py-2 text-sm outline-none focus-visible:border-primary"
           >
             {Object.entries(SORT_LABELS).map(([key, label]) => (
               <option key={key} value={key}>

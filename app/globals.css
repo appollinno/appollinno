@@ -30,7 +30,13 @@
   --accent: var(--caramel-deep);
   --accent-foreground: var(--charcoal);
   --border: color-mix(in srgb, var(--espresso) 14%, transparent);
-  --ring: var(--caramel);
+  /* Form-field edges need 3:1 against their surface (WCAG 1.4.11);
+     --border (~1.3:1) is only for decorative dividers and cards.
+     This measures 3.85:1 on --ivory and 3.29:1 on --cream. */
+  --input: color-mix(in srgb, var(--espresso) 60%, var(--ivory));
+  /* --caramel-deep, not --caramel: plain caramel is only 2.67:1 on
+     --cream. Deep caramel is 5.6:1 on --ivory and 4.8:1 on --cream. */
+  --ring: var(--caramel-deep);
 
   --radius: 0.25rem;
 }
@@ -45,6 +51,8 @@
   --accent: var(--caramel);
   --accent-foreground: var(--charcoal);
   --border: color-mix(in srgb, var(--cream) 16%, transparent);
+  /* 4.2:1 on --charcoal, 3.85:1 on the dark --surface */
+  --input: color-mix(in srgb, var(--cream) 50%, var(--charcoal));
   --ring: var(--caramel);
 }
 
@@ -58,6 +66,7 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-border: var(--border);
+  --color-input: var(--input);
   --color-ring: var(--ring);
 
   --color-ivory: var(--ivory);
@@ -84,12 +93,18 @@
     --accent: var(--caramel);
     --accent-foreground: var(--charcoal);
     --border: color-mix(in srgb, var(--cream) 16%, transparent);
+    --input: color-mix(in srgb, var(--cream) 50%, var(--charcoal));
     --ring: var(--caramel);
   }
 }
 
-* {
-  border-color: var(--color-border);
+/* In @layer base so border-color utilities (border-input, border-primary,
+   focus-visible:border-*) can override it. Unlayered, this rule beat
+   every Tailwind utility and all borders rendered as --border. */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
 }
 
 html {
@@ -122,8 +137,17 @@ body {
 
 /* Visible focus ring for keyboard users, hidden for pointer users */
 :focus-visible {
-  outline: 2px solid var(--color-ring);
+  /* var(--ring), not var(--color-ring): --color-ring is resolved once at
+     :root, so the dark-band override below would never reach it. */
+  outline: 2px solid var(--ring);
   outline-offset: 2px;
+}
+
+/* Dark bands (hero, brewing section, footer, cart, admin) keep the light
+   caramel ring: --caramel-deep is only 2.8:1 on charcoal, caramel is 5:1. */
+.bg-charcoal,
+.bg-espresso {
+  --ring: var(--caramel);
 }
 
 .skip-link {

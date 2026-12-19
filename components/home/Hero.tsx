@@ -18,7 +18,7 @@ export function Hero({ image }: HeroProps) {
   const overlayOpacity = useTransform(scrollYProgress, [0, 1], [0.45, 0.75]);
 
   return (
-    <section ref={ref} className="relative h-[100vh] min-h-[640px] overflow-hidden bg-charcoal">
+    <section ref={ref} className="relative h-svh min-h-[640px] overflow-hidden bg-charcoal">
       <motion.div style={{ y }} className="absolute inset-0 h-[120%]">
         <Image
           src={image.url}
@@ -36,7 +36,7 @@ export function Hero({ image }: HeroProps) {
         aria-hidden="true"
       />
 
-      <div className="relative z-10 flex h-full flex-col items-start justify-end px-5 pb-20 md:px-8 md:pb-28">
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col items-start justify-end px-5 pb-20 md:px-8 md:pb-28">
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}

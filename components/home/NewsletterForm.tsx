@@ -52,15 +52,15 @@ export function NewsletterForm({ variant = "light" }: NewsletterFormProps) {
         className={cn(
           "w-full rounded-none border px-4 py-3 text-sm outline-none transition-colors",
           dark
-            ? "border-cream/30 bg-transparent text-cream placeholder:text-cream/40 focus-visible:border-caramel"
-            : "border-border bg-background text-foreground placeholder:text-foreground-muted focus-visible:border-primary"
+            ? "border-cream/50 bg-transparent text-cream placeholder:text-cream/40 focus-visible:border-caramel"
+            : "border-input bg-background text-foreground placeholder:text-foreground-muted focus-visible:border-primary"
         )}
       />
       <button
         type="submit"
         disabled={status === "loading"}
         className={cn(
-          "shrink-0 px-6 py-3 text-sm font-semibold uppercase tracking-wide transition-opacity disabled:opacity-60",
+          "shrink-0 px-6 py-3 text-sm font-semibold uppercase tracking-wide transition-opacity active:translate-y-px disabled:opacity-60",
           dark
             ? "bg-caramel text-charcoal"
             : "bg-primary text-primary-foreground"

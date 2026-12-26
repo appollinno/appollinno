@@ -57,7 +57,7 @@ const SHOTS = [
   { t0: 12, t1: 16, keys: [[12, 13.0, 4.05, L(400), 1.6], [13, 13.0, 4.08, L(425), 1.6], [16, 13.0, 4.1, L(505), 1.6]] },
   { t0: 16, t1: 18, keys: [[16, 13.0, 6.52, L(440), 3.0], [18, 13.0, 6.52, L(452), 3.0]] },
   { t0: 18, t1: 20, keys: [[18, 3.5, 4.3, L(340), 1.6], [20, 3.52, 4.22, L(395), 1.6]] },
-  { t0: 20, t1: 31, keys: [[20, 4.6, 3.6, L(250), 1.2], [20.75, 6.1, 1.7, L(250), 0.6], [21.25, 7.3, 0.85, L(255), 0.42], [22.3, 10.1, 0.9, L(255), 0.42], [23.4, 12.7, 3.6, L(262), 1.4], [24.0, 13.0, 4.92, L(226), 1.6],
+  { t0: 20, t1: 31, keys: [[20, 4.5, 4.1, L(262), 1.2], [20.5, 5.2, 3.75, L(258), 1.0], [21.0, 6.5, 1.75, L(255), 0.55], [21.3, 7.3, 0.9, L(255), 0.42], [22.3, 10.1, 0.9, L(255), 0.42], [23.4, 12.7, 3.6, L(262), 1.4], [24.0, 13.0, 4.92, L(226), 1.6],
     [25.0, 13.0, 4.97, L(230), 1.6], [26.6, 10.4, 4.3, L(98), 1.2], [30, 10.4, 4.35, L(94), 1.2]] },
 ].map(s => ({ ...s, f: track(s.keys) }));
 function cam(t) {
@@ -328,7 +328,7 @@ function drawStreet(c, t) {
   X.emit.globalCompositeOperation = 'lighter';
   const tf = tfStreet(c, 0.05), pw = new Map(); for (const tb of ST.all) if (!pw.has(tb.circ)) pw.set(tb.circ, circuit(tb.circ, t));
   const vx0 = c.lx - W / 2 / tf.K - 0.5, vx1 = c.lx + W / 2 / tf.K + 0.5, vy1 = c.ly + (TOP + H) / tf.K + 1;
-  const swap = tb => (tb.circ === 'ct.r2' && (t < 15.9 || t >= T.three)) || (tb.circ === 'ct.r3' && t >= T.two && t < T.three) || (tb.circ === 'wh.eyeR' && t < T.look) || (tb.circ === 'wh.eyeC' && t >= T.look);   // the switched numeral not in use is lifted out: one digit reads
+  const swap = tb => (tb.circ === 'ct.r2' && (t < T.two || t >= T.three)) || (tb.circ === 'ct.r3' && t >= T.two && t < T.three) || (tb.circ === 'wh.eyeR' && t < T.look) || (tb.circ === 'wh.eyeC' && t >= T.look);   // the switched numeral not in use is lifted out: one digit reads
   const list = ST.all.filter(tb => tb.bb[2] > vx0 && tb.bb[0] < vx1 && tb.bb[1] < vy1 && !swap(tb));
   drawTubes(list, tf, tb => pw.get(tb.circ));
   const tz = tfStreet(c, 0.06);

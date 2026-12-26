@@ -1,4 +1,10 @@
+import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
+
+// Use the sandbox's pre-installed browser when present; elsewhere (e.g. GitHub
+// Actions) fall back to the one from `playwright install`.
+const sandboxChromium = "/opt/pw-browsers/chromium";
+const executablePath = existsSync(sandboxChromium) ? sandboxChromium : undefined;
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -21,7 +27,7 @@ export default defineConfig({
       use: {
         ...devices["Desktop Chrome"],
         launchOptions: {
-          executablePath: "/opt/pw-browsers/chromium",
+          executablePath,
           args: ["--headless", "--no-sandbox"],
         },
       },
@@ -37,7 +43,7 @@ export default defineConfig({
         userAgent:
           "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Mobile Safari/537.36",
         launchOptions: {
-          executablePath: "/opt/pw-browsers/chromium",
+          executablePath,
           args: ["--headless", "--no-sandbox"],
         },
       },

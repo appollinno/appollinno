@@ -37,7 +37,10 @@ const brewingSteps = [
 export default function Home() {
   return (
     <>
-      <Hero image={img("plantation", 2, "Sunlit coffee farm terraces at golden hour")} />
+      <Hero
+        image={img("plantation", 2, "Sunlit coffee farm terraces at golden hour")}
+        lot={featured[0]}
+      />
       <IntroStatement />
       <FeaturedCollection products={featured} />
       <BestSellers products={bestSellers} />

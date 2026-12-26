@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 import type { Product } from "@/lib/types";
+import { RoastMeter } from "@/components/ui/RoastMeter";
 import { formatPrice } from "@/lib/utils";
 
 interface ProductCardProps {
@@ -65,25 +66,34 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
         </div>
 
         <div className="mt-4 flex items-start justify-between gap-2">
-          <div>
+          <div className="min-w-0">
             {/* A <p>, not a heading: this card can appear directly under
                 the page's own h1 (e.g. /shop) with no intervening h2, and
                 marking every grid item as a heading breaks heading order
                 and clutters the document outline. The link text already
                 names the product for assistive tech. */}
-            <p className="font-display text-lg leading-tight">{product.name}</p>
+            <p className="micro-label text-foreground-muted">
+              {product.origin.country} &middot; {product.process}
+            </p>
+            <p className="mt-1.5 font-display text-lg leading-tight">
+              {product.name}
+            </p>
             <p className="mt-1 text-sm text-foreground-muted">{product.tagline}</p>
             <div className="mt-2 flex items-center gap-1">
               <Star size={13} className="fill-caramel text-caramel" />
-              <span className="text-xs text-foreground-muted">
+              <span className="data-figures text-xs text-foreground-muted">
                 {product.rating.toFixed(1)} ({product.reviewCount})
               </span>
             </div>
           </div>
-          <p className="shrink-0 font-display text-base">
+          <p className="data-figures shrink-0 font-display text-base">
             {formatPrice(cheapestVariant.priceCents)}
           </p>
         </div>
+        {/* The roast ramp, same component as the hero and PDP. Kept out of the
+            row above: its fixed-width bars would push the price off the card
+            in the two-column mobile grid. */}
+        <RoastMeter level={product.roastLevel} className="mt-2.5" />
       </Link>
     </motion.div>
   );

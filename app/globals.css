@@ -32,6 +32,17 @@
   --border: color-mix(in srgb, var(--espresso) 14%, transparent);
   --ring: var(--caramel);
 
+  /* Roast ramp — Light -> Dark as a real data scale, derived from the brand
+     palette so a lot's roastLevel renders identically in the hero, a product
+     card and the PDP. These are graphics, not text.
+     --roast-1 is 3.1:1 on --ivory but only 2.7:1 on --cream, so the bars
+     alone don't meet WCAG 1.4.11 everywhere: always pair them with the
+     visible text label, which also keeps roast from being colour-only. */
+  --roast-1: #b87945;
+  --roast-2: #9a6038;
+  --roast-3: #70452e;
+  --roast-4: #3b241b;
+
   --radius: 0.25rem;
 }
 
@@ -46,6 +57,14 @@
   --accent-foreground: var(--charcoal);
   --border: color-mix(in srgb, var(--cream) 16%, transparent);
   --ring: var(--caramel);
+
+  /* The ramp is re-pitched lighter for the dark ground: same Light -> Dark
+     ordering, but every step stays visible on --charcoal. The darkest step
+     (--roast-4) is 3.2:1 there and 2.9:1 on the dark --surface. */
+  --roast-1: #e0b184;
+  --roast-2: #c9915f;
+  --roast-3: #b87945;
+  --roast-4: #8f5c38;
 }
 
 @theme inline {
@@ -67,6 +86,11 @@
   --color-espresso: var(--espresso);
   --color-charcoal: var(--charcoal);
 
+  --color-roast-1: var(--roast-1);
+  --color-roast-2: var(--roast-2);
+  --color-roast-3: var(--roast-3);
+  --color-roast-4: var(--roast-4);
+
   --font-display: var(--font-fraunces);
   --font-sans: var(--font-inter);
 
@@ -85,6 +109,10 @@
     --accent-foreground: var(--charcoal);
     --border: color-mix(in srgb, var(--cream) 16%, transparent);
     --ring: var(--caramel);
+    --roast-1: #e0b184;
+    --roast-2: #c9915f;
+    --roast-3: #b87945;
+    --roast-4: #8f5c38;
   }
 }
 
@@ -149,4 +177,20 @@ body {
 ::selection {
   background: var(--color-accent);
   color: var(--color-accent-foreground);
+}
+
+/* Micro-label tier: the small uppercase eyebrow used across sections.
+   Centralised so the tracking is one decision, not re-typed per component. */
+.micro-label {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+/* Lot data (altitude, ratios, counts) aligns in columns only with tabular
+   figures; Fraunces and Inter both ship proportional figures by default. */
+.data-figures {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
 }

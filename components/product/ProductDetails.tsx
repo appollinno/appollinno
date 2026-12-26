@@ -1,4 +1,5 @@
 import type { Product } from "@/lib/types";
+import { RoastMeter } from "@/components/ui/RoastMeter";
 
 export function ProductDetails({ product }: { product: Product }) {
   return (
@@ -20,13 +21,17 @@ export function ProductDetails({ product }: { product: Product }) {
           </div>
           <div className="flex justify-between border-b border-border pb-2">
             <dt className="text-foreground-muted">Altitude</dt>
-            <dd>
+            <dd className="data-figures">
               {product.origin.altitudeMeters[0]}–{product.origin.altitudeMeters[1]}m
             </dd>
           </div>
           <div className="flex justify-between border-b border-border pb-2">
             <dt className="text-foreground-muted">Roast Level</dt>
-            <dd>{product.roastLevel}</dd>
+            {/* Keeps RoastMeter's own text label: the <dt> names the field but
+                not the value, so hiding it would leave roast as colour only. */}
+            <dd>
+              <RoastMeter level={product.roastLevel} />
+            </dd>
           </div>
           <div className="flex justify-between pb-2">
             <dt className="text-foreground-muted">Process</dt>

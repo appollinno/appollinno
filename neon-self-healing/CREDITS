@@ -1,0 +1,13 @@
+THE POD (neon-self-healing): credits
+
+Picture, story, artwork, poses, score and sound effects: original, made in code for this film.
+
+Code adapted from Lemo-Opuscar (https://github.com/lemomo-ai/lemo-opuscar), MIT License, by Lemomo:
+  gl.js, lib.js, tools/sdf.py; parts of film.js and synth.py; most Latin letter shapes in glyphs.json.
+  Copyright (c) 2026 SecondFirst Pty Ltd, trading as LemoLab. Licence text: LICENSES/MIT.txt; keep it with this source if you share it.
+Renderer and mixing helpers used at build time: the same library's core/ tools (MIT).
+
+Fonts, samples, recordings, stock footage, voices, generated images: none.
+
+"Kubernetes" is a registered trademark of The Linux Foundation. It is used here only to name the software the film is about.
+The ship's wheel is an original drawing, not the Kubernetes logo. This film is not affiliated with or endorsed by The Linux Foundation or the CNCF.

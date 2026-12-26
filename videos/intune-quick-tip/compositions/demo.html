@@ -1,0 +1,81 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden;background:#FFC83D;color:#14171F;font-family:Inter,sans-serif}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.demo-step{position:absolute;left:120px;top:296px;width:768px;font-family:'Archivo Black',sans-serif;font-size:76px;line-height:1.05;letter-spacing:-.025em}
+#demo-win{position:absolute;left:72px;top:520px;width:1100px;height:1500px;background:#fff;border-radius:28px 0 0 0;overflow:hidden}
+#demo-bar{height:76px;background:#0F6CBD;color:#fff;font-weight:700;font-size:30px;line-height:76px;padding-left:48px}
+.demo-v{position:absolute;left:48px;top:112px;width:660px}
+.demo-c{font-size:30px;color:#4A5160;margin-bottom:24px}
+.demo-r{height:112px;border-top:2px solid #D9DEE5;font-size:38px;font-weight:700;line-height:110px;position:relative}
+.demo-r span{position:absolute;right:0;font-weight:400;font-size:30px;color:#4A5160}
+#demo-sel{position:absolute;left:-48px;top:174px;width:1100px;height:112px;background:#CFE4FA}
+.demo-h{font-size:52px;font-weight:700;margin-bottom:32px}
+.demo-a{display:inline-block;font-size:34px;font-weight:400;border:2px solid #B4BCC8;border-radius:10px;padding:18px 26px;margin:0 14px 20px 0}
+#demo-cd{position:relative;font-weight:700;border-color:#0F6CBD;color:#0F6CBD}
+#demo-cdf{position:absolute;inset:-2px;border-radius:10px;background:#0F6CBD;color:#fff;padding:20px 28px}
+#demo-dlg{position:absolute;left:0;top:176px;width:660px;height:400px;background:#fff;border:3px solid #14171F;border-radius:20px;padding:40px}
+#demo-dlg b{font-size:42px;display:block;margin-bottom:16px}
+#demo-dlg p{font-size:32px;line-height:1.35;color:#4A5160;margin-bottom:32px}
+#demo-ok{display:inline-block;background:#0F6CBD;color:#fff;font-weight:700;font-size:36px;padding:20px 34px;border-radius:10px}
+#demo-toast{position:absolute;left:0;top:200px;width:660px;background:#14171F;color:#fff;border-radius:16px;padding:34px 36px;font-size:36px;font-weight:700}
+#demo-row{position:relative;height:150px;border-top:2px solid #D9DEE5;border-bottom:2px solid #D9DEE5;padding-top:24px;font-size:38px;font-weight:700}
+.demo-st{position:absolute;left:0;top:82px;font-size:32px;font-weight:700}
+#demo-more{position:absolute;right:0;top:36px;width:84px;height:76px;border-radius:10px;background:#E8ECF1;text-align:center;font-size:44px;line-height:56px}
+#demo-menu{position:absolute;right:0;top:276px;width:330px;height:104px;background:#fff;border:3px solid #14171F;border-radius:14px;font-size:40px;font-weight:700;line-height:98px;padding-left:36px;color:#0F6CBD}
+#demo-cur{position:absolute;left:0;top:0;width:74px;height:92px}
+#demo-flood{position:absolute;inset:0;background:#0F4C9C}
+</style>
+<div id="root" data-composition-id="demo" data-width="1080" data-height="1920">
+  <h2 class="demo-step" id="demo-s1">Abra o PC no Intune</h2>
+  <h2 class="demo-step" id="demo-s2">Clique em Collect diagnostics</h2>
+  <h2 class="demo-step" id="demo-s3">Confirme em Collect data</h2>
+  <h2 class="demo-step" id="demo-s4">Minutos depois, descarregue</h2>
+  <div id="demo-win" data-layout-allow-overflow>
+    <div id="demo-bar">Intune admin center</div>
+    <div class="demo-v" id="demo-v1">
+      <div class="demo-c">Devices &rsaquo; All devices</div><div id="demo-sel"></div>
+      <div class="demo-r">BEI-PC-003<span>Windows 11</span></div>
+      <div class="demo-r">MPM-LT-027<span>Windows 11</span></div>
+      <div class="demo-r">MPM-LT-031<span>Windows 11</span></div>
+      <div class="demo-r">NPL-PC-011<span>Windows 11</span></div>
+    </div>
+    <div class="demo-v" id="demo-v2">
+      <div class="demo-c">All devices &rsaquo; Overview</div>
+      <div class="demo-h">MPM-LT-027</div>
+      <div id="demo-acts"><span class="demo-a">Retire</span><span class="demo-a">Wipe</span><span class="demo-a">Delete</span><br><span class="demo-a">Sync</span><span class="demo-a">Restart</span><br><span class="demo-a" id="demo-cd">Collect diagnostics<span id="demo-cdf" data-layout-allow-overlap>Collect diagnostics</span></span></div>
+      <div id="demo-dlg" data-layout-allow-occlusion><b>Collect diagnostics</b><p>Recolher os logs deste PC, sem interromper o utilizador.</p><span id="demo-ok">Collect data</span></div>
+      <div id="demo-toast">Collect diagnostics: Pending</div>
+    </div>
+    <div class="demo-v" id="demo-v3">
+      <div class="demo-c">Monitor &rsaquo; Device diagnostics</div>
+      <div id="demo-row">MPM-LT-027<div class="demo-st" id="demo-p" style="color:#8A5A00">Pending</div><div class="demo-st" id="demo-d" style="color:#0B6A0B">Complete</div><div id="demo-more">&hellip;</div></div>
+      <div id="demo-menu">Download</div>
+    </div>
+  </div>
+  <svg id="demo-cur" viewBox="0 0 37 46"><path d="M3 2v34l8.500-8 6 14 6.500-3-6-13.500H30z" fill="#14171F" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+  <div id="demo-flood"></div>
+</div>
+<script>
+{const tl=gsap.timeline({paused:true});
+const show=(s,t)=>tl.fromTo(s,{autoAlpha:0},{autoAlpha:1,duration:.12,ease:'none'},t), hide=(s,t)=>tl.to(s,{autoAlpha:0,duration:.1,ease:'none'},t);
+const step=(s,a,b)=>{tl.fromTo(s,{autoAlpha:0,filter:'blur(8px)'},{autoAlpha:1,filter:'blur(0px)',duration:.18},a); if(b)hide(s,b)};
+const cur=(x,y,t,d)=>tl.to('#demo-cur',{x,y,duration:d,ease:'power2.inOut'},t);
+const press=t=>{tl.to('#demo-cur',{scale:.82,duration:.07,transformOrigin:'0% 0%'},t-.07);tl.to('#demo-cur',{scale:1,duration:.12},t)};
+tl.fromTo('#demo-win',{y:1450},{y:0,duration:.55,ease:'expo.out'},0);
+step('#demo-s1',.1,1.95);step('#demo-s2',2.05,3.95);step('#demo-s3',4.05,6.5);step('#demo-s4',6.6);
+tl.fromTo('#demo-cur',{x:860,y:1500},{x:560,y:858,duration:.65,ease:'power2.inOut'},.85);
+press(1.75);tl.fromTo('#demo-sel',{autoAlpha:0},{autoAlpha:1,duration:.05},1.75);
+hide('#demo-v1',1.95);show('#demo-v2',2.05);
+cur(440,1046,2.7,.6);press(3.7);tl.fromTo('#demo-cdf',{autoAlpha:0},{autoAlpha:1,duration:.05},3.7);
+hide('#demo-acts',3.9);tl.fromTo('#demo-dlg',{autoAlpha:0,y:60},{autoAlpha:1,y:0,duration:.35,ease:'power4.out'},3.95);
+cur(360,1094,4.6,.5);press(5.4);tl.to('#demo-ok',{backgroundColor:'#0A3F73',duration:.05},5.4);
+hide('#demo-dlg',5.55);tl.fromTo('#demo-toast',{autoAlpha:0,x:260},{autoAlpha:1,x:0,duration:.35,ease:'power4.out'},5.6);
+hide('#demo-v2',6.5);show('#demo-v3',6.6);
+tl.set('#demo-p',{autoAlpha:0},7.5);tl.fromTo('#demo-d',{autoAlpha:0},{autoAlpha:1,duration:.05},7.5);
+cur(742,780,7.6,.55);press(8.35);tl.fromTo('#demo-menu',{autoAlpha:0,scaleY:.4,transformOrigin:'50% 0%'},{autoAlpha:1,scaleY:1,duration:.18,ease:'power3.out'},8.4);
+cur(700,975,8.65,.4);press(9.25);
+tl.fromTo('#demo-flood',{clipPath:'circle(0px at 700px 975px)'},{clipPath:'circle(1250px at 700px 975px)',duration:.38,ease:'power2.in'},9.3);
+window.__timelines['demo']=tl;}
+</script>
+</template>

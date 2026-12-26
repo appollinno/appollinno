@@ -1,0 +1,32 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden;background:#0F4C9C;color:#fff;font-family:Inter,sans-serif}
+#root *{box-sizing:border-box;margin:0;padding:0}
+#pay-title{position:absolute;left:120px;top:296px;width:768px;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:92px;line-height:1.03;letter-spacing:-.03em}
+.pay-f{position:absolute;left:120px;width:660px;height:84px;background:#fff;color:#14171F;border-radius:8px;font-family:'JetBrains Mono',monospace;font-weight:700;font-size:32px;line-height:84px;padding-left:28px}
+#pay-back{position:absolute;left:150px;top:1080px;width:600px;height:420px}
+#pay-front{position:absolute;left:120px;top:1130px;width:660px;height:390px;background:#FFC83D;border-radius:24px}
+#pay-lab{position:absolute;left:36px;top:26px;color:#14171F;font-family:'Archivo Black',sans-serif;font-size:64px}
+#pay-flood{position:absolute;left:120px;top:1130px;width:660px;height:390px;border-radius:24px;background:#FFC83D}
+</style>
+<div id="root" data-composition-id="payoff" data-width="1080" data-height="1920">
+  <h2 id="pay-title">Vem tudo num só ficheiro</h2>
+  <svg id="pay-back" viewBox="0 0 600 420"><path d="M0 28Q0 4 24 4H210l50 52H576q24 0 24 24V420H0z" fill="#D99A0B"/></svg>
+  <div class="pay-f" style="top:540px">Event Viewer</div>
+  <div class="pay-f" style="top:640px">IntuneManagementExtension</div>
+  <div class="pay-f" style="top:740px">dsregcmd /status</div>
+  <div class="pay-f" style="top:840px">msinfo32.log</div>
+  <div class="pay-f" style="top:940px">ipconfig /all</div>
+  <div id="pay-front"><div id="pay-lab" data-layout-allow-occlusion>logs.zip</div></div>
+  <div id="pay-flood"></div>
+</div>
+<script>
+{const tl=gsap.timeline({paused:true});
+tl.fromTo('#pay-title',{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:.18},.1);
+tl.fromTo(['#pay-back','#pay-front'],{y:900},{y:0,duration:.5,ease:'expo.out'},0);
+gsap.utils.toArray('.pay-f').forEach((e,i)=>tl.fromTo(e,{y:1180-(540+i*100),scaleX:.85,opacity:0},{y:0,scaleX:1,opacity:1,duration:.5,ease:'power4.out'},.55+i*.2));
+tl.fromTo('#pay-flood',{opacity:0},{opacity:1,duration:.05},4.5);
+tl.fromTo('#pay-flood',{scale:1},{scale:9,duration:.42,ease:'power2.in'},4.52);
+window.__timelines['payoff']=tl;}
+</script>
+</template>

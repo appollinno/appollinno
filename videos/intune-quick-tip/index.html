@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Intune Quick Tip: Collect diagnostics</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #FFC83D; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25" data-width="1080" data-height="1920">
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="4.2" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="demo" data-composition-id="demo" data-composition-src="compositions/demo.html" data-start="4.2" data-duration="9.7" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="payoff" data-composition-id="payoff" data-composition-src="compositions/payoff.html" data-start="13.9" data-duration="5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="close" data-composition-id="close" data-composition-src="compositions/close.html" data-start="18.9" data-duration="6.1" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <audio id="sfx-1" src="assets/sfx/pop.mp3" data-start="1.25" data-duration="0.72" data-track-index="2" data-volume="0.5"></audio>
+      <audio id="sfx-2" src="assets/sfx/pop.mp3" data-start="2.25" data-duration="0.72" data-track-index="2" data-volume="0.5"></audio>
+      <audio id="sfx-3" src="assets/sfx/whoosh.mp3" data-start="3.75" data-duration="0.57" data-track-index="2" data-volume="0.4"></audio>
+      <audio id="sfx-4" src="assets/sfx/click.mp3" data-start="5.95" data-duration="0.37" data-track-index="2" data-volume="0.8"></audio>
+      <audio id="sfx-5" src="assets/sfx/click.mp3" data-start="7.90" data-duration="0.37" data-track-index="2" data-volume="0.8"></audio>
+      <audio id="sfx-6" src="assets/sfx/click.mp3" data-start="9.60" data-duration="0.37" data-track-index="2" data-volume="0.8"></audio>
+      <audio id="sfx-7" src="assets/sfx/click.mp3" data-start="12.55" data-duration="0.37" data-track-index="2" data-volume="0.8"></audio>
+      <audio id="sfx-8" src="assets/sfx/click.mp3" data-start="13.45" data-duration="0.37" data-track-index="2" data-volume="0.8"></audio>
+      <audio id="sfx-9" src="assets/sfx/whoosh-short.mp3" data-start="14.40" data-duration="0.57" data-track-index="2" data-volume="0.4"></audio>
+      <audio id="sfx-10" src="assets/sfx/whoosh.mp3" data-start="18.35" data-duration="0.57" data-track-index="2" data-volume="0.4"></audio>
+      <audio id="sfx-11" src="assets/sfx/pop.mp3" data-start="18.95" data-duration="0.72" data-track-index="2" data-volume="0.5"></audio>
+      <audio id="sfx-12" src="assets/sfx/pop.mp3" data-start="19.80" data-duration="0.72" data-track-index="2" data-volume="0.5"></audio>
+      <audio id="sfx-13" src="assets/sfx/click-soft.mp3" data-start="22.90" data-duration="0.37" data-track-index="2" data-volume="0.8"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

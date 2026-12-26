@@ -1,0 +1,31 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden;background:#FFC83D;color:#14171F;font-family:Inter,sans-serif}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.close-n{position:absolute;left:124px;font-family:'Archivo Black',sans-serif;font-size:330px;line-height:300px;letter-spacing:-.05em}
+.close-l{position:absolute;left:120px;width:660px;font-weight:700;font-size:50px;line-height:1.15}
+#close-end{position:absolute;left:120px;top:296px;width:768px;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:104px;line-height:1.02;letter-spacing:-.03em}
+#close-bm{position:absolute;left:120px;top:760px;width:220px;height:290px}
+#close-req{position:absolute;left:120px;top:1110px;width:640px;font-size:36px;line-height:1.35;font-weight:700}
+</style>
+<div id="root" data-composition-id="close" data-width="1080" data-height="1920">
+  <div id="close-a" style="position:absolute;inset:0">
+    <div class="close-n" id="close-n1" style="top:325px">25</div><div class="close-l" id="close-l1" style="top:643px">PCs por ação em massa</div>
+    <div class="close-n" id="close-n2" style="top:780px">28</div><div class="close-l" id="close-l2" style="top:1098px">dias guardados no Intune</div>
+  </div>
+  <div id="close-b" style="position:absolute;inset:0">
+    <h2 id="close-end">Guarde para o próximo ticket</h2>
+    <svg id="close-bm" viewBox="0 0 220 290"><path id="close-fill" d="M14 14H206V270L110 196L14 270Z" fill="#0F6CBD"/><path d="M14 14H206V270L110 196L14 270Z" fill="none" stroke="#14171F" stroke-width="20" stroke-linejoin="round"/></svg>
+    <p id="close-req">Para PCs Windows da empresa, ligados e online.</p>
+  </div>
+</div>
+<script>
+{const tl=gsap.timeline({paused:true});
+tl.fromTo(['#close-n1','#close-l1'],{opacity:0,x:-160},{opacity:1,x:0,duration:.4,ease:'expo.out',stagger:.08},.02);
+tl.fromTo(['#close-n2','#close-l2'],{opacity:0,x:-160},{opacity:1,x:0,duration:.4,ease:'expo.out',stagger:.08},.9);
+tl.fromTo('#close-a',{autoAlpha:1,y:0},{autoAlpha:0,y:-300,duration:.22,ease:'power3.in'},3.1);
+tl.fromTo('#close-b',{autoAlpha:0},{autoAlpha:1,duration:.12},3.32);
+tl.fromTo('#close-fill',{clipPath:'inset(100% 0% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:.4,ease:'power3.out'},4.0);
+window.__timelines['close']=tl;}
+</script>
+</template>

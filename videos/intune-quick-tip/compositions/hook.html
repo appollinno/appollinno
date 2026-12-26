@@ -1,0 +1,37 @@
+<template>
+<style>
+#root{position:absolute;inset:0;overflow:hidden;background:#FFC83D;color:#14171F;font-family:Inter,sans-serif}
+#root *{box-sizing:border-box;margin:0;padding:0}
+#hook-tag{position:absolute;left:120px;top:292px;font-weight:700;font-size:34px;background:#14171F;color:#FFC83D;padding:10px 20px}
+#hook-title{position:absolute;left:120px;top:384px;width:768px;font-family:'Archivo Black',sans-serif;font-weight:400;font-size:104px;line-height:1.02;letter-spacing:-.03em}
+#hook-chat{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.hook-b{position:absolute;font-size:48px;line-height:1.2;font-weight:400;padding:28px 36px;border-radius:32px}
+#hook-b1{right:300px;top:760px;width:560px;background:#0F6CBD;color:#fff;border-bottom-right-radius:6px}
+#hook-dots{left:120px;top:962px;width:148px;height:114px;background:#fff;border-bottom-left-radius:6px}
+#hook-dots i{position:absolute;top:48px;width:18px;height:18px;border-radius:50%;background:#7A808C}
+#hook-b2{left:120px;top:962px;background:#fff;border-bottom-left-radius:6px}
+#hook-b3{left:120px;top:1102px;background:#fff;border-bottom-left-radius:6px}
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+  <div id="hook-world" style="position:absolute;inset:0">
+    <div id="hook-tag">Intune Quick Tip</div>
+    <h1 id="hook-title">Ainda pede os logs ao utilizador?</h1>
+    <div id="hook-chat">
+      <div class="hook-b" id="hook-b1">Podes enviar-me os logs do teu PC?</div>
+      <div class="hook-b" id="hook-dots"><i style="left:36px"></i><i style="left:65px"></i><i style="left:94px"></i></div>
+      <div class="hook-b" id="hook-b2">O que são logs?</div>
+      <div class="hook-b" id="hook-b3">Reiniciei, serve?</div>
+    </div>
+  </div>
+</div>
+<script>
+{const tl=gsap.timeline({paused:true});
+tl.fromTo('#hook-dots',{opacity:0},{opacity:1,duration:.1},.45);
+tl.fromTo('#hook-dots i',{opacity:.3},{opacity:1,duration:.18,stagger:.14,repeat:1,yoyo:true},.5);
+tl.set('#hook-dots',{opacity:0},1.25);
+tl.fromTo('#hook-b2',{opacity:0,scale:.7,transformOrigin:'0% 100%'},{opacity:1,scale:1,duration:.3,ease:'power4.out'},1.25);
+tl.fromTo('#hook-b3',{opacity:0,scale:.7,transformOrigin:'0% 100%'},{opacity:1,scale:1,duration:.3,ease:'power4.out'},2.25);
+tl.fromTo('#hook-world',{y:0},{y:-1920,duration:.4,ease:'power3.in'},3.8);
+window.__timelines['hook']=tl;}
+</script>
+</template>

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { AnimatedBean } from "@/components/home/AnimatedBean";
+import { InteractiveBean } from "@/components/home/InteractiveBean";
 
 interface CraftsmanshipStoryProps {
   image: { url: string; alt: string };
@@ -36,13 +36,15 @@ export function CraftsmanshipStory({ image }: CraftsmanshipStoryProps) {
             It&apos;s slower, and more expensive, than roasting in bulk. We
             think the cup is worth it.
           </p>
-          <Link
-            href="/our-story"
-            className="mt-6 inline-block border-b border-foreground pb-1 text-sm font-semibold uppercase tracking-wide"
-          >
-            Read our full story
-          </Link>
-          <AnimatedBean className="absolute -left-6 -top-10 hidden h-20 w-16 opacity-20 md:block" />
+          <div className="mt-6 flex max-w-lg items-center justify-between gap-6">
+            <Link
+              href="/our-story"
+              className="inline-block border-b border-foreground pb-1 text-sm font-semibold uppercase tracking-wide"
+            >
+              Read our full story
+            </Link>
+            <InteractiveBean className="hidden h-36 w-36 shrink-0 md:block lg:h-52 lg:w-52" />
+          </div>
         </motion.div>
 
         <motion.div

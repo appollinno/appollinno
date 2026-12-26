@@ -21,27 +21,34 @@ export function AccountNav({ userName }: { userName: string }) {
   }
 
   return (
-    <aside className="md:w-56">
-      <p className="font-display text-lg">Hi, {userName.split(" ")[0]}</p>
-      <nav className="mt-6 flex flex-col gap-1">
-        {LINKS.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className={cn(
-              "px-3 py-2 text-sm",
-              pathname === link.href
-                ? "bg-primary text-primary-foreground"
-                : "text-foreground-muted hover:text-foreground"
-            )}
-          >
-            {link.label}
-          </Link>
-        ))}
+    <aside>
+      <p className="font-display text-xl">Hi, {userName.split(" ")[0]}</p>
+      <nav
+        aria-label="Account"
+        className="mt-4 flex flex-wrap gap-x-6 md:flex-col md:border-t md:border-border"
+      >
+        {LINKS.map((link) => {
+          const current = pathname === link.href;
+          return (
+            <Link
+              key={link.href}
+              href={link.href}
+              aria-current={current ? "page" : undefined}
+              className={cn(
+                "flex min-h-11 items-center underline-offset-4 md:border-b md:border-border",
+                current
+                  ? "font-semibold text-foreground underline"
+                  : "text-foreground-muted hover:text-foreground"
+              )}
+            >
+              {link.label}
+            </Link>
+          );
+        })}
         <button
           type="button"
           onClick={handleLogout}
-          className="mt-4 px-3 py-2 text-left text-sm text-foreground-muted hover:text-foreground"
+          className="min-h-11 text-left text-foreground-muted hover:text-foreground"
         >
           Sign Out
         </button>

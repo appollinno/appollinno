@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored agent skills (installed via `skills add`, tracked in
+    // skills-lock.json). Third-party content, not project source — linting it
+    // reports errors in other people's fixtures and scripts.
+    ".agents/**",
+    ".claude/skills/**",
   ]),
 ]);
 

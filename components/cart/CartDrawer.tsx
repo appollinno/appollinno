@@ -92,12 +92,12 @@ export function CartDrawer() {
             className="fixed right-0 top-0 z-[75] flex h-full w-full max-w-md flex-col bg-background shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-border px-6 py-5">
-              <h2 className="font-display text-xl">Your Cart</h2>
+              <h2 className="font-display text-3xl tracking-tight-display">Your Cart</h2>
               <button
                 type="button"
                 onClick={close}
                 aria-label="Close cart"
-                className="text-foreground-muted hover:text-foreground"
+                className="-mr-3 flex h-11 w-11 items-center justify-center text-foreground-muted hover:text-foreground"
               >
                 <X size={20} />
               </button>
@@ -105,7 +105,7 @@ export function CartDrawer() {
 
             {lines.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
-                <p className="text-foreground-muted">Your cart is empty.</p>
+                <p className="font-display text-2xl">Your cart is empty.</p>
                 <Link
                   href="/shop"
                   onClick={close}
@@ -134,7 +134,7 @@ export function CartDrawer() {
                       <div className="flex flex-1 flex-col">
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <p className="text-sm font-medium">{line.name}</p>
+                            <p className="font-display text-lg leading-tight">{line.name}</p>
                             <p className="text-xs text-foreground-muted">
                               {line.variantLabel}
                             </p>
@@ -143,16 +143,17 @@ export function CartDrawer() {
                             type="button"
                             onClick={() => removeLine(line.variantId)}
                             aria-label={`Remove ${line.name} from cart`}
-                            className="text-foreground-muted hover:text-foreground"
+                            className="-mr-3 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center text-foreground-muted hover:text-foreground"
                           >
                             <X size={16} />
                           </button>
                         </div>
                         <div className="mt-2 flex items-center justify-between">
-                          <div className="flex items-center gap-3 border border-border px-2 py-1">
+                          <div className="flex items-center border border-foreground/60">
                             <button
                               type="button"
                               aria-label="Decrease quantity"
+                              className="flex h-11 w-11 items-center justify-center hover:bg-surface"
                               onClick={() =>
                                 setQuantity(line.variantId, line.quantity - 1)
                               }
@@ -165,6 +166,7 @@ export function CartDrawer() {
                             <button
                               type="button"
                               aria-label="Increase quantity"
+                              className="flex h-11 w-11 items-center justify-center hover:bg-surface"
                               onClick={() =>
                                 setQuantity(line.variantId, line.quantity + 1)
                               }
@@ -192,7 +194,7 @@ export function CartDrawer() {
                       <span>-{formatPrice(discount)}</span>
                     </div>
                   )}
-                  <div className="mt-2 flex justify-between font-display text-lg">
+                  <div className="data-figures mt-2 flex justify-between font-display text-2xl">
                     <span>Total</span>
                     <span>{formatPrice(subtotal - discount)}</span>
                   </div>

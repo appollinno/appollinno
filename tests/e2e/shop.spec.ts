@@ -24,4 +24,29 @@ test.describe("Shop catalog", () => {
     await expect(page.getByText("Brewing Recommendations")).toBeVisible();
     await expect(page.getByText("Tasting Notes")).toBeVisible();
   });
+
+  test("filters by roast level and clears on a second press", async ({ page }) => {
+    await page.goto("/shop");
+    const dark = page.getByRole("button", { name: "Dark", exact: true });
+    await dark.click();
+    await expect(dark).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("status").filter({ hasText: "2 products" })).toBeVisible();
+    await dark.click();
+    await expect(page.getByRole("status").filter({ hasText: "11 products" })).toBeVisible();
+  });
+
+  test("applies the category in the URL, including when it changes in place", async ({ page }) => {
+    await page.goto("/shop?category=Blends");
+    await expect(page.getByRole("status").filter({ hasText: "2 products" })).toBeVisible();
+    await page.getByRole("contentinfo").getByRole("link", { name: "Decaf" }).click();
+    await expect(page.getByRole("status").filter({ hasText: "1 product" })).toBeVisible();
+  });
+
+  test("homepage roast picker lists the lots at that roast", async ({ page }) => {
+    await page.goto("/");
+    const picker = page.getByRole("region", { name: "Find your roast" });
+    await picker.getByRole("button", { name: "Medium-Dark" }).click();
+    await expect(picker.getByRole("listitem")).toHaveCount(1);
+    await expect(picker.getByRole("link", { name: /Guatemala Antigua/ })).toBeVisible();
+  });
 });

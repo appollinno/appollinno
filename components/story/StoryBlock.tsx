@@ -1,69 +1,62 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface StoryBlockProps {
-  eyebrow: string;
+  id: string;
   title: string;
   paragraphs: string[];
   image: { url: string; alt: string };
-  reverse?: boolean;
-  /** Set on the first block on a page — it's likely above the fold and
-   * Next.js flags it as a probable LCP element without this. */
-  priority?: boolean;
+  /** Which side the photograph sits on, and its shape. */
+  layout: "left" | "right" | "wide";
 }
 
-export function StoryBlock({
-  eyebrow,
-  title,
-  paragraphs,
-  image,
-  reverse,
-  priority = false,
-}: StoryBlockProps) {
+export function StoryBlock({ id, title, paragraphs, image, layout }: StoryBlockProps) {
+  const wide = layout === "wide";
   return (
-    <div className="grid gap-10 py-16 md:grid-cols-2 md:items-center md:gap-16">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.97 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.6 }}
-        className={cn(
-          "relative aspect-[4/5] overflow-hidden",
-          reverse ? "md:order-2" : "md:order-1"
-        )}
-      >
-        <Image
-          src={image.url}
-          alt={image.alt}
-          fill
-          loading={priority ? "eager" : undefined}
-          fetchPriority={priority ? "high" : undefined}
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover"
-        />
-      </motion.div>
-      <motion.div
-        initial={{ opacity: 0, x: reverse ? 24 : -24 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.6 }}
-        className={reverse ? "md:order-1" : "md:order-2"}
-      >
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
-          {eyebrow}
-        </p>
-        <h2 className="mt-2 font-display text-3xl tracking-tight-display md:text-4xl">
-          {title}
-        </h2>
-        <div className="mt-5 space-y-4 text-foreground-muted">
-          {paragraphs.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
+    <section id={id} className="scroll-mt-24 border-t border-border py-16 md:py-24">
+      <div className="grid gap-10 md:grid-cols-12 md:gap-x-14">
+        <div
+          className={cn(
+            "reveal relative overflow-hidden",
+            wide ? "aspect-[4/3] md:col-span-12 md:aspect-[21/9]" : "aspect-[4/5] md:col-span-6",
+            layout === "right" && "md:order-2 md:col-start-7"
+          )}
+        >
+          <Image
+            src={image.url}
+            alt={image.alt}
+            fill
+            sizes={wide ? "(min-width: 1280px) 1216px, 100vw" : "(min-width: 768px) 50vw, 100vw"}
+            className="object-cover"
+          />
         </div>
-      </motion.div>
-    </div>
+        <div
+          className={cn(
+            wide
+              ? "grid gap-6 md:col-span-12 md:grid-cols-12 md:gap-x-14"
+              : "md:sticky md:top-28 md:col-span-6 md:self-start"
+          )}
+        >
+          <h2
+            className={cn(
+              "text-balance font-display text-4xl leading-none tracking-tight-display md:text-6xl",
+              wide && "md:col-span-6"
+            )}
+          >
+            {title}
+          </h2>
+          <div
+            className={cn(
+              "max-w-prose space-y-5 text-lg leading-relaxed text-foreground-muted",
+              wide ? "md:col-span-6" : "mt-8"
+            )}
+          >
+            {paragraphs.map((p) => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

@@ -1,40 +1,27 @@
-import { Star } from "lucide-react";
+import { Stars } from "@/components/ui/Stars";
+import { formatDate } from "@/lib/utils";
 import type { Product } from "@/lib/types";
 
 export function ReviewsList({ product }: { product: Product }) {
   return (
-    <section className="mt-16 border-t border-border pt-10">
-      <div className="flex items-center gap-3">
-        <h2 className="font-display text-2xl">Customer Reviews</h2>
-        <div className="flex items-center gap-1 text-caramel">
-          <Star size={16} className="fill-caramel" />
-          <span className="text-sm text-foreground">
-            {product.rating.toFixed(1)} ({product.reviewCount})
-          </span>
-        </div>
+    <section id="reviews" className="grid scroll-mt-24 gap-10 border-t border-border py-20 md:grid-cols-12">
+      <div className="md:col-span-4">
+        <h2 className="font-display text-3xl tracking-tight-display">Customer Reviews</h2>
+        <p className="data-figures mt-6 font-display text-7xl leading-none">
+          {product.rating.toFixed(1)}
+        </p>
+        <Stars rating={product.rating} size={16} className="mt-4" />
+        <p className="mt-2 text-sm text-foreground-muted">{product.reviewCount} reviews</p>
       </div>
 
-      <ul className="mt-8 grid gap-6 md:grid-cols-2">
+      <ul className="md:col-span-7 md:col-start-6">
         {product.reviews.map((review) => (
-          <li key={review.id} className="border border-border p-5">
-            <div className="flex items-center gap-1 text-caramel" aria-hidden="true">
-              {Array.from({ length: 5 }).map((_, idx) => (
-                <Star
-                  key={idx}
-                  size={13}
-                  className={idx < review.rating ? "fill-caramel" : "fill-transparent"}
-                />
-              ))}
-            </div>
-            <h3 className="mt-2 text-sm font-semibold">{review.title}</h3>
-            <p className="mt-1 text-sm text-foreground-muted">{review.body}</p>
-            <p className="mt-3 text-xs text-foreground-muted">
-              {review.author} ·{" "}
-              {new Date(review.date).toLocaleDateString("en-US", {
-                month: "short",
-                day: "numeric",
-                year: "numeric",
-              })}
+          <li key={review.id} className="border-b border-border py-7 first:pt-0 last:border-b-0">
+            <Stars rating={review.rating} />
+            <h3 className="mt-3 font-display text-2xl leading-tight">{review.title}</h3>
+            <p className="mt-2 leading-relaxed">{review.body}</p>
+            <p className="mt-3 text-sm text-foreground-muted">
+              {review.author}, {formatDate(review.date, "short")}
             </p>
           </li>
         ))}

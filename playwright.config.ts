@@ -1,4 +1,14 @@
+import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
+
+// Claude Code's cloud environment ships its own Chromium at this path. Anywhere
+// else (GitHub Actions, a laptop) use the one `playwright install` downloads.
+const PREINSTALLED_CHROMIUM = "/opt/pw-browsers/chromium";
+
+const launchOptions = {
+  executablePath: existsSync(PREINSTALLED_CHROMIUM) ? PREINSTALLED_CHROMIUM : undefined,
+  args: ["--headless", "--no-sandbox"],
+};
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -20,10 +30,7 @@ export default defineConfig({
       name: "chromium",
       use: {
         ...devices["Desktop Chrome"],
-        launchOptions: {
-          executablePath: "/opt/pw-browsers/chromium",
-          args: ["--headless", "--no-sandbox"],
-        },
+        launchOptions,
       },
     },
     {
@@ -36,10 +43,7 @@ export default defineConfig({
         viewport: { width: 390, height: 844 },
         userAgent:
           "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Mobile Safari/537.36",
-        launchOptions: {
-          executablePath: "/opt/pw-browsers/chromium",
-          args: ["--headless", "--no-sandbox"],
-        },
+        launchOptions,
       },
     },
   ],

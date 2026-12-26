@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { formatPrice } from "@/lib/utils";
 import type { Order } from "@/lib/orders";
@@ -46,8 +45,8 @@ export default function ConfirmationPage() {
 
   if (!order) {
     return (
-      <div className="mx-auto max-w-xl px-5 py-28 text-center md:px-8">
-        <h1 className="font-display text-3xl">No recent order found</h1>
+      <div className="mx-auto flex min-h-[80vh] max-w-7xl flex-col items-start justify-center px-5 py-28 md:px-8">
+        <h1 className="font-display text-5xl leading-none tracking-tight-display md:text-8xl">No recent order found</h1>
         <p className="mt-3 text-foreground-muted">
           We couldn&apos;t find an order for this session.
         </p>
@@ -59,19 +58,21 @@ export default function ConfirmationPage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-5 py-28 text-center md:px-8">
-      <CheckCircle2 size={48} className="mx-auto text-accent" />
-      <h1 className="mt-4 font-display text-3xl md:text-4xl">Order Confirmed</h1>
-      <p className="mt-3 text-foreground-muted">
-        Thank you — your order <span className="font-semibold">{order.orderNumber}</span>{" "}
-        has been placed. A confirmation has been sent to {order.shippingAddress.email}.
+    <div className="mx-auto max-w-7xl px-5 pb-28 pt-28 md:px-8 md:pt-36">
+      <h1 className="font-display text-5xl leading-none tracking-tight-display md:text-8xl">
+        Order Confirmed
+      </h1>
+      <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground-muted">
+        Thank you — your order{" "}
+        <span className="font-semibold text-foreground">{order.orderNumber}</span> has been
+        placed. A confirmation has been sent to {order.shippingAddress.email}.
       </p>
 
-      <div className="mt-10 border border-border p-6 text-left">
-        <h2 className="font-display text-lg">Order Summary</h2>
+      <div className="mt-12 max-w-2xl bg-surface p-6 md:p-8">
+        <h2 className="font-display text-2xl tracking-tight-display">Order Summary</h2>
         <ul className="mt-4 space-y-2 text-sm">
           {order.items.map((item, i) => (
-            <li key={i} className="flex justify-between">
+            <li key={i} className="flex justify-between gap-6">
               <span className="text-foreground-muted">
                 {item.name} ({item.variantLabel}) × {item.quantity}
               </span>
@@ -79,13 +80,13 @@ export default function ConfirmationPage() {
             </li>
           ))}
         </ul>
-        <div className="mt-4 flex justify-between border-t border-border pt-4 font-display text-lg">
+        <div className="mt-4 flex justify-between border-t border-border pt-4 font-display text-2xl">
           <span>Total</span>
           <span>{formatPrice(order.totalCents)}</span>
         </div>
       </div>
 
-      <div className="mt-10 flex justify-center gap-4">
+      <div className="mt-10 flex flex-wrap gap-4">
         <Button href="/shop" variant="secondary">
           Continue Shopping
         </Button>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
@@ -15,6 +16,7 @@ const NAV_LINKS = [
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
@@ -30,13 +32,28 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Unscrolled, the bar is transparent. On most routes that sits over the
+  // ivory page background, so the default dark text is correct. On the
+  // homepage it sits over the hero photograph, where dark-on-dark left the
+  // wordmark and links barely legible. Darkening the hero can't fix it —
+  // the text itself is dark — so the type inverts to cream for that case
+  // only. Scrolled (or mobile menu open) always has a solid background and
+  // keeps the normal tokens.
+  const overHero = pathname === "/" && !scrolled && !mobileOpen;
+
   return (
     <header
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-colors duration-300",
         scrolled || mobileOpen
           ? "bg-background/95 backdrop-blur-sm border-b border-border"
-          : "bg-transparent"
+          : overHero
+            ? // A real scrim, not a reliance on whatever the hero photo
+              // happens to show under the bar. It also keeps the type legible
+              // if the image fails to load, and fades out so the hero still
+              // reads as full-bleed.
+              "bg-gradient-to-b from-charcoal/90 via-charcoal/70 to-transparent"
+            : "bg-transparent"
       )}
     >
       <nav
@@ -45,10 +62,16 @@ export function Navbar() {
       >
         <Link
           href="/"
-          className="font-display text-xl tracking-tight-display text-foreground"
+          className={cn(
+            "font-display text-xl tracking-tight-display",
+            // Note: contrast.spec.ts does NOT cover this text. It skips
+            // translucent colours and cannot see photos or gradients, so
+            // re-measure rendered pixels if the hero image or scrim changes.
+            overHero ? "text-cream/90" : "text-foreground"
+          )}
         >
           Appollo
-          <span className="text-accent">.</span>
+          <span className={overHero ? undefined : "text-accent"}>.</span>
         </Link>
 
         <ul className="hidden items-center gap-8 md:flex">
@@ -56,7 +79,12 @@ export function Navbar() {
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="text-sm font-medium text-foreground-muted transition-colors hover:text-foreground"
+                className={cn(
+                  "text-sm font-medium transition-colors",
+                  overHero
+                    ? "text-cream/85 hover:text-cream"
+                    : "text-foreground-muted hover:text-foreground"
+                )}
               >
                 {link.label}
               </Link>
@@ -68,14 +96,24 @@ export function Navbar() {
           <Link
             href="/shop?focus=search"
             aria-label="Search products"
-            className="hidden text-foreground-muted transition-colors hover:text-foreground sm:block"
+            className={cn(
+              "hidden transition-colors sm:block",
+              overHero
+                ? "text-cream/85 hover:text-cream"
+                : "text-foreground-muted hover:text-foreground"
+            )}
           >
             <Search size={20} />
           </Link>
           <Link
             href="/account"
             aria-label="Account"
-            className="hidden text-foreground-muted transition-colors hover:text-foreground sm:block"
+            className={cn(
+              "hidden transition-colors sm:block",
+              overHero
+                ? "text-cream/85 hover:text-cream"
+                : "text-foreground-muted hover:text-foreground"
+            )}
           >
             <User size={20} />
           </Link>
@@ -83,7 +121,12 @@ export function Navbar() {
             type="button"
             onClick={toggleCart}
             aria-label={`Open cart, ${itemCount} items`}
-            className="relative text-foreground-muted transition-colors hover:text-foreground"
+            className={cn(
+              "relative transition-colors",
+              overHero
+                ? "text-cream/85 hover:text-cream"
+                : "text-foreground-muted hover:text-foreground"
+            )}
           >
             <ShoppingBag size={20} />
             {itemCount > 0 && (
@@ -94,7 +137,12 @@ export function Navbar() {
           </button>
           <button
             type="button"
-            className="text-foreground-muted transition-colors hover:text-foreground md:hidden"
+            className={cn(
+              "transition-colors md:hidden",
+              overHero
+                ? "text-cream/85 hover:text-cream"
+                : "text-foreground-muted hover:text-foreground"
+            )}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((v) => !v)}

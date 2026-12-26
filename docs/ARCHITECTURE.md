@@ -7,7 +7,8 @@
 | Framework | Next.js 16 (App Router, Turbopack, Cache Components) | Single codebase for frontend + API routes; React Server Components keep the catalog/content static-shell fast; Cache Components (PPR) lets auth-gated pages stay dynamic without losing a static shell elsewhere. |
 | Language | TypeScript | Shared types across data layer, API routes, and components. |
 | Styling | Tailwind CSS v4 | Design tokens live as CSS variables in `app/globals.css`; no separate `tailwind.config.js` in v4 — theme is declared inline via `@theme`. |
-| Animation | Framer Motion | Scroll-linked parallax (Hero), staggered reveals, page transitions (`app/template.tsx`), all gated behind `useReducedMotion()`. |
+| Design system | Tailwind v4 tokens + a 4-step **roast ramp** (`--roast-1`…`--roast-4`) | The ramp maps `Product.roastLevel` (Light→Dark) onto the brand palette, so a lot's roast renders identically in the hero, product cards and the PDP via one `<RoastMeter>`. Re-pitched lighter in dark mode: the light-theme espresso step measures ~1.2:1 on `--charcoal` and would fail WCAG 1.4.11. Always paired with a text label, so roast is never carried by colour alone. |
+| Animation | Framer Motion | Scroll-linked parallax and roast tint (Hero), cart drawer, product gallery, gated behind `useReducedMotion()`. Entrances and page fades are plain CSS (see Page layout conventions). |
 | Client state | Zustand (+ `persist`) | Cart (`lib/store/cart.ts`) and saved products (`lib/store/saved.ts`) — small, no need for a heavier state library. |
 | Database (designed, not yet connected) | PostgreSQL via Supabase | Schema in `supabase/migrations/0001_init.sql`: customers, products, variants, orders, reviews, journal, promos, with RLS policies. |
 | Testing | Vitest (unit) + Playwright (e2e) + axe-core | See `tests/`. |
@@ -64,3 +65,37 @@ Next.js 16's Cache Components is enabled (`next.config.ts`). Practical consequen
 - Pages that read `cookies()` (account/admin auth gates) are wrapped in `<Suspense>` with the auth check inside an async child component, so the rest of the layout can still be part of a static shell.
 - Any bare `new Date()`/`Date.now()` read during a component's render is flagged at build time as "unstable" (even inside a Client Component, since its SSR pass still executes). Values that differ between server and client (the footer's copyright year, the order-confirmation page's `sessionStorage` read) use `useSyncExternalStore` with a server-safe fallback — the officially recommended pattern — not `useState` + `useEffect`.
 - `useSearchParams()` (shop/journal search & filters) is wrapped in `<Suspense>` per Next's requirement.
+
+## Scroll-linked motion: a constraint worth knowing
+
+Framer Motion compiles a `useScroll`-driven `useTransform` into a native
+ScrollTimeline animation, which turns the transform's **input range into WAAPI
+keyframe offsets**. Those are only legal within `[0, 1]`, and must not be
+degenerate. An input range derived arithmetically (e.g. `start - 0.1` …
+`start + 0.35`) silently produces values like `-0.1` and `1.1`, and WAAPI then
+throws `Offsets must be monotonically non-decreasing` on mount — React discards
+the tree, so unrelated things (the nav button) detach mid-interaction. The hero's
+roast ramp therefore declares its scroll windows as explicit in-range constants
+(`ROAST_STOPS`, `TINT_WINDOWS` in `components/home/Hero.tsx`) rather than
+computing them.
+
+## Text over the hero photo: what the tests don't cover
+
+`tests/e2e/contrast.spec.ts` skips translucent text and resolves backgrounds
+from CSS colours only, so it cannot judge the navbar or hero copy over the
+photograph. If the hero image, scrims or tint change, check contrast against
+rendered pixels as well.
+
+## Page layout conventions
+
+- `PageHeader` opens every inner page; `Field` / `controlClass` style every
+  form control. Control outlines use 60% foreground because `--border` is only
+  a hairline and falls short of the 3:1 WCAG asks of form controls.
+- `.rise`, `.page-in` and `.reveal` (`app/globals.css`) are CSS-only
+  entrances. Prefer them to framer-motion's `initial={{ opacity: 0 }}`, which
+  puts invisible content in the server HTML until JavaScript runs.
+- `SearchParamsSync` is how the shop and journal read filters from the URL.
+  Calling `useSearchParams` in the list component itself would drop the list
+  from the prerendered HTML. Their controls stay disabled until hydration.
+- `FindYourRoast` uses fixed brand browns instead of the theme-aware ramp
+  tokens, so its text contrast is the same in light and dark mode.

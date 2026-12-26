@@ -15,8 +15,9 @@ export function ProductGallery({ images }: ProductGalleryProps) {
 
   return (
     <div>
-      <div className="relative aspect-square overflow-hidden bg-surface">
-        <AnimatePresence mode="wait">
+      <div className="relative aspect-square overflow-hidden bg-surface md:aspect-[5/6]">
+        {/* initial={false}: the first photo must be visible before hydration. */}
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={active}
             initial={{ opacity: prefersReducedMotion ? 1 : 0 }}
@@ -29,7 +30,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
               src={images[active].url}
               alt={images[active].alt}
               fill
-              priority
+              preload
               fetchPriority="high"
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"

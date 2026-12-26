@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { Field, FormError } from "@/components/ui/Field";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -26,58 +27,26 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="border border-accent bg-surface p-6 text-sm">
+      <p role="status" className="font-display text-2xl leading-snug">
         Thanks for reaching out — we&apos;ll get back to you within one
         business day.
-      </div>
+      </p>
     );
   }
 
+  const set = (key: keyof typeof form) => (value: string) =>
+    setForm((f) => ({ ...f, [key]: value }));
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block text-sm">
-          <span className="text-foreground-muted">Name</span>
-          <input
-            required
-            value={form.name}
-            onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-            className="mt-1 w-full border border-border px-3 py-2 outline-none focus-visible:border-primary"
-          />
-        </label>
-        <label className="block text-sm">
-          <span className="text-foreground-muted">Email</span>
-          <input
-            type="email"
-            required
-            value={form.email}
-            onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-            className="mt-1 w-full border border-border px-3 py-2 outline-none focus-visible:border-primary"
-          />
-        </label>
+    <form onSubmit={handleSubmit} className="space-y-5">
+      <div className="grid gap-5 sm:grid-cols-2">
+        <Field label="Name" value={form.name} onChange={set("name")} required autoComplete="name" />
+        <Field label="Email" type="email" value={form.email} onChange={set("email")} required autoComplete="email" />
       </div>
-      <label className="block text-sm">
-        <span className="text-foreground-muted">Subject</span>
-        <input
-          value={form.subject}
-          onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))}
-          className="mt-1 w-full border border-border px-3 py-2 outline-none focus-visible:border-primary"
-        />
-      </label>
-      <label className="block text-sm">
-        <span className="text-foreground-muted">Message</span>
-        <textarea
-          required
-          rows={5}
-          value={form.message}
-          onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-          className="mt-1 w-full border border-border px-3 py-2 outline-none focus-visible:border-primary"
-        />
-      </label>
-      {status === "error" && (
-        <p className="text-sm text-red-600">Something went wrong — please try again.</p>
-      )}
-      <Button type="submit" disabled={status === "loading"}>
+      <Field label="Subject" value={form.subject} onChange={set("subject")} />
+      <Field label="Message" value={form.message} onChange={set("message")} required rows={6} />
+      {status === "error" && <FormError>Something went wrong — please try again.</FormError>}
+      <Button type="submit" size="lg" disabled={status === "loading"}>
         {status === "loading" ? "Sending…" : "Send Message"}
       </Button>
     </form>

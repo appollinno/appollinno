@@ -406,7 +406,7 @@ export const PRODUCTS: Product[] = [
       { method: "French Press", ratio: "1:15", time: "4:00" },
     ],
     images: [
-      img("packaging", 0, "Coffee bag packaging for signature house blend"),
+      img("latte", 3, "A flat white in a red cup and saucer"),
       img("beans_closeup", 8, "Blended medium roast coffee beans"),
     ],
     variants: withSku("SIG-HSE", variants(1250)),
@@ -447,7 +447,7 @@ export const PRODUCTS: Product[] = [
       { method: "Moka Pot", ratio: "1:10", time: "4:30" },
     ],
     images: [
-      img("barista", 0, "Barista pulling an espresso shot"),
+      img("barista", 3, "Hands locking a portafilter into an espresso machine"),
       img("latte", 0, "Latte art poured over espresso"),
     ],
     variants: withSku("MID-ESP", variants(1400)),
@@ -487,7 +487,7 @@ export const PRODUCTS: Product[] = [
       { method: "Pour Over (V60)", ratio: "1:15", time: "3:00" },
     ],
     images: [
-      img("dripcoffee", 0, "Drip coffee maker brewing decaf coffee"),
+      img("latte", 0, "A dark cup of coffee topped with latte art"),
       img("beans_closeup", 9, "Decaf medium roast coffee beans"),
     ],
     variants: withSku("DEC-COL", variants(1500)),

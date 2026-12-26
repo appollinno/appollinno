@@ -2,7 +2,7 @@ import type { RoastLevel } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 /** The four roast steps in order, matching `RoastLevel` in lib/types.ts. */
-const ROAST_ORDER: readonly RoastLevel[] = [
+export const ROAST_ORDER: readonly RoastLevel[] = [
   "Light",
   "Medium",
   "Medium-Dark",

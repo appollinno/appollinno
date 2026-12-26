@@ -1,52 +1,43 @@
-"use client";
-
-import { motion } from "framer-motion";
-import { Star } from "lucide-react";
+import { Stars } from "@/components/ui/Stars";
 import type { Testimonial } from "@/lib/types";
 
 export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
-  return (
-    <section className="mx-auto max-w-7xl px-5 py-24 md:px-8">
-      <div className="text-center">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
-          From Our Customers
-        </p>
-        <h2 className="mt-2 font-display text-4xl tracking-tight-display md:text-5xl">
-          Loved, Cup After Cup
-        </h2>
-      </div>
+  const [lead, ...rest] = testimonials;
+  if (!lead) return null;
 
-      <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-        {testimonials.map((t, i) => (
-          <motion.figure
-            key={t.id}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.5, delay: i * 0.08 }}
-            className="flex flex-col border border-border p-6"
-          >
-            <div className="flex gap-1 text-caramel" aria-hidden="true">
-              {Array.from({ length: 5 }).map((_, idx) => (
-                <Star
-                  key={idx}
-                  size={14}
-                  className={idx < t.rating ? "fill-caramel" : "fill-transparent"}
-                />
-              ))}
-            </div>
-            <blockquote className="mt-4 flex-1 text-sm leading-relaxed text-foreground">
-              &ldquo;{t.quote}&rdquo;
-            </blockquote>
-            <figcaption className="mt-4 text-sm font-semibold">
-              {t.author}
-              <span className="block text-xs font-normal text-foreground-muted">
-                {t.location}
-              </span>
-            </figcaption>
-          </motion.figure>
+  return (
+    <section className="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+      <h2 className="font-display text-2xl tracking-tight-display text-accent">
+        Loved, Cup After Cup
+      </h2>
+
+      <figure className="reveal mt-8">
+        <blockquote className="max-w-5xl text-pretty font-display text-3xl leading-[1.12] tracking-tight-display md:text-6xl">
+          &ldquo;{lead.quote}&rdquo;
+        </blockquote>
+        <Attribution testimonial={lead} />
+      </figure>
+
+      <div className="mt-20 grid gap-10 border-t border-border pt-10 md:grid-cols-3">
+        {rest.map((t) => (
+          <figure key={t.id} className="flex flex-col">
+            <blockquote className="flex-1 leading-relaxed">&ldquo;{t.quote}&rdquo;</blockquote>
+            <Attribution testimonial={t} />
+          </figure>
         ))}
       </div>
     </section>
+  );
+}
+
+function Attribution({ testimonial }: { testimonial: Testimonial }) {
+  return (
+    <figcaption className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+      <Stars rating={testimonial.rating} />
+      <span>
+        <span className="font-semibold">{testimonial.author}</span>
+        <span className="text-foreground-muted">, {testimonial.location}</span>
+      </span>
+    </figcaption>
   );
 }

@@ -1,13 +1,8 @@
 "use client";
 
 import { useId, useState } from "react";
-import { cn } from "@/lib/utils";
 
-interface NewsletterFormProps {
-  variant?: "light" | "dark";
-}
-
-export function NewsletterForm({ variant = "light" }: NewsletterFormProps) {
+export function NewsletterForm() {
   const inputId = useId();
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">(
     "idle"
@@ -31,57 +26,34 @@ export function NewsletterForm({ variant = "light" }: NewsletterFormProps) {
     }
   }
 
-  const dark = variant === "dark";
-
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="flex w-full max-w-md flex-col gap-3 sm:flex-row"
-      noValidate
-    >
-      <label htmlFor={inputId} className="sr-only">
-        Email address
-      </label>
-      <input
-        id={inputId}
-        type="email"
-        required
-        placeholder="you@example.com"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        className={cn(
-          "w-full rounded-none border px-4 py-3 text-sm outline-none transition-colors",
-          dark
-            ? "border-cream/30 bg-transparent text-cream placeholder:text-cream/40 focus-visible:border-caramel"
-            : "border-border bg-background text-foreground placeholder:text-foreground-muted focus-visible:border-primary"
-        )}
-      />
-      <button
-        type="submit"
-        disabled={status === "loading"}
-        className={cn(
-          "shrink-0 px-6 py-3 text-sm font-semibold uppercase tracking-wide transition-opacity disabled:opacity-60",
-          dark
-            ? "bg-caramel text-charcoal"
-            : "bg-primary text-primary-foreground"
-        )}
-      >
-        {status === "loading" ? "Joining…" : "Subscribe"}
-      </button>
-      <span role="status" className="sr-only" aria-live="polite">
-        {status === "success" && "Subscribed successfully"}
-        {status === "error" && "Something went wrong, please try again"}
-      </span>
-      {status === "success" && (
-        <p
-          className={cn(
-            "text-xs sm:absolute sm:mt-12",
-            dark ? "text-caramel" : "text-accent"
-          )}
+    <form onSubmit={handleSubmit} noValidate>
+      <div className="flex w-full flex-col gap-3 sm:flex-row">
+        <label htmlFor={inputId} className="sr-only">
+          Email address
+        </label>
+        <input
+          id={inputId}
+          type="email"
+          required
+          autoComplete="email"
+          placeholder="you@example.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          className="w-full rounded-none border border-cream/60 bg-transparent px-4 py-3 text-base text-cream outline-none transition-colors placeholder:text-cream/65 focus-visible:border-caramel focus-visible:ring-1 focus-visible:ring-caramel"
+        />
+        <button
+          type="submit"
+          disabled={status === "loading"}
+          className="shrink-0 bg-caramel px-6 py-3 text-sm font-semibold uppercase tracking-wide text-charcoal transition-opacity hover:opacity-90 disabled:opacity-60"
         >
-          You&apos;re on the list — welcome to Appollo.
-        </p>
-      )}
+          {status === "loading" ? "Joining…" : "Subscribe"}
+        </button>
+      </div>
+      <p role="status" className="mt-3 min-h-5 text-sm text-cream">
+        {status === "success" && "You're on the list — welcome to Appollo."}
+        {status === "error" && "Something went wrong, please try again."}
+      </p>
     </form>
   );
 }

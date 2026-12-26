@@ -1,8 +1,5 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { Star } from "lucide-react";
 import type { Product } from "@/lib/types";
 import { RoastMeter } from "@/components/ui/RoastMeter";
@@ -20,13 +17,7 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
   const inStock = product.variants.some((v) => v.stock > 0);
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, ease: "easeOut" }}
-      className="group"
-    >
+    <div className="reveal group">
       <Link href={`/shop/${product.slug}`} className="block">
         <div className="relative aspect-[4/5] overflow-hidden bg-surface">
           <Image
@@ -95,6 +86,6 @@ export function ProductCard({ product, priority = false }: ProductCardProps) {
             in the two-column mobile grid. */}
         <RoastMeter level={product.roastLevel} className="mt-2.5" />
       </Link>
-    </motion.div>
+    </div>
   );
 }

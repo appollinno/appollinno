@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { allCreditedImages } from "@/lib/data/images";
 
 export const metadata: Metadata = {
@@ -10,11 +11,9 @@ export default function CreditsPage() {
   const images = allCreditedImages();
 
   return (
-    <div className="mx-auto max-w-4xl px-5 py-28 md:px-8">
-      <h1 className="font-display text-3xl tracking-tight-display md:text-4xl">
-        Image Credits
-      </h1>
-      <p className="mt-4 text-foreground-muted">
+    <div className="mx-auto max-w-7xl px-5 pb-28 pt-28 md:px-8 md:pt-36">
+      <PageHeader title="Image Credits" />
+      <p className="mt-8 max-w-prose text-lg leading-relaxed text-foreground-muted">
         Every photograph on this site is real, licensed coffee photography
         from{" "}
         <a
@@ -36,11 +35,11 @@ export default function CreditsPage() {
         for how these were sourced.
       </p>
 
-      <ul className="mt-10 divide-y divide-border">
+      <ul className="mt-10 grid border-t border-border md:grid-cols-2 md:gap-x-14">
         {images.map((img) => (
-          <li key={img.path} className="flex items-center justify-between gap-4 py-3 text-sm">
-            <span className="text-foreground-muted">{img.artist || "Unknown"}</span>
-            <span className="text-right">
+          <li key={img.path} className="flex items-center justify-between gap-4 border-b border-border py-3 text-sm">
+            <span className="min-w-0 break-words text-foreground-muted">{img.artist || "Unknown"}</span>
+            <span className="shrink-0 text-right">
               <a href={img.source} target="_blank" rel="noreferrer noopener" className="underline">
                 {img.license}
               </a>

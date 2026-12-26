@@ -33,11 +33,26 @@ const COLUMNS = [
 
 export function Footer() {
   return (
-    <footer className="mt-32 border-t border-border bg-charcoal text-cream">
-      <div className="mx-auto max-w-7xl px-5 py-16 md:px-8">
-        <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
-          <div>
-            <p className="font-display text-2xl tracking-tight-display">
+    <footer className="bg-charcoal text-cream">
+      <div className="mx-auto max-w-7xl px-5 pb-10 pt-20 md:px-8 md:pt-28">
+        <div className="mb-20 grid gap-8 border-b border-cream/20 pb-16 md:mb-16 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-7">
+            <h2 className="font-display text-4xl leading-none tracking-tight-display md:text-6xl">
+              Join the Appollo List
+            </h2>
+            <p className="mt-5 max-w-md leading-relaxed text-cream/80">
+              Roast-day notifications, brewing guides, and 10% off your first
+              order — no spam, unsubscribe anytime.
+            </p>
+          </div>
+          <div className="md:col-span-5">
+            <NewsletterForm />
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
+          <div className="col-span-2 md:col-span-1">
+            <p className="font-display text-3xl tracking-tight-display">
               Appollo<span className="text-caramel">.</span>
             </p>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-cream/70">
@@ -77,15 +92,15 @@ export function Footer() {
 
           {COLUMNS.map((col) => (
             <div key={col.title}>
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-cream/65">
+              <h3 className="text-sm font-semibold text-cream">
                 {col.title}
               </h3>
-              <ul className="mt-4 space-y-3">
+              <ul className="mt-3">
                 {col.links.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-cream/80 transition-colors hover:text-cream"
+                      className="flex min-h-10 items-center text-sm text-cream/80 underline-offset-4 transition-colors hover:text-cream hover:underline"
                     >
                       {link.label}
                     </Link>
@@ -96,25 +111,12 @@ export function Footer() {
           ))}
         </div>
 
-        <div className="mt-16 border-t border-cream/10 pt-10">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <h3 className="font-display text-xl">Stay in the loop</h3>
-              <p className="mt-2 max-w-sm text-sm text-cream/70">
-                New arrivals, brewing guides, and first access to limited
-                lots — straight to your inbox.
-              </p>
-            </div>
-            <NewsletterForm variant="dark" />
-          </div>
-        </div>
-
-        <div className="mt-12 flex flex-col gap-4 border-t border-cream/10 pt-8 text-xs text-cream/65 md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-4 border-t border-cream/20 pt-8 text-xs text-cream/75 md:flex-row md:items-center md:justify-between">
           <p>
             © <CopyrightYear /> Appollo Coffee Shop. All rights
             reserved.
           </p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
             <Link href="/contact" className="hover:text-cream">
               Business Info
             </Link>

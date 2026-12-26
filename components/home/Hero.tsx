@@ -146,7 +146,7 @@ export function Hero({ image, lot }: HeroProps) {
           src={image.url}
           alt={image.alt}
           fill
-          priority
+          preload
           fetchPriority="high"
           sizes="100vw"
           className="object-cover"
@@ -203,7 +203,7 @@ export function Hero({ image, lot }: HeroProps) {
       {/* Roast rail — decorative restatement of the ramp the tint moves through.
           aria-hidden: it conveys scroll position, not content. */}
       <ul
-        className="absolute right-5 top-1/2 z-10 hidden -translate-y-1/2 flex-col items-start gap-5 md:flex"
+        className="absolute right-[max(2rem,calc((100vw-80rem)/2+2rem))] top-1/2 z-10 hidden -translate-y-1/2 flex-col items-start gap-5 before:absolute before:-inset-20 before:-z-10 before:bg-[radial-gradient(closest-side,rgb(25_23_21/0.75),rgb(25_23_21/0.6)_45%,transparent)] md:flex"
         aria-hidden="true"
       >
         {ROAST_STOPS.map((stop) => (
@@ -217,43 +217,35 @@ export function Hero({ image, lot }: HeroProps) {
         ))}
       </ul>
 
-      <div className="relative z-10 flex h-full flex-col items-start justify-end px-5 pb-20 md:px-8 md:pb-28">
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="micro-label mb-4 text-cream/90"
+      <div className="relative z-10 flex h-full flex-col items-start justify-end mx-auto max-w-7xl px-5 pb-20 md:px-8 md:pb-28">
+        <p
+          style={{ animationDelay: "0.05s" }}
+          className="rise micro-label mb-4 text-cream/90"
         >
           Specialty Coffee, Roasted With Purpose
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-          className="font-display text-[14vw] leading-[0.9] tracking-tight-display text-cream sm:text-[11vw] md:text-[8vw] lg:text-[7rem]"
+        </p>
+        <h1
+          style={{ animationDelay: "0.1s" }}
+          className="rise font-display text-[14vw] leading-[0.9] tracking-tight-display text-cream sm:text-[11vw] md:text-[8vw] lg:text-[7rem]"
         >
           Wake Up
           <br />
           The Beans
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.4 }}
-          className="mt-6 max-w-md text-base text-cream/80 md:text-lg"
+        </h1>
+        <p
+          style={{ animationDelay: "0.2s" }}
+          className="rise mt-6 max-w-md text-base text-cream/80 md:text-lg"
         >
           Single-origin lots, sourced directly from the farms that grow them,
           roasted in small batches, and shipped within days of roasting.
-        </motion.p>
+        </p>
 
         {/* The lot spec: the redesign's core move — real data, in the DOM,
             rather than another line of atmosphere. */}
         {lot && (
-          <motion.dl
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.5 }}
-            className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 border-t !border-cream/20 pt-5"
+          <dl
+            style={{ animationDelay: "0.25s" }}
+            className="rise mt-8 flex flex-wrap items-center gap-x-7 gap-y-3 border-t border-cream/20 pt-5"
           >
             <div>
               <dt className="micro-label text-cream/75">Now Pouring</dt>
@@ -273,14 +265,12 @@ export function Hero({ image, lot }: HeroProps) {
                 <RoastMeter level={lot.roastLevel} tone="dark" />
               </dd>
             </div>
-          </motion.dl>
+          </dl>
         )}
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.6 }}
-          className="mt-8 flex flex-wrap gap-4"
+        <div
+          style={{ animationDelay: "0.3s" }}
+          className="rise mt-8 flex flex-wrap gap-4"
         >
           <Button href="/shop" variant="primary" size="lg" className="bg-caramel text-charcoal">
             Shop Coffee
@@ -297,23 +287,16 @@ export function Hero({ image, lot }: HeroProps) {
           >
             Our Story
           </Button>
-        </motion.div>
+        </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1, duration: 0.6 }}
-        className="absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-cream/70"
+      <div
+        style={{ animationDelay: "0.5s" }}
+        className="page-in absolute bottom-6 left-1/2 z-10 -translate-x-1/2 text-cream/70"
         aria-hidden="true"
       >
-        <motion.div
-          animate={prefersReducedMotion ? {} : { y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
-        >
-          <ChevronDown size={24} />
-        </motion.div>
-      </motion.div>
+        <ChevronDown size={24} />
+      </div>
     </section>
   );
 }

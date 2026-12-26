@@ -8,7 +8,7 @@
 | Language | TypeScript | Shared types across data layer, API routes, and components. |
 | Styling | Tailwind CSS v4 | Design tokens live as CSS variables in `app/globals.css`; no separate `tailwind.config.js` in v4 — theme is declared inline via `@theme`. |
 | Design system | Tailwind v4 tokens + a 4-step **roast ramp** (`--roast-1`…`--roast-4`) | The ramp maps `Product.roastLevel` (Light→Dark) onto the brand palette, so a lot's roast renders identically in the hero, product cards and the PDP via one `<RoastMeter>`. Re-pitched lighter in dark mode: the light-theme espresso step measures ~1.2:1 on `--charcoal` and would fail WCAG 1.4.11. Always paired with a text label, so roast is never carried by colour alone. |
-| Animation | Framer Motion | Scroll-linked parallax (Hero), staggered reveals, page transitions (`app/template.tsx`), all gated behind `useReducedMotion()`. |
+| Animation | Framer Motion | Scroll-linked parallax and roast tint (Hero), cart drawer, product gallery, gated behind `useReducedMotion()`. Entrances and page fades are plain CSS (see Page layout conventions). |
 | Client state | Zustand (+ `persist`) | Cart (`lib/store/cart.ts`) and saved products (`lib/store/saved.ts`) — small, no need for a heavier state library. |
 | Database (designed, not yet connected) | PostgreSQL via Supabase | Schema in `supabase/migrations/0001_init.sql`: customers, products, variants, orders, reviews, journal, promos, with RLS policies. |
 | Testing | Vitest (unit) + Playwright (e2e) + axe-core | See `tests/`. |
@@ -85,3 +85,17 @@ computing them.
 from CSS colours only, so it cannot judge the navbar or hero copy over the
 photograph. If the hero image, scrims or tint change, check contrast against
 rendered pixels as well.
+
+## Page layout conventions
+
+- `PageHeader` opens every inner page; `Field` / `controlClass` style every
+  form control. Control outlines use 60% foreground because `--border` is only
+  a hairline and falls short of the 3:1 WCAG asks of form controls.
+- `.rise`, `.page-in` and `.reveal` (`app/globals.css`) are CSS-only
+  entrances. Prefer them to framer-motion's `initial={{ opacity: 0 }}`, which
+  puts invisible content in the server HTML until JavaScript runs.
+- `SearchParamsSync` is how the shop and journal read filters from the URL.
+  Calling `useSearchParams` in the list component itself would drop the list
+  from the prerendered HTML. Their controls stay disabled until hydration.
+- `FindYourRoast` uses fixed brand browns instead of the theme-aware ramp
+  tokens, so its text contrast is the same in light and dark mode.

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { JournalExplorer } from "@/components/journal/JournalExplorer";
+import { PageHeader } from "@/components/ui/PageHeader";
 import { JOURNAL_ARTICLES } from "@/lib/data/journal";
 
 export const metadata: Metadata = {
@@ -10,23 +11,13 @@ export const metadata: Metadata = {
 
 export default function JournalPage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-28 md:px-8">
-      <div className="max-w-2xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
-          Coffee Journal
-        </p>
-        <h1 className="mt-2 font-display text-4xl tracking-tight-display md:text-5xl">
-          Learn, Brew, Taste
-        </h1>
-        <p className="mt-4 text-foreground-muted">
-          Everything we know about brewing, sourcing, and roasting — written
-          by the team that does it every day.
-        </p>
-      </div>
-
-      <div className="mt-10">
-        <JournalExplorer articles={JOURNAL_ARTICLES} />
-      </div>
+    <div className="mx-auto max-w-7xl px-5 pb-28 pt-28 md:px-8 md:pt-36">
+      <PageHeader
+        eyebrow="Coffee Journal"
+        title="Learn, Brew, Taste"
+        intro="Everything we know about brewing, sourcing, and roasting — written by the team that does it every day."
+      />
+      <JournalExplorer articles={JOURNAL_ARTICLES} />
     </div>
   );
 }

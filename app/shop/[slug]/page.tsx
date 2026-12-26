@@ -7,6 +7,7 @@ import { AddToCartForm } from "@/components/product/AddToCartForm";
 import { SaveButton } from "@/components/product/SaveButton";
 import { ReviewsList } from "@/components/product/ReviewsList";
 import { RelatedProducts } from "@/components/product/RelatedProducts";
+import { RoastMeter } from "@/components/ui/RoastMeter";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PRODUCTS, getProductBySlug, getRelatedProducts } from "@/lib/data/products";
 
@@ -45,7 +46,7 @@ export default async function ProductPage({
   const related = getRelatedProducts(product);
 
   return (
-    <div className="mx-auto max-w-7xl px-5 py-28 md:px-8">
+    <>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -72,35 +73,60 @@ export default async function ProductPage({
           })),
         }}
       />
-      <nav aria-label="Breadcrumb" className="text-sm text-foreground-muted">
-        <Link href="/shop" className="hover:text-foreground">
-          Shop
-        </Link>{" "}
-        / <span className="text-foreground">{product.name}</span>
-      </nav>
+      <div className="mx-auto max-w-7xl px-5 pt-24 md:px-8 md:pt-28">
+        <nav aria-label="Breadcrumb" className="text-sm text-foreground-muted">
+          <Link href="/shop" className="underline-offset-4 hover:text-foreground hover:underline">
+            Shop
+          </Link>{" "}
+          / <span className="text-foreground">{product.name}</span>
+        </nav>
 
-      <div className="mt-6 grid gap-12 md:grid-cols-2">
-        <ProductGallery images={product.images} />
+        <div className="mt-6 grid gap-10 md:grid-cols-12 md:gap-14">
+          <div className="md:col-span-7">
+            <ProductGallery images={product.images} />
+          </div>
 
-        <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-accent">
-            {product.category}
-          </p>
-          <h1 className="mt-2 font-display text-4xl tracking-tight-display">
-            {product.name}
-          </h1>
-          <p className="mt-2 text-foreground-muted">{product.tagline}</p>
+          <div className="md:sticky md:top-24 md:col-span-5 md:self-start">
+            <h1 className="text-balance font-display text-5xl leading-[0.95] tracking-tight-display lg:text-6xl">
+              {product.name}
+            </h1>
+            <p className="mt-4 text-lg text-foreground-muted">{product.tagline}</p>
 
-          <div className="mt-8">
-            <AddToCartForm product={product} />
-            <SaveButton productId={product.id} />
+            <dl className="mt-8 border-t border-border text-sm">
+              <div className="flex items-center justify-between gap-6 border-b border-border py-3">
+                <dt className="text-foreground-muted">Roast</dt>
+                <dd>
+                  <RoastMeter level={product.roastLevel} />
+                </dd>
+              </div>
+              <div className="flex justify-between gap-6 border-b border-border py-3">
+                <dt className="text-foreground-muted">Type</dt>
+                <dd>{product.category}</dd>
+              </div>
+              <div className="flex justify-between gap-6 border-b border-border py-3">
+                <dt className="text-foreground-muted">Rating</dt>
+                <dd>
+                  <a href="#reviews" className="data-figures underline underline-offset-4">
+                    {product.rating.toFixed(1)} from {product.reviewCount} reviews
+                  </a>
+                </dd>
+              </div>
+            </dl>
+
+            <div className="mt-8">
+              <AddToCartForm product={product} />
+              <SaveButton productId={product.id} />
+            </div>
           </div>
         </div>
       </div>
 
       <ProductDetails product={product} />
-      <ReviewsList product={product} />
-      <RelatedProducts products={related} />
-    </div>
+
+      <div className="mx-auto max-w-7xl px-5 pb-28 md:px-8">
+        <ReviewsList product={product} />
+        <RelatedProducts products={related} />
+      </div>
+    </>
   );
 }

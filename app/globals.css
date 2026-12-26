@@ -116,8 +116,13 @@
   }
 }
 
-* {
-  border-color: var(--color-border);
+/* In the base layer so border-* utilities can override it. Unlayered, this
+   rule beat every one of them, which silently disabled selected and focus
+   borders across the site. */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
 }
 
 html {
@@ -193,4 +198,39 @@ body {
 .data-figures {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
+}
+
+/* Entrances. CSS only, so content is never hidden waiting for JavaScript.
+   `rise` plays once on load. `reveal` is tied to the element entering the
+   viewport and is skipped entirely where scroll timelines are unsupported.
+   Reduced motion gets neither. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .page-in {
+    animation: page-in 0.35s ease-out backwards;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
 }

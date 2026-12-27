@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import styles from "./intune.module.css";
 
 /** Opens the summit footage from a letterbox to full bleed as it scrolls in. */
 export function SummitReveal({ children }: { children: React.ReactNode }) {
@@ -16,8 +15,8 @@ export function SummitReveal({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div ref={ref} className={styles.summitMedia}>
-      <motion.div className={styles.fill} style={reduced ? undefined : { clipPath }}>
+    <div ref={ref} className="az-summitMedia">
+      <motion.div className="az-fill" style={reduced ? undefined : { clipPath }}>
         {children}
       </motion.div>
     </div>

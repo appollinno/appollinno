@@ -1,40 +1,30 @@
 export interface VideoCredit {
   title: string;
   author: string;
-  license: string;
-  licenseUrl?: string;
   source: string;
-  /** CC BY requires saying how the original was changed. */
-  changes: string;
 }
 
-const CC_BY_3 = "https://creativecommons.org/licenses/by/3.0/";
-const CHANGES = "Vídeo cortado, comprimido e sem som.";
-
+/**
+ * All footage on /intune is NASA material (public domain, see
+ * https://www.nasa.gov/nasa-brand-center/images-and-media/). The clips avoid
+ * identifiable people and the NASA insignia, whose use is restricted.
+ */
 export const INTUNE_VIDEO_CREDITS: VideoCredit[] = [
   {
-    title: "Ocean Moon Glint and City Night Lights in 4K",
-    author: "NASA",
-    license: "domínio público",
+    title: "4K Earth Views Extended Cut",
+    author: "NASA/JSC",
     source:
-      "https://commons.wikimedia.org/wiki/File:Ocean_Moon_Glint_and_City_Night_Lights_in_4K.webm",
-    changes: CHANGES,
+      "https://images.nasa.gov/details/jsc2021m000138_4K_Earth_Views_Extended_Cut_for_Earth_Day_%202021_210422-4KMP4",
   },
   {
-    title: "Gigaset Smartphone Production IV",
-    author: "Sounds of Changes",
-    license: "CC BY 3.0",
-    licenseUrl: CC_BY_3,
+    title: "Modular Supercomputing Facility",
+    author: "NASA/Ames Research Center",
     source:
-      "https://commons.wikimedia.org/wiki/File:Gigaset_Smartphone_Production_IV_Quality_Inspection.webm",
-    changes: CHANGES,
+      "https://images.nasa.gov/details/ARC-20190821-AAV3214-ModularSupercomputer-BRollResource-NASAWeb",
   },
   {
-    title: "City Timelapse",
-    author: "Free Videos",
-    license: "CC BY 3.0",
-    licenseUrl: CC_BY_3,
-    source: "https://commons.wikimedia.org/wiki/File:City_Timelapse_-_Free_video.webm",
-    changes: CHANGES,
+    title: "Earth at Night",
+    author: "NASA/Goddard Space Flight Center",
+    source: "https://images.nasa.gov/details/GSFC_20170412_Lights_m12573_EarthAtNight",
   },
 ];

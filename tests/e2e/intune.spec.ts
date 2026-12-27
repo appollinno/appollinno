@@ -14,14 +14,14 @@ test.describe("/intune community page", () => {
     await expect
       .poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime))
       .toBeGreaterThan(0);
-    await page.getByRole("button", { name: /Pausar vídeo: a Terra/ }).click();
+    await page.getByRole("button", { name: /Pausar vídeo: nuvens/ }).click();
     expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
   });
 
   test("video does not start by itself under reduced motion", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/intune");
-    await expect(page.getByRole("button", { name: /Reproduzir vídeo: a Terra/ })).toBeVisible();
+    await expect(page.getByRole("button", { name: /Reproduzir vídeo: nuvens/ })).toBeVisible();
     await page.waitForTimeout(500);
     const paused = await page
       .locator("video")

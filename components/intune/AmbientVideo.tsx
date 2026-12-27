@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Pause, Play } from "lucide-react";
-import styles from "./intune.module.css";
 
 interface AmbientVideoProps {
   /** Base name in /public/videos/intune, without extension. */
@@ -11,6 +10,8 @@ interface AmbientVideoProps {
   label: string;
   /** Load straight away (hero) instead of waiting until it is near the viewport. */
   priority?: boolean;
+  /** A lighter `${name}-mobile` rendition exists for small screens. */
+  mobile?: boolean;
 }
 
 /**
@@ -18,7 +19,7 @@ interface AmbientVideoProps {
  * starts by itself under prefers-reduced-motion, and always has a pause
  * control (WCAG 2.2.2).
  */
-export function AmbientVideo({ name, label, priority = false }: AmbientVideoProps) {
+export function AmbientVideo({ name, label, priority = false, mobile = false }: AmbientVideoProps) {
   const ref = useRef<HTMLVideoElement>(null);
   // null = follow the default; true/false = the visitor chose.
   const choice = useRef<boolean | null>(null);
@@ -66,7 +67,7 @@ export function AmbientVideo({ name, label, priority = false }: AmbientVideoProp
     <>
       <video
         ref={ref}
-        className={styles.video}
+        className="az-video"
         poster={`${base}.jpg`}
         preload={priority ? "auto" : "none"}
         muted
@@ -78,12 +79,18 @@ export function AmbientVideo({ name, label, priority = false }: AmbientVideoProp
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
       >
+        {mobile && (
+          <>
+            <source src={`${base}-mobile.webm`} type="video/webm" media="(max-width: 640px)" />
+            <source src={`${base}-mobile.mp4`} type="video/mp4" media="(max-width: 640px)" />
+          </>
+        )}
         <source src={`${base}.webm`} type="video/webm" />
         <source src={`${base}.mp4`} type="video/mp4" />
       </video>
       <button
         type="button"
-        className={styles.videoToggle}
+        className="az-videoToggle"
         onClick={toggle}
         aria-label={`${playing ? "Pausar" : "Reproduzir"} vídeo: ${label}`}
       >

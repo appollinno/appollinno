@@ -1,5 +1,19 @@
 {
   "skills": {
+    "60fps-animation": {
+      "commit": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "computedHash": "b2c748bea2da263df64257cab6a5cb9104cc29fb54417f8f9b359f7d1c4024cc",
+      "skillPath": "skills/60fps-animation/SKILL.md",
+      "source": "iart-ai/web-animation-skills",
+      "sourceType": "github"
+    },
+    "accessible-animation": {
+      "commit": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "computedHash": "b00d0816c801fb1eba4907257ea9dbf3fdbf93b05f1d73ed4c9a0d22b0fd5f5d",
+      "skillPath": "skills/accessible-animation/SKILL.md",
+      "source": "iart-ai/web-animation-skills",
+      "sourceType": "github"
+    },
     "ai-ui-ux-motion-engine": {
       "commit": "c656647a82617b06095a88d6928678d0252e1691",
       "computedHash": "322607578426e55008ac9dfc21da75c77d779b48173adc12fe455ecb1800b94a",
@@ -12,6 +26,13 @@
       "computedHash": "d35cfaa30b1d81e4c9683e8c7eb8985b7f366c84e39f60f1d3e58f52494382c8",
       "skillPath": "skills/animated-infographic/SKILL.md",
       "source": "iart-ai/data-animation-skills",
+      "sourceType": "github"
+    },
+    "ascii-animation": {
+      "commit": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "computedHash": "bd7abd4277202202b552dd051193b97348a69f71f93fa1dc9daadc39419d156a",
+      "skillPath": "skills/ascii-animation/SKILL.md",
+      "source": "iart-ai/web-animation-skills",
       "sourceType": "github"
     },
     "caption-animation": {
@@ -42,6 +63,20 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
+    "glassmorphism": {
+      "commit": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "computedHash": "cfffd9c1296ce1c3801fbfa47e623d2ab577e23ebb8c48fb83fa262cd50cc2a7",
+      "skillPath": "skills/glassmorphism/SKILL.md",
+      "source": "iart-ai/web-animation-skills",
+      "sourceType": "github"
+    },
+    "gsap-web": {
+      "commit": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "computedHash": "f68f4364b482b270223eff5db3c453664633f45f580b048933dc273ae830b5bd",
+      "skillPath": "skills/gsap-web/SKILL.md",
+      "source": "iart-ai/web-animation-skills",
+      "sourceType": "github"
+    },
     "hyperframes": {
       "commit": "d636995979e48579efa37abd12d17ba44983722d",
       "computedHash": "d36e2c8b55e7f02cabcda89a380fc99e25d284bf194baa1659e91e5d9e721358",
@@ -63,6 +98,13 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
+    "lottie-animation": {
+      "commit": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "computedHash": "ccf7de4ceaf2d30fa982c44b0d9da633bfec039f479861aa03adee1e6dc769ec",
+      "skillPath": "skills/lottie-animation/SKILL.md",
+      "source": "iart-ai/web-animation-skills",
+      "sourceType": "github"
+    },
     "lower-thirds": {
       "commit": "51e1a78c4b9dd268fd2415e83a6db6d1892807e5",
       "computedHash": "09689be8ca1018e7cd4386ebdc0850a2d7665b0e43745ae056e26dfe6e72eb09",
@@ -75,6 +117,20 @@
       "computedHash": "1103a9b4584e9255db11345555cbe3beb7b11d9be2f3cec529e0186451ff598d",
       "skillPath": "skills/media-use/SKILL.md",
       "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "micro-interaction": {
+      "commit": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "computedHash": "27d1607ac0ede93be80da54368d90ea518ea0f17e68b2598b39ef2cd67e67603",
+      "skillPath": "skills/micro-interaction/SKILL.md",
+      "source": "iart-ai/web-animation-skills",
+      "sourceType": "github"
+    },
+    "page-transition-animation": {
+      "commit": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "computedHash": "60b8d2e30406bcdb258792608aab0c669fe68fab49e89df87dc17ecb361ab003",
+      "skillPath": "skills/page-transition-animation/SKILL.md",
+      "source": "iart-ai/web-animation-skills",
       "sourceType": "github"
     },
     "presentation-video": {
@@ -117,6 +173,13 @@
       "computedHash": "2bfbe82c8a15f38ad5f9ce83d06f22e22aaedf3036100c6735aef25ea8e39663",
       "skillPath": "skills/style-sampling/SKILL.md",
       "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "svg-animation": {
+      "commit": "4aeef54b92e68befcc13c78474921daffb879e81",
+      "computedHash": "9736fbea4d7625967c451269bdd3e73ed42ef055bdef165e1d4de6a9fc4d2f94",
+      "skillPath": "skills/svg-animation/SKILL.md",
+      "source": "iart-ai/web-animation-skills",
       "sourceType": "github"
     }
   },

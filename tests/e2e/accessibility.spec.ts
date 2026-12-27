@@ -17,6 +17,7 @@ const PAGES = [
   "/login",
   "/register",
   "/credits",
+  "/intune",
 ];
 
 for (const path of PAGES) {

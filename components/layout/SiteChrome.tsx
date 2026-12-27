@@ -8,9 +8,10 @@ import { CartDrawer } from "@/components/cart/CartDrawer";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isAdmin = pathname?.startsWith("/admin");
+  // Admin and the /intune community page bring their own header and footer.
+  const hasOwnChrome = pathname?.startsWith("/admin") || pathname === "/intune";
 
-  if (isAdmin) {
+  if (hasOwnChrome) {
     return <>{children}</>;
   }
 

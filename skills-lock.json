@@ -35,6 +35,83 @@
       "source": "heygen-com/hyperframes",
       "sourceType": "github"
     },
+    "li-audit": {
+      "commit": "add2c23882fe79180737d242ff80a5da205eda6a",
+      "computedHash": "eca485b63627dbe6c24357d89b453d2d26603fd51c63e847635614737fbef8d4",
+      "skillPath": "skills/li-audit/SKILL.md",
+      "source": "Jakeschincariol/linkedin-agent-skill",
+      "sourceType": "github"
+    },
+    "li-carousel": {
+      "commit": "add2c23882fe79180737d242ff80a5da205eda6a",
+      "computedHash": "ced784622187d9abc134affe3f9dce47c79a3a4db8ccb9aabf21dbe8828af065",
+      "skillPath": "skills/li-carousel/SKILL.md",
+      "source": "Jakeschincariol/linkedin-agent-skill",
+      "sourceType": "github"
+    },
+    "li-comment": {
+      "commit": "add2c23882fe79180737d242ff80a5da205eda6a",
+      "computedHash": "760f9434dad616408516988a9ecb11aa3e6825097561a9b715ac78f7168fa084",
+      "skillPath": "skills/li-comment/SKILL.md",
+      "source": "Jakeschincariol/linkedin-agent-skill",
+      "sourceType": "github"
+    },
+    "li-dm": {
+      "commit": "add2c23882fe79180737d242ff80a5da205eda6a",
+      "computedHash": "8e336054ee381dbc502610224ca00c15df21d769a0f42573a4ce74a2bbfaac89",
+      "skillPath": "skills/li-dm/SKILL.md",
+      "source": "Jakeschincariol/linkedin-agent-skill",
+      "sourceType": "github"
+    },
+    "li-human": {
+      "commit": "add2c23882fe79180737d242ff80a5da205eda6a",
+      "computedHash": "beae3f67b78f0be72b7026fec0df546ed001bc95a77685b007052310d6a19ab7",
+      "skillPath": "skills/li-human/SKILL.md",
+      "source": "Jakeschincariol/linkedin-agent-skill",
+      "sourceType": "github"
+    },
+    "li-inbox": {
+      "commit": "add2c23882fe79180737d242ff80a5da205eda6a",
+      "computedHash": "0a9bc4318319984c65ae0f00c81801b6dc73953a4e3c132d0345ae9f80e9cf01",
+      "skillPath": "skills/li-inbox/SKILL.md",
+      "source": "Jakeschincariol/linkedin-agent-skill",
+      "sourceType": "github"
+    },
+    "li-plan": {
+      "commit": "add2c23882fe79180737d242ff80a5da205eda6a",
+      "computedHash": "2510672c046cf3408191006787388e373cca3b330987abed6638dd7cb34841c2",
+      "skillPath": "skills/li-plan/SKILL.md",
+      "source": "Jakeschincariol/linkedin-agent-skill",
+      "sourceType": "github"
+    },
+    "li-post": {
+      "commit": "add2c23882fe79180737d242ff80a5da205eda6a",
+      "computedHash": "86e90c1d446f1cba9d45f6ba420a9886fd3d91177b1850f6e2f18b1899905329",
+      "skillPath": "skills/li-post/SKILL.md",
+      "source": "Jakeschincariol/linkedin-agent-skill",
+      "sourceType": "github"
+    },
+    "li-profile": {
+      "commit": "add2c23882fe79180737d242ff80a5da205eda6a",
+      "computedHash": "776c3e284204bdb9d875677138a45662271fc63370f23aad870155758bc8efc6",
+      "skillPath": "skills/li-profile/SKILL.md",
+      "source": "Jakeschincariol/linkedin-agent-skill",
+      "sourceType": "github"
+    },
+    "li-reply": {
+      "commit": "add2c23882fe79180737d242ff80a5da205eda6a",
+      "computedHash": "9433dcc6259798344ed12834c18544cf259df521fc4bfd3492e7bac488a71491",
+      "skillPath": "skills/li-reply/SKILL.md",
+      "source": "Jakeschincariol/linkedin-agent-skill",
+      "sourceType": "github"
+    },
+    "li-repurpose": {
+      "commit": "add2c23882fe79180737d242ff80a5da205eda6a",
+      "computedHash": "3e5e1758960f189055e7aeea102f96f25d05d4f639edef6ee64d5183185c8fa6",
+      "skillPath": "skills/li-repurpose/SKILL.md",
+      "source": "Jakeschincariol/linkedin-agent-skill",
+      "sourceType": "github"
+    },
     "media-use": {
       "commit": "d636995979e48579efa37abd12d17ba44983722d",
       "computedHash": "1103a9b4584e9255db11345555cbe3beb7b11d9be2f3cec529e0186451ff598d",

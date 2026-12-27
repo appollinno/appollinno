@@ -11,6 +11,8 @@ const eslintConfig = defineConfig([
     ".next/**",
     "out/**",
     "build/**",
+    // Remotion projects have their own dependencies.
+    "videos/**",
     "next-env.d.ts",
   ]),
 ]);

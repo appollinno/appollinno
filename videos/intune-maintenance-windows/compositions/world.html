@@ -1,0 +1,13 @@
+<template>
+<style>#root{position:absolute;inset:0;background:#dfe5e6}#world-canvas{position:absolute;inset:0;width:1080px;height:1920px;display:block}</style>
+<div id="root" data-composition-id="world" data-width="1080" data-height="1920"><canvas id="world-canvas"></canvas></div>
+<script>
+(function(){const clock={t:0},s=window.__lake={clock,render:null};
+window.__hf=window.__hf||{};window.__hf.buildReady=window.__hf.buildReady||{};window.__hf.buildReady.world=new Promise(r=>s.ready=r);
+const tl=gsap.timeline({paused:true});tl.to(clock,{t:29,duration:29,ease:'none',onUpdate(){s.render&&s.render(clock.t)}});window.__timelines['world']=tl;})();
+</script>
+<script type="module">
+import {createWorld} from "./assets/world.js";
+const s=window.__lake;s.render=await createWorld(document.getElementById('world-canvas'));s.render(s.clock.t);s.ready();
+</script>
+</template>

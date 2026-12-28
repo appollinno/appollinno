@@ -1,0 +1,29 @@
+<template>
+<style>
+@font-face{font-family:"Kolker Brush";src:url("assets/fonts/kolker-brush-latin-400-normal.woff2") format("woff2")}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Montserrat,sans-serif;color:#16252a;perspective:1100px}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.x{position:absolute;left:120px;white-space:nowrap}
+.caps{font-weight:500;letter-spacing:.15em;line-height:1}
+.scr{font-family:"Kolker Brush",cursive;font-weight:400;line-height:1;color:#0d3c52}
+.txt{font-weight:500;letter-spacing:.01em;line-height:1.35;white-space:normal}
+.rule{position:absolute;left:122px;background:currentColor}
+</style>
+<div id="root" data-composition-id="stack" data-width="1080" data-height="1920">
+<div id="stack-w" style="position:absolute;inset:0;transform-style:preserve-3d">
+<div class="x caps" id="stack-1" style="top:300px;font-size:56px;">O QUE FICA</div>
+<div class="x caps" id="stack-2" style="top:382px;font-size:56px;">DENTRO DA</div>
+<div class="x scr" id="stack-3" style="top:420px;font-size:250px;left:128px">janela?</div>
+<div class="x txt" id="stack-4" style="top:1164px;font-size:31px;width:640px;font-weight:700">Os três, os dois últimos<br>ou só o restart.</div>
+</div>
+</div>
+<script>
+{const tl=gsap.timeline({paused:true});
+const flip=(s,t,g=.09)=>tl.fromTo(s,{opacity:0,rotationX:-85,z:-260,transformOrigin:'0% 100% -40px'},{opacity:1,rotationX:0,z:0,duration:.75,ease:'expo.out',stagger:g},t);
+const write=(s,t,d=.7)=>tl.fromTo(s,{clipPath:'inset(-30% 105% -30% -5%)'},{clipPath:'inset(-30% -15% -30% -5%)',duration:d,ease:'power2.inOut'},t);
+const soft=(s,t)=>tl.fromTo(s,{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:.35,ease:'power3.out'},t);
+const past=(t)=>tl.fromTo('#stack-w',{opacity:1,z:0,filter:'blur(0px)'},{opacity:0,z:420,filter:'blur(12px)',duration:.4,ease:'power3.in'},t);
+flip(['#stack-1','#stack-2'],.05);write('#stack-3',.35);soft('#stack-4',2.1);past(5.0);
+window.__timelines['stack']=tl;}
+</script>
+</template>

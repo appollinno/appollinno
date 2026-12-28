@@ -1,0 +1,35 @@
+<template>
+<style>
+@font-face{font-family:"Kolker Brush";src:url("assets/fonts/kolker-brush-latin-400-normal.woff2") format("woff2")}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Montserrat,sans-serif;color:#16252a;perspective:1100px}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.x{position:absolute;left:120px;white-space:nowrap}
+.caps{font-weight:500;letter-spacing:.15em;line-height:1}
+.scr{font-family:"Kolker Brush",cursive;font-weight:400;line-height:1;color:#17616a}
+.txt{font-weight:500;letter-spacing:.01em;line-height:1.35;white-space:normal}
+.rule{position:absolute;left:122px;background:currentColor}
+</style>
+<div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+<div id="hook-w" style="position:absolute;inset:0;transform-style:preserve-3d">
+<div class="x " id="hook-q" style="top:282px;font-size:170px;font-family:EB Garamond,serif;font-weight:700;line-height:1;left:122px">“</div>
+<div class="rule" id="hook-r" style="top:384px;width:2px;height:64px"></div>
+<div class="x caps" id="hook-1" style="top:486px;font-size:58px;">NEM TODA</div>
+<div class="x caps" id="hook-2" style="top:570px;font-size:58px;">ATUALIZAÇÃO</div>
+<div class="x caps" id="hook-3" style="top:654px;font-size:58px;">TEM DE SER</div>
+<div class="x scr" id="hook-4" style="top:706px;font-size:270px;left:128px">agora.</div>
+<svg class="x" id="hook-5" style="top:934px;width:400px;height:34px" viewBox="0 0 400 34" preserveAspectRatio="none"><path d="M4 26C110 12 250 5 396 8C300 13 150 20 6 31Z" fill="#17616a"/></svg>
+<div class="x caps" id="hook-6" style="top:1010px;font-size:33px;font-weight:700;letter-spacing:.1em">ÀS VEZES, SÓ FALTA</div>
+<div class="x caps" id="hook-7" style="top:1064px;font-size:33px;font-weight:700;letter-spacing:.1em;color:#17616a">A JANELA CERTA.</div>
+</div>
+</div>
+<script>
+{const tl=gsap.timeline({paused:true});
+const flip=(s,t,g=.09)=>tl.fromTo(s,{opacity:0,rotationX:-85,z:-260,transformOrigin:'0% 100% -40px'},{opacity:1,rotationX:0,z:0,duration:.75,ease:'expo.out',stagger:g},t);
+const write=(s,t,d=.7)=>tl.fromTo(s,{clipPath:'inset(-30% 105% -30% -5%)'},{clipPath:'inset(-30% -15% -30% -5%)',duration:d,ease:'power2.inOut'},t);
+const soft=(s,t)=>tl.fromTo(s,{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:.35,ease:'power3.out'},t);
+const past=(t)=>tl.fromTo('#hook-w',{opacity:1,z:0,filter:'blur(0px)'},{opacity:0,z:420,filter:'blur(12px)',duration:.4,ease:'power3.in'},t);
+tl.fromTo('#hook-r',{scaleY:0,transformOrigin:'50% 0%'},{scaleY:1,duration:.4,ease:'power3.out'},.1);
+write('#hook-4',.35,.8);write('#hook-5',1.0,.4);flip(['#hook-6','#hook-7'],1.7,.25);past(4.45);
+window.__timelines['hook']=tl;}
+</script>
+</template>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Intune Maintenance windows</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#dfe5e6}</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="29" data-width="1080" data-height="1920">
+      <div id="world" data-composition-id="world" data-composition-src="compositions/world.html" data-start="0" data-duration="29" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:1"></div>
+      <div id="sky-stars" style="position:absolute;left:0;top:0;width:1080px;height:760px;overflow:hidden;opacity:0;z-index:2;-webkit-mask-image:linear-gradient(#000 45%,transparent);mask-image:linear-gradient(#000 45%,transparent)">
+        <div id="starfield" data-composition-id="starfield" data-composition-src="compositions/starfield.html" data-start="14.3" data-duration="6.4" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" data-variable-values='{"tone":"cool","density":"dense"}' style="position:absolute;left:-420px;top:0"></div>
+      </div>
+      <div id="exploded-stack" data-composition-id="exploded-stack" data-composition-src="compositions/exploded-stack.html" data-start="8.9" data-duration="5.4" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:3"></div>
+      <div id="hook" data-composition-id="hook" data-composition-src="compositions/hook.html" data-start="0" data-duration="4.9" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html" data-start="4.9" data-duration="4" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="stack" data-composition-id="stack" data-composition-src="compositions/stack.html" data-start="8.9" data-duration="5.4" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="plan" data-composition-id="plan" data-composition-src="compositions/plan.html" data-start="14.3" data-duration="6" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="deadline" data-composition-id="deadline" data-composition-src="compositions/deadline.html" data-start="20.3" data-duration="4.15" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <div id="close" data-composition-id="close" data-composition-src="compositions/close.html" data-start="24.45" data-duration="4.55" data-track-index="3" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:4"></div>
+      <audio id="sfx-1" src="assets/sfx/whoosh-short.mp3" data-start="1.7" data-duration="0.57" data-track-index="4" data-volume="0.35"></audio>
+      <audio id="sfx-2" src="assets/sfx/whoosh-cinematic.mp3" data-start="4.6" data-duration="5.54" data-track-index="4" data-volume="0.7"></audio>
+      <audio id="sfx-3" src="assets/sfx/whoosh.mp3" data-start="8.6" data-duration="0.57" data-track-index="5" data-volume="0.6"></audio>
+      <audio id="sfx-4" src="assets/sfx/whoosh-short.mp3" data-start="9.2" data-duration="0.57" data-track-index="5" data-volume="0.4"></audio>
+      <audio id="sfx-5" src="assets/sfx/pop.mp3" data-start="10.25" data-duration="0.72" data-track-index="4" data-volume="0.55"></audio>
+      <audio id="sfx-6" src="assets/sfx/pop.mp3" data-start="11.0" data-duration="0.72" data-track-index="4" data-volume="0.55"></audio>
+      <audio id="sfx-7" src="assets/sfx/pop.mp3" data-start="11.76" data-duration="0.72" data-track-index="4" data-volume="0.55"></audio>
+      <audio id="sfx-8" src="assets/sfx/whoosh-cinematic.mp3" data-start="14.0" data-duration="5.54" data-track-index="4" data-volume="0.5"></audio>
+      <audio id="sfx-9" src="assets/sfx/pop.mp3" data-start="19.1" data-duration="0.72" data-track-index="5" data-volume="0.5"></audio>
+      <audio id="sfx-10" src="assets/sfx/whoosh.mp3" data-start="20.0" data-duration="0.57" data-track-index="4" data-volume="0.4"></audio>
+      <audio id="sfx-11" src="assets/sfx/whoosh.mp3" data-start="24.2" data-duration="0.57" data-track-index="4" data-volume="0.55"></audio>
+      <audio id="sfx-12" src="assets/sfx/pop.mp3" data-start="25.6" data-duration="0.72" data-track-index="4" data-volume="0.5"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#sky-stars", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "none" }, 14.4);
+      tl.to("#sky-stars", { opacity: 0, duration: 0.8, ease: "none" }, 19.8);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

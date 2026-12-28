@@ -1,0 +1,33 @@
+<template>
+<style>
+@font-face{font-family:"Kolker Brush";src:url("assets/fonts/kolker-brush-latin-400-normal.woff2") format("woff2")}
+#root{position:absolute;inset:0;overflow:hidden;font-family:Montserrat,sans-serif;color:#f3f7fb;perspective:1100px}
+#root *{box-sizing:border-box;margin:0;padding:0}
+.x{position:absolute;left:120px;white-space:nowrap}
+.caps{font-weight:500;letter-spacing:.15em;line-height:1}
+.scr{font-family:"Kolker Brush",cursive;font-weight:400;line-height:1;color:#8fe6e2}
+.txt{font-weight:500;letter-spacing:.01em;line-height:1.35;white-space:normal}
+.rule{position:absolute;left:122px;background:currentColor}
+#root{text-shadow:0 2px 18px rgba(4,12,28,.55)}
+</style>
+<div id="root" data-composition-id="plan" data-width="1080" data-height="1920">
+<div id="plan-w" style="position:absolute;inset:0;transform-style:preserve-3d">
+<div class="x caps" id="plan-0" style="top:300px;font-size:30px;font-weight:700;color:#8fe6e2">EXEMPLO DE PLANO</div>
+<div class="x scr" id="plan-2" style="top:310px;font-size:250px;left:128px">semanal</div>
+<div class="x " id="plan-c" style="top:560px;font-size:190px;font-weight:700;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;left:122px">23:00</div>
+<div class="x caps" id="plan-3" style="top:784px;font-size:38px;font-weight:700;letter-spacing:.1em">DOMINGO, 4 HORAS</div>
+<div class="x txt" id="plan-4" style="top:846px;font-size:38px;font-weight:700">Install and restart</div>
+<div class="x txt" id="plan-5" style="top:1130px;font-size:31px;width:640px;font-weight:700">Devices › Manage devices ›<br>Maintenance windows</div>
+</div>
+</div>
+<script>
+{const tl=gsap.timeline({paused:true});
+const flip=(s,t,g=.09)=>tl.fromTo(s,{opacity:0,rotationX:-85,z:-260,transformOrigin:'0% 100% -40px'},{opacity:1,rotationX:0,z:0,duration:.75,ease:'expo.out',stagger:g},t);
+const write=(s,t,d=.7)=>tl.fromTo(s,{clipPath:'inset(-30% 105% -30% -5%)'},{clipPath:'inset(-30% -15% -30% -5%)',duration:d,ease:'power2.inOut'},t);
+const soft=(s,t)=>tl.fromTo(s,{opacity:0,filter:'blur(8px)'},{opacity:1,filter:'blur(0px)',duration:.35,ease:'power3.out'},t);
+const past=(t)=>tl.fromTo('#plan-w',{opacity:1,z:0,filter:'blur(0px)'},{opacity:0,z:420,filter:'blur(12px)',duration:.4,ease:'power3.in'},t);
+flip('#plan-0',.1);write('#plan-2',.25);flip('#plan-c',.6);flip(['#plan-3','#plan-4'],.95,.2);soft('#plan-5',1.7);
+const k={m:0},el=document.querySelector('#plan-c');tl.fromTo(k,{m:0},{m:48,duration:3.6,ease:'sine.inOut',onUpdate(){const m=(23*60+Math.round(k.m)*5)%1440;el.textContent=String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}},1.2);past(5.6);
+window.__timelines['plan']=tl;}
+</script>
+</template>

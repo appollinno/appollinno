@@ -26,10 +26,15 @@ components/       by domain: home/, shop/, product/, cart/, account/, admin/, la
 lib/              domain logic: data/ (catalog, journal — currently static TS modules),
                   auth/, store/ (Zustand), orders.ts, inventory.ts, server-store.ts, utils.ts, types.ts
 public/images/    self-hosted product/content photography (see docs/IMAGE_SOURCING.md)
+public/barbershop/ standalone static page served at /barbershop (see below)
 supabase/         SQL migrations for the real backend, not yet connected
 tests/            unit/ (Vitest) and e2e/ (Playwright)
 docs/             this file, DEPLOYMENT.md, SECURITY.md, PROGRESS_REPORT.md
 ```
+
+### The `/barbershop` page
+
+A scroll-driven landing page for a fictional barbershop, "Harlow & Sons", taken from [Motionsites-AI/barbershop-walk-in](https://github.com/Motionsites-AI/barbershop-walk-in) (commit `1453e92`, MIT). It is one HTML file with inline CSS and JS, served from `public/` through a rewrite in `next.config.ts`, so it shares no layout, styles or scripts with the storefront. Changes from the original: asset paths are absolute, and Lenis 1.1.13 and mp4box.js 0.5.2 are self-hosted in `vendor/` instead of loaded from unpkg. It is not linked from the navigation or listed in the sitemap.
 
 ## What's real vs. mocked right now
 

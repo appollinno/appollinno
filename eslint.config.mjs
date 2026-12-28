@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Third-party minified scripts for the static barbershop page:
+    "public/barbershop/vendor/**",
   ]),
 ]);
 

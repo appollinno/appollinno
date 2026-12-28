@@ -154,6 +154,7 @@ export async function createWorld(canvas) {
     moonG.position.set((mx / 1080) * 2 - 1, 1 - (my / 1920) * 2, 0.5).unproject(camera).sub(camera.position).normalize().multiplyScalar(130).add(camera.position);
     const mo = clamp((h - 1.15) * 2); moon.material.opacity = mo; glow.material.opacity = mo; moonG.visible = mo > 0; moon.rotation.y = -1.2 + t * 0.02;
     canoe.position.set(-0.05 + Math.sin(t * 0.5) * 0.03, 0.03 + Math.sin(t * 0.9) * 0.018, 9.3); canoe.rotation.set(Math.sin(t * 0.8) * 0.008, -0.42 + Math.sin(t * 0.4) * 0.02, Math.sin(t * 1.1) * 0.022);
+    dock.visible = canoe.visible = t < 16; // out of frame by then, and would show through the portrait
     // logo: breaks the surface turning, settles facing camera, then flies past the lens
     const r = outExpo((t - 4.75) / 1.7), x = clamp((t - 8.35) / 0.65), xe = x * x * x;
     logo.visible = t > 4.7 && t < 9.02;

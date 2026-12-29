@@ -7,6 +7,13 @@
       "source": "OpaceDigitalAgency/ai-ui-ux-motion-engine",
       "sourceType": "github"
     },
+    "apple-design": {
+      "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "computedHash": "d1286bfd40bb6612bda04ae5d3bdc9dcbafe13980e97d5e721b076a7b90942ad",
+      "skillPath": "skills/apple-design/SKILL.md",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
     "figma": {
       "commit": "d636995979e48579efa37abd12d17ba44983722d",
       "computedHash": "8b33ef0be9ae3900b94dc6ad05b592bb8be200b1ca2b70ae74b615945f4419b2",

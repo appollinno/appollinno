@@ -1,6 +1,7 @@
 import { readStore, withStore } from "@/lib/server-store";
 
 export interface OrderItem {
+  sku: string;
   name: string;
   variantLabel: string;
   unitPriceCents: number;
@@ -10,6 +11,8 @@ export interface OrderItem {
 export interface Order {
   id: string;
   orderNumber: string;
+  /** Null for guest checkouts. */
+  userId: string | null;
   items: OrderItem[];
   subtotalCents: number;
   discountCents: number;
@@ -55,6 +58,10 @@ export function getOrder(id: string) {
 
 export function listOrders() {
   return load().sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+}
+
+export function listOrdersForUser(userId: string) {
+  return listOrders().filter((o) => o.userId === userId);
 }
 
 export function updateOrderStatus(id: string, status: Order["fulfillmentStatus"]) {

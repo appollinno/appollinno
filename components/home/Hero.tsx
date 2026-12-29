@@ -42,7 +42,7 @@ export function Hero({ image }: HeroProps) {
           initial={{ opacity: 0, y: prefersReducedMotion ? 0 : OFFSET.sm }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: DURATION.fast, delay: STAGGER, ease: EASE_OUT }}
-          className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-caramel"
+          className="mb-4 type-eyebrow text-caramel"
         >
           Specialty Coffee, Roasted With Purpose
         </motion.p>
@@ -71,19 +71,10 @@ export function Hero({ image }: HeroProps) {
           transition={{ duration: DURATION.fast, delay: STAGGER * 4, ease: EASE_OUT }}
           className="mt-8 flex flex-wrap gap-4"
         >
-          <Button href="/shop" variant="primary" size="lg" className="bg-caramel text-charcoal">
+          <Button href="/shop" variant="accent" size="lg">
             Shop Coffee
           </Button>
-          <Button
-            href="/our-story"
-            variant="secondary"
-            size="lg"
-            // !-prefixed so these reliably win over the "secondary" variant's
-            // own text-foreground/border-foreground utilities regardless of
-            // Tailwind's generated CSS order — without it this rendered as
-            // near-invisible dark text on the hero image (measured ~1.2:1).
-            className="!border-cream !text-cream hover:!bg-cream hover:!text-charcoal"
-          >
+          <Button href="/our-story" variant="inverse" size="lg">
             Our Story
           </Button>
         </motion.div>

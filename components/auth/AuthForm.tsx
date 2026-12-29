@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { Field } from "@/components/ui/Field";
 
 interface AuthFormProps {
   mode: "login" | "register";
@@ -41,38 +42,29 @@ export function AuthForm({ mode }: AuthFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {mode === "register" && (
-        <label className="block text-sm">
-          <span className="text-foreground-muted">Full name</span>
-          <input
-            required
-            value={form.name}
-            onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-            className="mt-1 w-full border border-border px-3 py-2 outline-none focus-visible:border-primary"
-          />
-        </label>
+        <Field
+          label="Full name"
+          required
+          value={form.name}
+          onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
+        />
       )}
-      <label className="block text-sm">
-        <span className="text-foreground-muted">Email</span>
-        <input
-          type="email"
-          required
-          value={form.email}
-          onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-          className="mt-1 w-full border border-border px-3 py-2 outline-none focus-visible:border-primary"
-        />
-      </label>
-      <label className="block text-sm">
-        <span className="text-foreground-muted">Password</span>
-        <input
-          type="password"
-          required
-          minLength={8}
-          value={form.password}
-          onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
-          className="mt-1 w-full border border-border px-3 py-2 outline-none focus-visible:border-primary"
-        />
-      </label>
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      <Field
+        label="Email"
+        type="email"
+        required
+        value={form.email}
+        onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+      />
+      <Field
+        label="Password"
+        type="password"
+        required
+        minLength={8}
+        value={form.password}
+        onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
+      />
+      {error && <p className="text-sm text-danger">{error}</p>}
       <Button type="submit" disabled={loading} className="w-full">
         {loading ? "Please wait…" : mode === "login" ? "Sign In" : "Create Account"}
       </Button>

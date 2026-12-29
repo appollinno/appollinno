@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { useCartStore } from "@/lib/store/cart";
@@ -11,14 +11,33 @@ export function AddToCartForm({ product }: { product: Product }) {
   const [variantId, setVariantId] = useState(product.variants[0].id);
   const [quantity, setQuantity] = useState(1);
   const addLine = useCartStore((s) => s.addLine);
+  const [liveStock, setLiveStock] = useState<Record<string, number>>({});
+
+  // The page itself is prerendered, so its stock numbers are only a starting
+  // point; checkout enforces the real count either way.
+  useEffect(() => {
+    let cancelled = false;
+    fetch(`/api/stock?product=${product.slug}`)
+      .then((res) => (res.ok ? res.json() : { stock: {} }))
+      .then((data) => {
+        if (!cancelled) setLiveStock(data.stock);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [product.slug]);
+
+  const stockOf = (v: Product["variants"][number]) => liveStock[v.sku] ?? v.stock;
 
   const variant = product.variants.find((v) => v.id === variantId) ?? product.variants[0];
-  const outOfStock = variant.stock <= 0;
+  const stock = stockOf(variant);
+  const outOfStock = stock <= 0;
 
   return (
     <div>
       <fieldset>
-        <legend className="text-sm font-semibold uppercase tracking-wide text-foreground-muted">
+        <legend className="type-label text-foreground-muted">
           Weight
         </legend>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -26,8 +45,11 @@ export function AddToCartForm({ product }: { product: Product }) {
             <button
               key={v.id}
               type="button"
-              onClick={() => setVariantId(v.id)}
-              disabled={v.stock <= 0}
+              onClick={() => {
+                setVariantId(v.id);
+                setQuantity((q) => Math.max(1, Math.min(stockOf(v), q)));
+              }}
+              disabled={stockOf(v) <= 0}
               className={`border px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
                 v.id === variantId
                   ? "border-primary bg-primary text-primary-foreground"
@@ -42,8 +64,8 @@ export function AddToCartForm({ product }: { product: Product }) {
 
       <div className="mt-6 flex items-center gap-4">
         <p className="font-display text-3xl">{formatPrice(variant.priceCents)}</p>
-        {variant.stock > 0 && variant.stock <= 15 && (
-          <span className="text-sm text-accent">Only {variant.stock} left</span>
+        {stock > 0 && stock <= 15 && (
+          <span className="text-sm text-accent">Only {stock} left</span>
         )}
         {outOfStock && <span className="text-sm text-foreground-muted">Out of stock</span>}
       </div>
@@ -63,7 +85,7 @@ export function AddToCartForm({ product }: { product: Product }) {
             type="button"
             aria-label="Increase quantity"
             className="px-3 py-3"
-            onClick={() => setQuantity((q) => Math.min(variant.stock, q + 1))}
+            onClick={() => setQuantity((q) => Math.max(1, Math.min(stock, q + 1)))}
           >
             <Plus size={14} />
           </button>
@@ -76,6 +98,7 @@ export function AddToCartForm({ product }: { product: Product }) {
           onClick={() =>
             addLine(
               {
+                sku: variant.sku,
                 productId: product.id,
                 variantId: variant.id,
                 name: product.name,

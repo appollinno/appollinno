@@ -28,11 +28,10 @@
   --primary: var(--coffee);
   --primary-foreground: var(--ivory);
   --accent: var(--caramel-deep);
-  --accent-foreground: var(--charcoal);
+  --accent-foreground: var(--ivory);
+  --danger: #b3261e;
   --border: color-mix(in srgb, var(--espresso) 14%, transparent);
-  --ring: var(--caramel);
-
-  --radius: 0.25rem;
+  --ring: var(--caramel-deep);
 }
 
 :root[data-theme="dark"] {
@@ -44,6 +43,7 @@
   --primary-foreground: var(--charcoal);
   --accent: var(--caramel);
   --accent-foreground: var(--charcoal);
+  --danger: #f2978f;
   --border: color-mix(in srgb, var(--cream) 16%, transparent);
   --ring: var(--caramel);
 }
@@ -57,6 +57,7 @@
   --color-primary-foreground: var(--primary-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
+  --color-danger: var(--danger);
   --color-border: var(--border);
   --color-ring: var(--ring);
 
@@ -70,7 +71,26 @@
   --font-display: var(--font-fraunces);
   --font-sans: var(--font-inter);
 
-  --radius-ds: var(--radius);
+  /* Vertical rhythm: py-section between homepage bands, py-page around a page */
+  --spacing-section: 6rem;
+  --spacing-page: 7rem;
+}
+
+/* Type roles. Colour is always applied separately. */
+@utility tracking-tight-display {
+  letter-spacing: -0.02em;
+}
+@utility type-eyebrow {
+  @apply text-sm font-semibold uppercase tracking-[0.2em];
+}
+@utility type-label {
+  @apply text-sm font-semibold uppercase tracking-wide;
+}
+@utility type-page {
+  @apply font-display text-4xl tracking-tight-display md:text-5xl;
+}
+@utility type-section {
+  @apply font-display text-3xl tracking-tight-display md:text-4xl;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -83,13 +103,17 @@
     --primary-foreground: var(--charcoal);
     --accent: var(--caramel);
     --accent-foreground: var(--charcoal);
+    --danger: #f2978f;
     --border: color-mix(in srgb, var(--cream) 16%, transparent);
     --ring: var(--caramel);
   }
 }
 
-* {
-  border-color: var(--color-border);
+/* Must stay in the base layer: unlayered, it outranks every border-* utility. */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
 }
 
 html {
@@ -116,10 +140,6 @@ body {
   font-family: var(--font-sans);
 }
 
-.font-display {
-  font-family: var(--font-display);
-}
-
 /* Visible focus ring for keyboard users, hidden for pointer users */
 :focus-visible {
   outline: 2px solid var(--color-ring);
@@ -139,11 +159,6 @@ body {
 .skip-link:focus {
   left: 1rem;
   top: 1rem;
-}
-
-/* Editorial letter-spacing utility for oversized display type */
-.tracking-tight-display {
-  letter-spacing: -0.02em;
 }
 
 ::selection {

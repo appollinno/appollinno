@@ -27,6 +27,32 @@ export function adjustStock(sku: string, baseStock: number, delta: number) {
   });
 }
 
+export interface StockRequest {
+  sku: string;
+  baseStock: number;
+  quantity: number;
+}
+
+/**
+ * Takes stock for every line, or for none of them. Returns the first SKU that
+ * can't be covered, or null once everything is reserved.
+ */
+export function reserveStock(requests: StockRequest[]) {
+  return withStore<Record<string, number>, { sku: string; available: number } | null>(
+    STORE_NAME,
+    {},
+    (overrides) => {
+      const next = { ...overrides };
+      for (const { sku, baseStock, quantity } of requests) {
+        const available = next[sku] ?? baseStock;
+        if (available < quantity) return { next: overrides, result: { sku, available } };
+        next[sku] = available - quantity;
+      }
+      return { next, result: null };
+    }
+  );
+}
+
 export function listInventory() {
   const overrides = load();
   return PRODUCTS.flatMap((product) =>

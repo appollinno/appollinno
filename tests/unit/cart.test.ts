@@ -3,6 +3,7 @@ import { cartSubtotal, cartDiscount, type CartLine } from "@/lib/store/cart";
 
 function makeLine(overrides: Partial<CartLine> = {}): CartLine {
   return {
+    sku: "SKU-1",
     productId: "p1",
     variantId: "v1",
     name: "Ethiopia Yirgacheffe",
@@ -22,7 +23,7 @@ describe("cartSubtotal", () => {
   it("sums price * quantity across lines", () => {
     const lines = [
       makeLine({ priceCents: 1650, quantity: 2 }),
-      makeLine({ variantId: "v2", priceCents: 1450, quantity: 1 }),
+      makeLine({ sku: "SKU-2", priceCents: 1450, quantity: 1 }),
     ];
     expect(cartSubtotal(lines)).toBe(1650 * 2 + 1450);
   });

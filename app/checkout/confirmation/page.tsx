@@ -5,6 +5,8 @@ import { CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { formatPrice } from "@/lib/utils";
 import type { Order } from "@/lib/orders";
+import { Container } from "@/components/ui/Container";
+import { Card } from "@/components/ui/Card";
 
 // sessionStorage doesn't exist during SSR and can't change under us once
 // read, so useSyncExternalStore (getServerSnapshot = "not loaded yet") is
@@ -46,28 +48,28 @@ export default function ConfirmationPage() {
 
   if (!order) {
     return (
-      <div className="mx-auto max-w-xl px-5 py-28 text-center md:px-8">
-        <h1 className="font-display text-3xl">No recent order found</h1>
+      <Container size="xl" className="py-page text-center">
+        <h1 className="type-section">No recent order found</h1>
         <p className="mt-3 text-foreground-muted">
           We couldn&apos;t find an order for this session.
         </p>
         <Button href="/shop" className="mt-8">
           Shop Coffee
         </Button>
-      </div>
+      </Container>
     );
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-5 py-28 text-center md:px-8">
+    <Container size="2xl" className="py-page text-center">
       <CheckCircle2 size={48} className="mx-auto text-accent" />
-      <h1 className="mt-4 font-display text-3xl md:text-4xl">Order Confirmed</h1>
+      <h1 className="mt-4 type-section">Order Confirmed</h1>
       <p className="mt-3 text-foreground-muted">
         Thank you — your order <span className="font-semibold">{order.orderNumber}</span>{" "}
-        has been placed. A confirmation has been sent to {order.shippingAddress.email}.
+        has been placed. Please keep this number for your records.
       </p>
 
-      <div className="mt-10 border border-border p-6 text-left">
+      <Card className="mt-10 text-left">
         <h2 className="font-display text-lg">Order Summary</h2>
         <ul className="mt-4 space-y-2 text-sm">
           {order.items.map((item, i) => (
@@ -83,7 +85,7 @@ export default function ConfirmationPage() {
           <span>Total</span>
           <span>{formatPrice(order.totalCents)}</span>
         </div>
-      </div>
+      </Card>
 
       <div className="mt-10 flex justify-center gap-4">
         <Button href="/shop" variant="secondary">
@@ -91,6 +93,6 @@ export default function ConfirmationPage() {
         </Button>
         <Button href="/account/orders">View Order History</Button>
       </div>
-    </div>
+    </Container>
   );
 }

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { Field } from "@/components/ui/Field";
 
 export default function AdminLoginPage() {
   const [form, setForm] = useState({ email: "admin@appollo.coffee", password: "" });
@@ -39,32 +40,28 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-sm">
         <p className="text-center font-display text-2xl">Appollo Admin</p>
         <form onSubmit={handleSubmit} className="mt-8 space-y-4">
-          <label className="block text-sm">
-            <span className="text-cream/60">Email</span>
-            <input
-              type="email"
-              required
-              value={form.email}
-              onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-              className="mt-1 w-full border border-cream/30 bg-transparent px-3 py-2 outline-none focus-visible:border-caramel"
-            />
-          </label>
-          <label className="block text-sm">
-            <span className="text-cream/60">Password</span>
-            <input
-              type="password"
-              required
-              value={form.password}
-              onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
-              className="mt-1 w-full border border-cream/30 bg-transparent px-3 py-2 outline-none focus-visible:border-caramel"
-            />
-          </label>
-          {error && <p className="text-sm text-red-400">{error}</p>}
-          <Button type="submit" disabled={loading} className="w-full bg-caramel text-charcoal">
+          <Field
+            label="Email"
+            tone="inverse"
+            type="email"
+            required
+            value={form.email}
+            onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+          />
+          <Field
+            label="Password"
+            tone="inverse"
+            type="password"
+            required
+            value={form.password}
+            onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
+          />
+          {error && <p className="text-sm text-[#f2978f]">{error}</p>}
+          <Button type="submit" variant="accent" disabled={loading} className="w-full">
             {loading ? "Signing in…" : "Sign In"}
           </Button>
         </form>
-        <p className="mt-6 text-center text-xs text-cream/40">
+        <p className="mt-6 text-center text-xs text-cream/65">
           Demo credentials — email admin@appollo.coffee, password set via
           ADMIN_SEED_PASSWORD (defaults to AppolloAdmin!2026 in development).
         </p>

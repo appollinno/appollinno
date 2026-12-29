@@ -6,15 +6,22 @@ import { test, expect, type Page } from "@playwright/test";
 // This walks every visible text node, reads its real computed color and
 // effective background via getComputedStyle, and applies the actual
 // WCAG 2 contrast formula with the correct large-text threshold.
-const PAGES = ["/", "/shop", "/shop/ethiopia-yirgacheffe", "/our-story", "/journal", "/contact", "/login", "/credits"];
+const PAGES = ["/", "/shop", "/shop/ethiopia-yirgacheffe", "/our-story", "/journal", "/contact", "/login", "/admin/login", "/credits"];
 
 async function findContrastViolations(page: Page) {
   return page.evaluate(() => {
+    // Canvas normalises every CSS color syntax (rgb, oklab, color-mix) to RGBA.
+    const ctx = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
     function parseColor(c: string): [number, number, number, number] {
-      const m = c.match(/rgba?\(([^)]+)\)/);
-      if (!m) return [0, 0, 0, 0];
-      const parts = m[1].split(",").map((s) => parseFloat(s.trim()));
-      return [parts[0] ?? 0, parts[1] ?? 0, parts[2] ?? 0, parts[3] ?? 1];
+      ctx.clearRect(0, 0, 1, 1);
+      ctx.fillStyle = c;
+      ctx.fillRect(0, 0, 1, 1);
+      const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+      return [r, g, b, a / 255];
+    }
+
+    function over(fg: number[], alpha: number, bg: number[]) {
+      return fg.map((c, i) => c * alpha + bg[i] * (1 - alpha));
     }
 
     function relLum([r, g, b]: number[]) {
@@ -34,14 +41,17 @@ async function findContrastViolations(page: Page) {
     }
 
     function effectiveBackground(el: Element): number[] {
-      let node: Element | null = el;
-      while (node) {
-        const bg = getComputedStyle(node).backgroundColor;
-        const [r, g, b, a] = parseColor(bg);
-        if (a > 0.99) return [r, g, b];
-        node = node.parentElement;
+      const layers: [number, number, number, number][] = [];
+      for (let node: Element | null = el; node; node = node.parentElement) {
+        const color = parseColor(getComputedStyle(node).backgroundColor);
+        if (color[3] === 0) continue;
+        layers.push(color);
+        if (color[3] > 0.99) break;
       }
-      return [255, 255, 255];
+      return layers.reduceRight<number[]>(
+        (bg, [r, g, b, a]) => over([r, g, b], a, bg),
+        [255, 255, 255]
+      );
     }
 
     const violations: {
@@ -65,9 +75,8 @@ async function findContrastViolations(page: Page) {
       if (rect.width === 0 || rect.height === 0) continue;
 
       const [fr, fg, fb, fa] = parseColor(style.color);
-      if (fa < 0.99) continue; // semi-transparent text already handled explicitly in app code
       const bg = effectiveBackground(el);
-      const ratio = contrast([fr, fg, fb], bg);
+      const ratio = contrast(over([fr, fg, fb], fa, bg), bg);
 
       const fontSize = parseFloat(style.fontSize);
       const fontWeight = parseInt(style.fontWeight, 10) || 400;
@@ -88,10 +97,26 @@ async function findContrastViolations(page: Page) {
   });
 }
 
-for (const path of PAGES) {
-  test(`${path} — all visible text meets WCAG AA contrast`, async ({ page }) => {
-    await page.goto(path);
-    const violations = await findContrastViolations(page);
-    expect(violations, JSON.stringify(violations, null, 2)).toEqual([]);
+for (const colorScheme of ["light", "dark"] as const) {
+  test.describe(`${colorScheme} theme`, () => {
+    test.use({ colorScheme });
+
+    for (const path of PAGES) {
+      test(`${path} — all visible text meets WCAG AA contrast`, async ({ page }) => {
+        await page.goto(path);
+        const violations = await findContrastViolations(page);
+        expect(violations, JSON.stringify(violations, null, 2)).toEqual([]);
+      });
+    }
+
+    test("open cart, badge, and checkout form meet WCAG AA contrast", async ({ page }) => {
+      await page.goto("/shop/kenya-nyeri-aa");
+      await page.getByRole("button", { name: "Add to Cart" }).click();
+      await expect(page.getByRole("dialog", { name: "Shopping cart" })).toBeVisible();
+      expect(await findContrastViolations(page)).toEqual([]);
+      await page.getByRole("link", { name: "Checkout" }).click();
+      await expect(page.getByRole("heading", { name: "Checkout" })).toBeVisible();
+      expect(await findContrastViolations(page)).toEqual([]);
+    });
   });
 }

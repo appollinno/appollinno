@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/Button";
 
 interface NewsletterFormProps {
   variant?: "light" | "dark";
@@ -50,24 +51,20 @@ export function NewsletterForm({ variant = "light" }: NewsletterFormProps) {
         value={email}
         onChange={(e) => setEmail(e.target.value)}
         className={cn(
-          "w-full rounded-none border px-4 py-3 text-sm outline-none transition-colors",
+          "w-full border px-4 py-3 text-sm transition-colors",
           dark
-            ? "border-cream/30 bg-transparent text-cream placeholder:text-cream/40 focus-visible:border-caramel"
+            ? "border-cream/30 bg-transparent text-cream placeholder:text-cream/65 focus-visible:border-caramel"
             : "border-border bg-background text-foreground placeholder:text-foreground-muted focus-visible:border-primary"
         )}
       />
-      <button
+      <Button
         type="submit"
+        variant={dark ? "accent" : "primary"}
         disabled={status === "loading"}
-        className={cn(
-          "shrink-0 px-6 py-3 text-sm font-semibold uppercase tracking-wide transition-opacity disabled:opacity-60",
-          dark
-            ? "bg-caramel text-charcoal"
-            : "bg-primary text-primary-foreground"
-        )}
+        className="shrink-0"
       >
         {status === "loading" ? "Joining…" : "Subscribe"}
-      </button>
+      </Button>
       <span role="status" className="sr-only" aria-live="polite">
         {status === "success" && "Subscribed successfully"}
         {status === "error" && "Something went wrong, please try again"}

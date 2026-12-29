@@ -21,7 +21,8 @@ import path from "node:path";
 // only — replace with Supabase/Postgres (see supabase/migrations) before
 // production. It will not work on read-only/ephemeral filesystems (e.g.
 // standard Vercel serverless deployments).
-const DATA_DIR = path.join(process.cwd(), ".data");
+// Tests set the subdirectory so they never touch local dev data.
+const DATA_DIR = path.join(process.cwd(), ".data", process.env.APPOLLO_DATA_SUBDIR ?? "");
 
 function filePath(name: string) {
   return path.join(DATA_DIR, `${name}.json`);

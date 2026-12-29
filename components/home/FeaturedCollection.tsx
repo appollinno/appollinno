@@ -1,10 +1,11 @@
 import { ProductCard } from "@/components/shop/ProductCard";
+import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Product } from "@/lib/types";
 
 export function FeaturedCollection({ products }: { products: Product[] }) {
   return (
-    <section className="mx-auto max-w-7xl px-5 py-24 md:px-8">
+    <Container as="section" className="py-section">
       <SectionHeading
         eyebrow="Featured Collection"
         title="This Season's Lots"
@@ -21,6 +22,6 @@ export function FeaturedCollection({ products }: { products: Product[] }) {
           <ProductCard key={product.id} product={product} />
         ))}
       </div>
-    </section>
+    </Container>
   );
 }

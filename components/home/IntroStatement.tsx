@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { Container } from "@/components/ui/Container";
 import { DURATION, EASE_OUT, OFFSET, STAGGER, VIEWPORT } from "@/lib/motion";
 
 const STATS = [
@@ -14,7 +15,7 @@ export function IntroStatement() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="mx-auto max-w-4xl px-5 py-24 text-center md:px-8">
+    <Container as="section" size="4xl" className="py-section text-center">
       <motion.p
         initial={{ opacity: 0, y: prefersReducedMotion ? 0 : OFFSET.sm }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -50,6 +51,6 @@ export function IntroStatement() {
           </motion.div>
         ))}
       </dl>
-    </section>
+    </Container>
   );
 }

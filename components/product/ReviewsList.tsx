@@ -1,5 +1,6 @@
 import { Star } from "lucide-react";
 import type { Product } from "@/lib/types";
+import { Card } from "@/components/ui/Card";
 
 export function ReviewsList({ product }: { product: Product }) {
   return (
@@ -16,7 +17,7 @@ export function ReviewsList({ product }: { product: Product }) {
 
       <ul className="mt-8 grid gap-6 md:grid-cols-2">
         {product.reviews.map((review) => (
-          <li key={review.id} className="border border-border p-5">
+          <Card as="li" key={review.id} padding="md">
             <div className="flex items-center gap-1 text-caramel" aria-hidden="true">
               {Array.from({ length: 5 }).map((_, idx) => (
                 <Star
@@ -36,7 +37,7 @@ export function ReviewsList({ product }: { product: Product }) {
                 year: "numeric",
               })}
             </p>
-          </li>
+          </Card>
         ))}
       </ul>
     </section>

@@ -8,7 +8,7 @@ export function NewsletterSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="border-y border-border bg-ivory py-20">
+    <section className="border-y border-border bg-background py-section">
       <motion.div
         initial={{ opacity: 0, y: prefersReducedMotion ? 0 : OFFSET.sm }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -16,7 +16,7 @@ export function NewsletterSection() {
         transition={{ duration: prefersReducedMotion ? 0 : DURATION.fast, ease: EASE_OUT }}
         className="mx-auto flex max-w-3xl flex-col items-center px-5 text-center md:px-8"
       >
-        <h2 className="font-display text-3xl tracking-tight-display md:text-4xl">
+        <h2 className="type-section">
           Join the Appollo List
         </h2>
         <p className="mt-3 max-w-md text-foreground-muted">

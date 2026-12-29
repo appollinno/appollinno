@@ -526,3 +526,11 @@ export const CATEGORIES = [
   "Blends",
   "Decaf",
 ] as const;
+
+export function findBySku(sku: string) {
+  for (const product of PRODUCTS) {
+    const variant = product.variants.find((v) => v.sku === sku);
+    if (variant) return { product, variant };
+  }
+  return null;
+}

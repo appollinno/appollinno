@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JOURNAL_ARTICLES, getArticleBySlug } from "@/lib/data/journal";
+import { Container } from "@/components/ui/Container";
 
 export function generateStaticParams() {
   return JOURNAL_ARTICLES.map((a) => ({ slug: a.slug }));
@@ -37,15 +38,15 @@ export default async function JournalArticlePage({
   if (!article) notFound();
 
   return (
-    <article className="mx-auto max-w-3xl px-5 py-28 md:px-8">
+    <Container as="article" size="3xl" className="py-page">
       <Link href="/journal" className="text-sm text-foreground-muted hover:text-foreground">
         ← Coffee Journal
       </Link>
 
-      <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-accent">
+      <p className="mt-6 type-eyebrow text-accent">
         {`${article.category} · ${article.readMinutes} min read`}
       </p>
-      <h1 className="mt-2 font-display text-4xl tracking-tight-display md:text-5xl">
+      <h1 className="mt-2 type-page">
         {article.title}
       </h1>
       <p className="mt-4 text-sm text-foreground-muted">
@@ -75,6 +76,6 @@ export default async function JournalArticlePage({
           </p>
         ))}
       </div>
-    </article>
+    </Container>
   );
 }

@@ -55,10 +55,10 @@ export function StoryBlock({
         transition={{ duration: prefersReducedMotion ? 0 : DURATION.base, ease: EASE_OUT }}
         className={reverse ? "md:order-1" : "md:order-2"}
       >
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+        <p className="type-eyebrow text-accent">
           {eyebrow}
         </p>
-        <h2 className="mt-2 font-display text-3xl tracking-tight-display md:text-4xl">
+        <h2 className="mt-2 type-section">
           {title}
         </h2>
         <div className="mt-5 space-y-4 text-foreground-muted">

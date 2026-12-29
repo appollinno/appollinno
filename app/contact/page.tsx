@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { MapPin, Mail, Phone } from "lucide-react";
 import { InstagramIcon, FacebookIcon, YoutubeIcon } from "@/components/icons/SocialIcons";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { Container } from "@/components/ui/Container";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -10,19 +12,11 @@ export const metadata: Metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-5xl px-5 py-28 md:px-8">
-      <div className="max-w-2xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
-          Contact
-        </p>
-        <h1 className="mt-2 font-display text-4xl tracking-tight-display md:text-5xl">
-          We&apos;d Love to Hear From You
-        </h1>
-        <p className="mt-4 text-foreground-muted">
-          Questions about an order, wholesale inquiries, or just want to talk
-          coffee — reach out below.
-        </p>
-      </div>
+    <Container size="5xl" className="py-page">
+      <PageHeader eyebrow="Contact" title="We'd Love to Hear From You">
+        Questions about an order, wholesale inquiries, or just want to talk
+        coffee — reach out below.
+      </PageHeader>
 
       <div className="mt-14 grid gap-14 md:grid-cols-[1fr_1.2fr]">
         <div>
@@ -50,7 +44,7 @@ export default function ContactPage() {
             </li>
           </ul>
 
-          <h3 className="mt-10 text-sm font-semibold uppercase tracking-wide text-foreground-muted">
+          <h3 className="mt-10 type-label text-foreground-muted">
             Hours
           </h3>
           <p className="mt-2 text-sm text-foreground-muted">
@@ -59,7 +53,7 @@ export default function ContactPage() {
             Sunday, 8:00 – 14:00
           </p>
 
-          <h3 className="mt-10 text-sm font-semibold uppercase tracking-wide text-foreground-muted">
+          <h3 className="mt-10 type-label text-foreground-muted">
             Follow Us
           </h3>
           <div className="mt-3 flex gap-4">
@@ -96,7 +90,7 @@ export default function ContactPage() {
             href="https://www.openstreetmap.org/search?query=Avenida%2024%20de%20Julho%2C%20Maputo%2C%20Mozambique"
             target="_blank"
             rel="noreferrer noopener"
-            className="mt-10 inline-block border-b border-foreground pb-1 text-sm font-semibold uppercase tracking-wide"
+            className="mt-10 inline-block border-b border-foreground pb-1 type-label"
           >
             Get Directions →
           </a>
@@ -109,6 +103,6 @@ export default function ContactPage() {
           </div>
         </div>
       </div>
-    </div>
+    </Container>
   );
 }

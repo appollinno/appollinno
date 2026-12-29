@@ -66,7 +66,7 @@ function ExplorerInner({ articles }: { articles: JournalArticle[] }) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search articles…"
             aria-label="Search articles"
-            className="w-full border border-border bg-background py-2 pl-9 pr-3 text-sm outline-none focus-visible:border-primary sm:w-56"
+            className="w-full border border-border bg-background py-2 pl-9 pr-3 text-sm focus-visible:border-primary sm:w-56"
           />
         </div>
       </div>

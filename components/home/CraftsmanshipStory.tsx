@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { AnimatedBean } from "@/components/home/AnimatedBean";
+import { Container } from "@/components/ui/Container";
 import { DURATION, EASE_OUT, OFFSET, VIEWPORT } from "@/lib/motion";
 
 interface CraftsmanshipStoryProps {
@@ -14,7 +15,7 @@ export function CraftsmanshipStory({ image }: CraftsmanshipStoryProps) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="relative mx-auto max-w-7xl px-5 py-24 md:px-8">
+    <Container as="section" className="relative py-section">
       <div className="grid gap-10 md:grid-cols-2 md:items-center md:gap-16">
         <motion.div
           initial={{ opacity: 0, x: prefersReducedMotion ? 0 : -OFFSET.lg }}
@@ -23,10 +24,10 @@ export function CraftsmanshipStory({ image }: CraftsmanshipStoryProps) {
           transition={{ duration: prefersReducedMotion ? 0 : DURATION.slow, ease: EASE_OUT }}
           className="relative order-2 md:order-1"
         >
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+          <p className="type-eyebrow text-accent">
             Craftsmanship
           </p>
-          <h2 className="mt-2 font-display text-4xl tracking-tight-display md:text-5xl">
+          <h2 className="mt-2 type-section">
             Roasted in small batches, never rushed
           </h2>
           <p className="mt-6 max-w-lg text-foreground-muted">
@@ -41,7 +42,7 @@ export function CraftsmanshipStory({ image }: CraftsmanshipStoryProps) {
           </p>
           <Link
             href="/our-story"
-            className="mt-6 inline-block border-b border-foreground pb-1 text-sm font-semibold uppercase tracking-wide"
+            className="mt-6 inline-block border-b border-foreground pb-1 type-label"
           >
             Read our full story
           </Link>
@@ -64,6 +65,6 @@ export function CraftsmanshipStory({ image }: CraftsmanshipStoryProps) {
           />
         </motion.div>
       </div>
-    </section>
+    </Container>
   );
 }

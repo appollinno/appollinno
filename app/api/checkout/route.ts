@@ -1,11 +1,12 @@
 import { NextResponse } from "next/server";
+import { getCurrentUser } from "@/lib/auth/session";
+import { findBySku } from "@/lib/data/products";
+import { reserveStock } from "@/lib/inventory";
 import { createOrder, generateOrderNumber, type OrderItem } from "@/lib/orders";
 import { COUPONS } from "@/lib/store/cart";
 
 interface CheckoutLine {
-  name: string;
-  variantLabel: string;
-  priceCents: number;
+  sku: string;
   quantity: number;
 }
 
@@ -46,13 +47,36 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid payment method" }, { status: 400 });
   }
 
-  // Recompute totals server-side rather than trusting client-supplied totals.
-  const items: OrderItem[] = body.lines.map((l) => ({
-    name: l.name,
-    variantLabel: l.variantLabel,
-    unitPriceCents: l.priceCents,
-    quantity: l.quantity,
-  }));
+  // The client only says which SKUs and how many; names and prices always
+  // come from the catalog.
+  const quantities = new Map<string, number>();
+  for (const line of body.lines) {
+    if (!Number.isInteger(line?.quantity) || line.quantity < 1) {
+      return NextResponse.json({ error: "Invalid quantity" }, { status: 400 });
+    }
+    quantities.set(line.sku, (quantities.get(line.sku) ?? 0) + line.quantity);
+  }
+
+  const items: OrderItem[] = [];
+  const stockRequests = [];
+  for (const [sku, quantity] of quantities) {
+    const match = findBySku(sku);
+    if (!match) {
+      return NextResponse.json(
+        { error: "An item in your cart is no longer available." },
+        { status: 400 }
+      );
+    }
+    items.push({
+      sku,
+      name: match.product.name,
+      variantLabel: match.variant.label,
+      unitPriceCents: match.variant.priceCents,
+      quantity,
+    });
+    stockRequests.push({ sku, baseStock: match.variant.stock, quantity });
+  }
+
   const subtotalCents = items.reduce((sum, i) => sum + i.unitPriceCents * i.quantity, 0);
 
   const couponCode = body.couponCode?.toUpperCase() || null;
@@ -63,6 +87,22 @@ export async function POST(request: Request) {
     subtotalCents - discountCents >= FREE_SHIPPING_THRESHOLD_CENTS ? 0 : SHIPPING_FLAT_CENTS;
   const totalCents = subtotalCents - discountCents + shippingCents;
 
+  const user = await getCurrentUser();
+
+  const shortage = reserveStock(stockRequests);
+  if (shortage) {
+    const item = items.find((i) => i.sku === shortage.sku);
+    return NextResponse.json(
+      {
+        error:
+          shortage.available > 0
+            ? `Only ${shortage.available} left of ${item?.name} (${item?.variantLabel}). Please lower the quantity.`
+            : `${item?.name} (${item?.variantLabel}) has just sold out.`,
+      },
+      { status: 409 }
+    );
+  }
+
   // TODO: integrate a real payment provider (Stripe/PayPal sandbox) here.
   // Until credentials are provided, the order is recorded as paid in this
   // mock flow so the rest of the e-commerce experience can be exercised
@@ -70,6 +110,7 @@ export async function POST(request: Request) {
   const order = createOrder({
     id: crypto.randomUUID(),
     orderNumber: generateOrderNumber(),
+    userId: user?.id ?? null,
     items,
     subtotalCents,
     discountCents,

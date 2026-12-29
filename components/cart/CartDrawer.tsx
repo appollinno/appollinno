@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Minus, Plus, X } from "lucide-react";
 import { useCartStore, cartSubtotal, cartDiscount } from "@/lib/store/cart";
 import { formatPrice } from "@/lib/utils";
+import { Button } from "@/components/ui/Button";
+import { DURATION, EASE_OUT } from "@/lib/motion";
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -70,7 +71,7 @@ export function CartDrawer() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
+            transition={{ duration: prefersReducedMotion ? 0 : DURATION.fast }}
             className="fixed inset-0 z-[70] bg-charcoal/50"
             onClick={close}
             aria-hidden="true"
@@ -84,10 +85,8 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{
-              type: prefersReducedMotion ? "tween" : "spring",
-              duration: prefersReducedMotion ? 0 : undefined,
-              stiffness: 320,
-              damping: 34,
+              duration: prefersReducedMotion ? 0 : DURATION.base,
+              ease: EASE_OUT,
             }}
             className="fixed right-0 top-0 z-[75] flex h-full w-full max-w-md flex-col bg-background shadow-2xl"
           >
@@ -106,20 +105,16 @@ export function CartDrawer() {
             {lines.length === 0 ? (
               <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
                 <p className="text-foreground-muted">Your cart is empty.</p>
-                <Link
-                  href="/shop"
-                  onClick={close}
-                  className="bg-primary px-6 py-3 text-sm font-semibold uppercase tracking-wide text-primary-foreground"
-                >
+                <Button href="/shop" onClick={close}>
                   Shop Coffee
-                </Link>
+                </Button>
               </div>
             ) : (
               <>
                 <ul className="flex-1 overflow-y-auto px-6 py-4">
                   {lines.map((line) => (
                     <li
-                      key={line.variantId}
+                      key={line.sku}
                       className="flex gap-4 border-b border-border py-4 last:border-none"
                     >
                       <div className="relative h-20 w-20 shrink-0 overflow-hidden bg-surface">
@@ -141,7 +136,7 @@ export function CartDrawer() {
                           </div>
                           <button
                             type="button"
-                            onClick={() => removeLine(line.variantId)}
+                            onClick={() => removeLine(line.sku)}
                             aria-label={`Remove ${line.name} from cart`}
                             className="text-foreground-muted hover:text-foreground"
                           >
@@ -154,7 +149,7 @@ export function CartDrawer() {
                               type="button"
                               aria-label="Decrease quantity"
                               onClick={() =>
-                                setQuantity(line.variantId, line.quantity - 1)
+                                setQuantity(line.sku, line.quantity - 1)
                               }
                             >
                               <Minus size={14} />
@@ -166,7 +161,7 @@ export function CartDrawer() {
                               type="button"
                               aria-label="Increase quantity"
                               onClick={() =>
-                                setQuantity(line.variantId, line.quantity + 1)
+                                setQuantity(line.sku, line.quantity + 1)
                               }
                             >
                               <Plus size={14} />
@@ -196,13 +191,9 @@ export function CartDrawer() {
                     <span>Total</span>
                     <span>{formatPrice(subtotal - discount)}</span>
                   </div>
-                  <Link
-                    href="/checkout"
-                    onClick={close}
-                    className="mt-5 block w-full bg-primary py-3 text-center text-sm font-semibold uppercase tracking-wide text-primary-foreground"
-                  >
+                  <Button href="/checkout" onClick={close} className="mt-5 w-full">
                     Checkout
-                  </Link>
+                  </Button>
                   <p className="mt-3 text-center text-xs text-foreground-muted">
                     Shipping and taxes calculated at checkout.
                   </p>

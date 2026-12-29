@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useCartStore } from "@/lib/store/cart";
+import { DURATION, EASE_OUT } from "@/lib/motion";
 
 const NAV_LINKS = [
   { href: "/shop", label: "Shop" },
@@ -110,7 +111,7 @@ export function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: prefersReducedMotion ? 0 : 0.25 }}
+            transition={{ duration: prefersReducedMotion ? 0 : DURATION.fast, ease: EASE_OUT }}
             className="overflow-hidden border-t border-border bg-background md:hidden"
           >
             <ul className="flex flex-col gap-1 px-5 py-4">

@@ -9,6 +9,8 @@ interface SectionHeadingProps {
   title: string;
   description?: string;
   align?: "left" | "center";
+  /** "inverse" for bands that stay dark in both themes. */
+  tone?: "default" | "inverse";
   /** Optional trailing slot (e.g. a link or control) placed beside the
    * title on wide screens — keeps the eyebrow/title/rule pattern
    * identical across sections instead of each one improvising a header. */
@@ -21,6 +23,7 @@ export function SectionHeading({
   title,
   description,
   align = "left",
+  tone = "default",
   action,
   className,
 }: SectionHeadingProps) {
@@ -33,16 +36,17 @@ export function SectionHeading({
       viewport={VIEWPORT}
       transition={{ duration: prefersReducedMotion ? 0 : DURATION.fast, ease: EASE_OUT }}
       className={cn(
-        "flex flex-col gap-4 border-b border-border pb-6 md:flex-row md:items-end md:justify-between",
+        "flex flex-col gap-4 border-b pb-6 md:flex-row md:items-end md:justify-between",
+        tone === "inverse" ? "border-cream/15" : "border-border",
         align === "center" && "items-center text-center md:items-center",
         className
       )}
     >
       <div className={align === "center" ? "mx-auto max-w-2xl" : undefined}>
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+        <p className={cn("type-eyebrow", tone === "inverse" ? "text-caramel" : "text-accent")}>
           {eyebrow}
         </p>
-        <h2 className="mt-2 font-display text-3xl tracking-tight-display md:text-4xl">
+        <h2 className="mt-2 type-section">
           {title}
         </h2>
         {description && (

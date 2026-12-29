@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { StoryBlock } from "@/components/story/StoryBlock";
 import { img } from "@/lib/data/images";
+import { Container } from "@/components/ui/Container";
+import { PageHeader } from "@/components/ui/PageHeader";
 
 export const metadata: Metadata = {
   title: "Our Story",
@@ -10,21 +12,13 @@ export const metadata: Metadata = {
 
 export default function OurStoryPage() {
   return (
-    <div className="mx-auto max-w-6xl px-5 py-28 md:px-8">
-      <div className="max-w-2xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
-          Our Story
-        </p>
-        <h1 className="mt-2 font-display text-4xl tracking-tight-display md:text-6xl">
-          Coffee, Traced Back to Its Source
-        </h1>
-        <p className="mt-6 text-lg text-foreground-muted">
-          Appollo started in 2019 with a simple frustration: most coffee on
-          shelves told you nothing about where it came from, or who grew it.
-          We set out to build a roaster that treats sourcing as seriously as
-          the roast itself.
-        </p>
-      </div>
+    <Container size="6xl" className="py-page">
+      <PageHeader eyebrow="Our Story" title="Coffee, Traced Back to Its Source">
+        Appollo started in 2019 with a simple frustration: most coffee on
+        shelves told you nothing about where it came from, or who grew it.
+        We set out to build a roaster that treats sourcing as seriously as
+        the roast itself.
+      </PageHeader>
 
       <div className="mt-8 divide-y divide-border">
         <StoryBlock
@@ -80,6 +74,6 @@ export default function OurStoryPage() {
           image={img("barista", 0, "Barista preparing coffee with care")}
         />
       </div>
-    </div>
+    </Container>
   );
 }

@@ -2,6 +2,8 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 export interface CartLine {
+  /** Line identity. Variant ids ("250g") repeat across products; SKUs don't. */
+  sku: string;
   productId: string;
   variantId: string;
   name: string;
@@ -19,8 +21,8 @@ interface CartState {
   close: () => void;
   toggle: () => void;
   addLine: (line: Omit<CartLine, "quantity">, quantity?: number) => void;
-  removeLine: (variantId: string) => void;
-  setQuantity: (variantId: string, quantity: number) => void;
+  removeLine: (sku: string) => void;
+  setQuantity: (sku: string, quantity: number) => void;
   applyCoupon: (code: string) => void;
   clearCoupon: () => void;
   clear: () => void;
@@ -36,28 +38,36 @@ export const useCartStore = create<CartState>()(
       close: () => set({ isOpen: false }),
       toggle: () => set({ isOpen: !get().isOpen }),
       addLine: (line, quantity = 1) => {
-        const lines = [...get().lines];
-        const existing = lines.find((l) => l.variantId === line.variantId);
-        if (existing) {
-          existing.quantity += quantity;
-        } else {
-          lines.push({ ...line, quantity });
-        }
-        set({ lines, isOpen: true });
+        const lines = get().lines;
+        const exists = lines.some((l) => l.sku === line.sku);
+        set({
+          lines: exists
+            ? lines.map((l) =>
+                l.sku === line.sku ? { ...l, quantity: l.quantity + quantity } : l
+              )
+            : [...lines, { ...line, quantity }],
+          isOpen: true,
+        });
       },
-      removeLine: (variantId) =>
-        set({ lines: get().lines.filter((l) => l.variantId !== variantId) }),
-      setQuantity: (variantId, quantity) =>
+      removeLine: (sku) => set({ lines: get().lines.filter((l) => l.sku !== sku) }),
+      setQuantity: (sku, quantity) =>
         set({
           lines: get()
-            .lines.map((l) => (l.variantId === variantId ? { ...l, quantity } : l))
+            .lines.map((l) => (l.sku === sku ? { ...l, quantity } : l))
             .filter((l) => l.quantity > 0),
         }),
       applyCoupon: (code) => set({ couponCode: code.toUpperCase() }),
       clearCoupon: () => set({ couponCode: null }),
       clear: () => set({ lines: [], couponCode: null }),
     }),
-    { name: "appollo-cart", skipHydration: true }
+    {
+      name: "appollo-cart",
+      skipHydration: true,
+      version: 1,
+      partialize: ({ lines, couponCode }) => ({ lines, couponCode }),
+      // Version 0 lines have no SKU and may already be wrongly merged.
+      migrate: () => ({ lines: [], couponCode: null }),
+    }
   )
 );
 

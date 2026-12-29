@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ProductCard } from "@/components/shop/ProductCard";
+import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import type { Product } from "@/lib/types";
 
@@ -15,8 +16,8 @@ export function BestSellers({ products }: { products: Product[] }) {
   }
 
   return (
-    <section className="bg-surface py-24">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
+    <section className="bg-surface py-section">
+      <Container>
         <SectionHeading
           eyebrow="Customer Favourites"
           title="Best Sellers"
@@ -52,7 +53,7 @@ export function BestSellers({ products }: { products: Product[] }) {
             </div>
           ))}
         </motion.div>
-      </div>
+      </Container>
     </section>
   );
 }

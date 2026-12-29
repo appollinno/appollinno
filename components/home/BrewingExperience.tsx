@@ -3,7 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
+import { Container } from "@/components/ui/Container";
 import { DURATION, EASE_OUT, OFFSET, STAGGER, VIEWPORT } from "@/lib/motion";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
 interface Step {
   title: string;
@@ -15,24 +17,21 @@ export function BrewingExperience({ steps }: { steps: Step[] }) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="bg-charcoal py-24 text-cream">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <div className="flex flex-col items-start gap-3 border-b border-cream/15 pb-6 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-caramel">
-              The Ritual
-            </p>
-            <h2 className="mt-2 font-display text-4xl tracking-tight-display md:text-5xl">
-              The Brewing Experience
-            </h2>
-          </div>
-          <Link
-            href="/journal?category=Brewing+Guides"
-            className="border-b border-cream pb-1 text-sm font-semibold uppercase tracking-wide"
-          >
-            All Brewing Guides
-          </Link>
-        </div>
+    <section className="bg-charcoal py-section text-cream">
+      <Container>
+        <SectionHeading
+          tone="inverse"
+          eyebrow="The Ritual"
+          title="The Brewing Experience"
+          action={
+            <Link
+              href="/journal?category=Brewing+Guides"
+              className="border-b border-cream pb-1 type-label"
+            >
+              All Brewing Guides
+            </Link>
+          }
+        />
 
         <div className="mt-14 grid gap-10 md:grid-cols-3">
           {steps.map((step, i) => (
@@ -64,7 +63,7 @@ export function BrewingExperience({ steps }: { steps: Step[] }) {
             </motion.div>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

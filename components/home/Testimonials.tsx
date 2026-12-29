@@ -5,12 +5,15 @@ import { Star } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { DURATION, EASE_OUT, OFFSET, STAGGER, VIEWPORT } from "@/lib/motion";
 import type { Testimonial } from "@/lib/types";
+import { cardStyles } from "@/components/ui/Card";
+import { Container } from "@/components/ui/Container";
+import { cn } from "@/lib/utils";
 
 export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="mx-auto max-w-7xl px-5 py-24 md:px-8">
+    <Container as="section" className="py-section">
       <SectionHeading eyebrow="From Our Customers" title="Loved, Cup After Cup" align="center" />
 
       <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
@@ -25,7 +28,7 @@ export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) 
               delay: prefersReducedMotion ? 0 : i * STAGGER,
               ease: EASE_OUT,
             }}
-            className="flex flex-col border border-border p-6"
+            className={cn(cardStyles(), "flex flex-col")}
           >
             <div className="flex gap-1 text-caramel" aria-hidden="true">
               {Array.from({ length: 5 }).map((_, idx) => (
@@ -48,6 +51,6 @@ export function Testimonials({ testimonials }: { testimonials: Testimonial[] }) 
           </motion.figure>
         ))}
       </div>
-    </section>
+    </Container>
   );
 }

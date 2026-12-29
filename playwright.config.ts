@@ -1,4 +1,11 @@
+import { existsSync } from "node:fs";
 import { defineConfig, devices } from "@playwright/test";
+
+// Preinstalled in the cloud sandbox; elsewhere Playwright uses its own browser.
+const SANDBOX_CHROMIUM = "/opt/pw-browsers/chromium";
+const launchOptions = existsSync(SANDBOX_CHROMIUM)
+  ? { executablePath: SANDBOX_CHROMIUM, args: ["--headless", "--no-sandbox"] }
+  : {};
 
 export default defineConfig({
   testDir: "./tests/e2e",
@@ -10,7 +17,8 @@ export default defineConfig({
     trace: "off",
   },
   webServer: {
-    command: "npm run build && npm run start",
+    command: "rm -rf .data/e2e && npm run build && npm run start",
+    env: { APPOLLO_DATA_SUBDIR: "e2e" },
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
@@ -20,10 +28,7 @@ export default defineConfig({
       name: "chromium",
       use: {
         ...devices["Desktop Chrome"],
-        launchOptions: {
-          executablePath: "/opt/pw-browsers/chromium",
-          args: ["--headless", "--no-sandbox"],
-        },
+        launchOptions,
       },
     },
     {
@@ -36,10 +41,7 @@ export default defineConfig({
         viewport: { width: 390, height: 844 },
         userAgent:
           "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Mobile Safari/537.36",
-        launchOptions: {
-          executablePath: "/opt/pw-browsers/chromium",
-          args: ["--headless", "--no-sandbox"],
-        },
+        launchOptions,
       },
     },
   ],

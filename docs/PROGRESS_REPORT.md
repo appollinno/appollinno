@@ -25,8 +25,8 @@ flow in the brief:
   galleries and real brewing/origin data, Our Story, Coffee Journal
   (list + article pages), Contact (working form).
 - **Commerce**: Zustand cart with localStorage persistence, coupon codes,
-  a three-step checkout that recomputes totals server-side, order
-  confirmation.
+  a three-step checkout priced from the server's catalog, stock
+  reservation, order confirmation.
 - **Accounts**: registration/login, account dashboard, order history,
   saved products — session-cookie based, PBKDF2-hashed passwords.
 - **Admin dashboard**: sales overview (computed from real orders placed
@@ -41,11 +41,11 @@ flow in the brief:
   AI-generated imagery.
 - **Database schema** for the real backend (Postgres/Supabase, with RLS),
   not yet connected — see "What's mocked" below.
-- **82 automated tests**: 22 Vitest unit tests, 60 Playwright e2e tests
+- **136 automated tests**: 36 Vitest unit tests, 100 Playwright e2e tests
   (navigation, shop/search, checkout, auth, admin, responsive layout,
   plus two dedicated accessibility suites) — all passing.
 - **CI**: `.github/workflows/ci.yml` — lint, typecheck, unit tests, build,
-  e2e, on every push/PR.
+  e2e, on every pull request and push to `main`.
 
 ## What's mocked, and why that's the right call for now
 
@@ -64,6 +64,10 @@ in this session:
   (docs/DEPLOYMENT.md has the exact steps).
 - **Payment is mocked** — checkout validates and records a real order,
   but doesn't call Stripe/PayPal, because no sandbox keys were provided.
+- **No email is sent** for orders, newsletter, or contact messages.
+- **Brand content is invented**: testimonials, product ratings and reviews,
+  the homepage statistics, and the sourcing claims on Our Story are sample
+  copy. Replace them with real ones before launch.
 - **No live deployment** — nothing has been pushed to Vercel or any other
   host. That requires an explicit decision from the user per the brief.
 
@@ -113,6 +117,12 @@ tools instead of asserting compliance):
 - An infinite re-render loop (`useSyncExternalStore` returning a new
   object reference every call) on the order confirmation page.
 
+- Found in a later pass, after this report had already called checkout
+  verified: checkout trusted client-sent prices; orders never reduced stock;
+  coffees sharing a bag size merged in the cart; every customer saw the same
+  mock order history; the confirmation page claimed an email was sent; and the
+  navigation was unreadable over the hero photo. All fixed, with tests.
+
 None of these would have been caught by eyeballing the UI once. This is
 also the honest reason the build process took the shape it did: finding
 and fixing real, reproducible bugs via automated testing, not just
@@ -126,12 +136,12 @@ writing code that looked right.
 | Fully responsive | Tested at narrow (390px) and desktop (1280px) viewports via Playwright. |
 | Working navigation, catalog, cart, checkout (tested) | Yes — e2e-tested end to end. |
 | Working auth | Yes, file-backed (see above). |
-| Secure backend | Role checks, server-side total recomputation, hashed passwords, no secrets committed — see docs/SECURITY.md for what's real vs. still needed. |
+| Secure backend | Role checks, server-side pricing, hashed passwords, no secrets committed — see docs/SECURITY.md for what's real vs. still needed. |
 | Working admin dashboard | Yes, against the same file-backed stores. |
 | Cinematic animations | Framer Motion throughout, `prefers-reduced-motion` respected everywhere it's used. |
 | Optimized images | `next/image`, self-hosted, explicit `fetchPriority` on LCP candidates, measured CLS of 0. |
 | Accessibility | 100 on Lighthouse's axe-based audit on every page tested; also hand-verified contrast with a non-canvas-sampling method (axe-core has a known false-positive class on small uppercase/letter-spaced text — see tests/e2e/accessibility.spec.ts's comment). |
-| Automated tests | 82 passing (unit + e2e). |
+| Automated tests | 136 passing (unit + e2e). |
 | Deployment documentation | docs/DEPLOYMENT.md. |
 | Architecture diagrams | docs/ARCHITECTURE.md (text-based; no image-format diagram was produced). |
 | Security and performance assessment | docs/SECURITY.md. |

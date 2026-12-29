@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@source not "../.agents";
+@source not "../.claude";
+@source not "../docs";
 
 /*
   Appollo Coffee Shop — Brand Design Tokens
@@ -107,6 +110,15 @@
     --border: color-mix(in srgb, var(--cream) 16%, transparent);
     --ring: var(--caramel);
   }
+}
+
+/* Re-tones descendants for a surface that is dark in both themes. */
+.on-dark {
+  --foreground: var(--cream);
+  --foreground-muted: color-mix(in srgb, var(--cream) 88%, transparent);
+  --accent: var(--caramel);
+  --accent-foreground: var(--charcoal);
+  --ring: var(--caramel);
 }
 
 /* Must stay in the base layer: unlayered, it outranks every border-* utility. */

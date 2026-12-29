@@ -7,6 +7,9 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
+    // Vendored agent skills, not application code.
+    ".agents/**",
+    ".claude/**",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",

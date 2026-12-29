@@ -17,10 +17,11 @@ results (Lighthouse, axe-core, Playwright) this is based on.
   an `httpOnly`, `sameSite: lax` cookie, `secure` when `NODE_ENV ===
   "production"`. The token maps server-side to a user id — nothing about
   the session is readable or forgeable from the client.
-- **Server-side total recomputation**: `app/api/checkout/route.ts` ignores
-  any price/total the client sends and recalculates subtotal, discount,
-  shipping, and total from the authoritative product/coupon data. A
-  tampered client request cannot buy coffee below its real price.
+- **Server-side pricing**: `app/api/checkout/route.ts` accepts only SKUs and
+  quantities, and takes every price from the catalog. An earlier version
+  recomputed totals from prices the client sent, so a tampered request could
+  pay any amount; `tests/unit/checkout-route.test.ts` covers this now.
+- **Stock**: checkout reserves every line or none, and rejects oversells.
 - **Role-based access**: admin routes (`app/admin/**`, `app/api/admin/**`)
   check `getCurrentAdmin()` — a session whose underlying user has
   `role: "admin"` — not a client-supplied flag. Every `/api/admin/*` route
@@ -59,6 +60,10 @@ results (Lighthouse, axe-core, Playwright) this is based on.
   deployment needs this before launch (even a basic in-memory or
   Vercel-edge-based limiter) to prevent credential-stuffing and spam.
 - **No email verification** on registration.
+- **Default admin password**: if `ADMIN_SEED_PASSWORD` is unset, the admin
+  account uses a default that is printed on the admin login page and in the
+  README. This applies in production builds too. Set the variable and remove
+  the hint before any reachable deployment.
 - **No CSP header** configured yet.
 
 ## Performance

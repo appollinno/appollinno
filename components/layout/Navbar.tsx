@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
@@ -19,6 +20,8 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const isSolid = scrolled || mobileOpen;
+  const overHero = usePathname() === "/" && !isSolid;
   const toggleCart = useCartStore((s) => s.toggle);
   const itemCount = useCartStore((s) =>
     s.lines.reduce((sum, l) => sum + l.quantity, 0)
@@ -35,7 +38,8 @@ export function Navbar() {
     <header
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-colors duration-300",
-        scrolled || mobileOpen
+        overHero && "on-dark",
+        isSolid
           ? "bg-background/95 backdrop-blur-sm border-b border-border"
           : "bg-transparent"
       )}

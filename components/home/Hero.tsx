@@ -5,6 +5,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { useRef } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { Container } from "@/components/ui/Container";
 import { DURATION, EASE_OUT, OFFSET, STAGGER } from "@/lib/motion";
 
 interface HeroProps {
@@ -36,13 +37,22 @@ export function Hero({ image }: HeroProps) {
         className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/30 to-charcoal"
         aria-hidden="true"
       />
+      {/* Keeps the copy and navigation legible over bright areas of the photo. */}
+      <div
+        className="absolute inset-0 bg-gradient-to-r from-charcoal/85 via-charcoal/60 to-charcoal/50 md:to-transparent"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-charcoal/80 to-transparent"
+        aria-hidden="true"
+      />
 
-      <div className="relative z-10 flex h-full flex-col items-start justify-end px-5 pb-20 md:px-8 md:pb-28">
+      <Container className="relative z-10 flex h-full flex-col items-start justify-end pb-20 md:pb-28">
         <motion.p
           initial={{ opacity: 0, y: prefersReducedMotion ? 0 : OFFSET.sm }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: DURATION.fast, delay: STAGGER, ease: EASE_OUT }}
-          className="mb-4 type-eyebrow text-caramel"
+          className="mb-4 type-eyebrow text-cream"
         >
           Specialty Coffee, Roasted With Purpose
         </motion.p>
@@ -78,7 +88,7 @@ export function Hero({ image }: HeroProps) {
             Our Story
           </Button>
         </motion.div>
-      </div>
+      </Container>
 
       <motion.div
         initial={{ opacity: 0 }}

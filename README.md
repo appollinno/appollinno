@@ -15,6 +15,7 @@ is launch-ready.
 |---|---|
 | [docs/PROGRESS_REPORT.md](docs/PROGRESS_REPORT.md) | Project status, verified test/audit results, acceptance criteria, what's next |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Stack, directory layout, what's real vs. mocked, rendering model |
+| [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md) | Colour, type, spacing, components, and motion |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | How to deploy, and how to connect Supabase/payments/email |
 | [docs/SECURITY.md](docs/SECURITY.md) | Security posture (OWASP-mapped) and performance findings |
 | [docs/IMAGE_SOURCING.md](docs/IMAGE_SOURCING.md) | Where the photography comes from and its required attribution |

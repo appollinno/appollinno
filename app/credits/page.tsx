@@ -33,7 +33,9 @@ export default function CreditsPage() {
         >
           docs/IMAGE_SOURCING.md
         </a>{" "}
-        for how these were sourced.
+        for how these were sourced. The bean in the homepage hero is cut out and
+        recoloured from Robert Knapp&apos;s photograph and shared under the same
+        license, CC BY-SA 3.0.
       </p>
 
       <ul className="mt-10 divide-y divide-border">

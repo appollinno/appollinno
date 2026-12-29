@@ -7,7 +7,7 @@
 | Framework | Next.js 16 (App Router, Turbopack, Cache Components) | Single codebase for frontend + API routes; React Server Components keep the catalog/content static-shell fast; Cache Components (PPR) lets auth-gated pages stay dynamic without losing a static shell elsewhere. |
 | Language | TypeScript | Shared types across data layer, API routes, and components. |
 | Styling | Tailwind CSS v4 | Design tokens live as CSS variables in `app/globals.css`; no separate `tailwind.config.js` in v4 — theme is declared inline via `@theme`. |
-| Animation | Framer Motion | Scroll-linked parallax (Hero), staggered reveals, page transitions (`app/template.tsx`), all gated behind `useReducedMotion()`. |
+| Animation | Framer Motion | Staggered reveals, page transitions (`app/template.tsx`), all gated behind `useReducedMotion()`. |
 | Client state | Zustand (+ `persist`) | Cart (`lib/store/cart.ts`) and saved products (`lib/store/saved.ts`) — small, no need for a heavier state library. |
 | Database (designed, not yet connected) | PostgreSQL via Supabase | Schema in `supabase/migrations/0001_init.sql`: customers, products, variants, orders, reviews, journal, promos, with RLS policies. |
 | Testing | Vitest (unit) + Playwright (e2e) + axe-core | See `tests/`. |

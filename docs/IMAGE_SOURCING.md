@@ -34,6 +34,14 @@ The scripts used are not committed (they were one-off tooling, not part of
 the app), but the approach above is fully reproducible from the Commons API
 docs if more images are needed later.
 
+## Modified images
+
+`public/images/hero/bean.webp` is the centre bean from
+`coffee-beans-photographed-in-macro.jpg` (Robert Knapp, CC BY-SA 3.0), cut
+out, upscaled and converted to neutral greyscale so `Hero.css` can tint it to
+each roast colour. It is shared under the same license, and the change is
+noted on `/credits`.
+
 ## Required attribution
 
 CC BY and CC BY-SA require crediting the author. The full list below is

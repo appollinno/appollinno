@@ -19,6 +19,8 @@
   --coffee: #70452e;
   --espresso: #3b241b;
   --charcoal: #191715;
+  /* Raw, unroasted coffee: the homepage hero's field */
+  --green-coffee: #b9c2a3;
 
   /* Semantic tokens (light) */
   --background: var(--ivory);
@@ -38,6 +40,7 @@
 :root[data-theme="dark"] {
   --background: var(--charcoal);
   --surface: #241f1b;
+  --green-coffee: #3f4a34;
   --foreground: var(--cream);
   --foreground-muted: color-mix(in srgb, var(--cream) 65%, transparent);
   --primary: var(--caramel);
@@ -77,6 +80,7 @@
   :root:not([data-theme="light"]) {
     --background: var(--charcoal);
     --surface: #241f1b;
+    --green-coffee: #3f4a34;
     --foreground: var(--cream);
     --foreground-muted: color-mix(in srgb, var(--cream) 65%, transparent);
     --primary: var(--caramel);

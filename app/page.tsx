@@ -1,4 +1,4 @@
-import { Hero } from "@/components/home/Hero";
+import { Hero, type HeroCoffee } from "@/components/home/Hero";
 import { IntroStatement } from "@/components/home/IntroStatement";
 import { FeaturedCollection } from "@/components/home/FeaturedCollection";
 import { BestSellers } from "@/components/home/BestSellers";
@@ -9,9 +9,20 @@ import { NewsletterSection } from "@/components/home/NewsletterSection";
 import { PRODUCTS } from "@/lib/data/products";
 import { TESTIMONIALS } from "@/lib/data/testimonials";
 import { img } from "@/lib/data/images";
+import type { RoastLevel } from "@/lib/types";
 
 const featured = PRODUCTS.filter((p) => p.featured);
 const bestSellers = PRODUCTS.filter((p) => p.bestSeller);
+
+// One best seller per roast level, lightest first.
+const ROAST_ORDER: RoastLevel[] = ["Light", "Medium", "Medium-Dark", "Dark"];
+const heroCoffees: HeroCoffee[] = ROAST_ORDER.flatMap((level) => {
+  const product = bestSellers.find((p) => p.roastLevel === level);
+  if (!product) return [];
+  const { slug, name, roastLevel, tastingNotes, variants } = product;
+  const { priceCents, weightGrams } = variants[0];
+  return [{ slug, name, roastLevel, tastingNotes, priceCents, weightGrams }];
+});
 
 const brewingSteps = [
   {
@@ -37,7 +48,7 @@ const brewingSteps = [
 export default function Home() {
   return (
     <>
-      <Hero image={img("plantation", 2, "Sunlit coffee farm terraces at golden hour")} />
+      <Hero coffees={heroCoffees} />
       <IntroStatement />
       <FeaturedCollection products={featured} />
       <BestSellers products={bestSellers} />

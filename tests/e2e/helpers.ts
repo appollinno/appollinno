@@ -52,6 +52,6 @@ export async function placeOrder(page: Page) {
 export async function mockStock(page: Page, bySku: Record<string, number>) {
   await page.route("**/api/stock", async (route) => {
     const real = await (await route.fetch()).json();
-    await route.fulfill({ json: { stock: { ...real.stock, ...bySku } } });
+    await route.fulfill({ json: { ...real, stock: { ...real.stock, ...bySku } } });
   });
 }

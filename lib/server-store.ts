@@ -4,6 +4,7 @@ import {
   mkdirSync,
   openSync,
   readFileSync,
+  renameSync,
   statSync,
   unlinkSync,
   writeFileSync,
@@ -23,7 +24,7 @@ import path from "node:path";
 // production. It will not work on read-only/ephemeral filesystems (e.g.
 // standard Vercel serverless deployments).
 // Tests set the subdirectory so they never touch local dev data.
-const DATA_DIR = path.join(process.cwd(), ".data", process.env.APPOLLO_DATA_SUBDIR ?? "");
+export const DATA_DIR = path.join(process.cwd(), ".data", process.env.APPOLLO_DATA_SUBDIR ?? "");
 
 function filePath(name: string) {
   return path.join(DATA_DIR, `${name}.json`);
@@ -89,7 +90,10 @@ export function writeStore<T>(name: string, data: T): void {
   if (!existsSync(DATA_DIR)) {
     mkdirSync(DATA_DIR, { recursive: true });
   }
-  writeFileSync(filePath(name), JSON.stringify(data, null, 2), "utf-8");
+  // Written aside and renamed, so a reader never sees half a file.
+  const temporary = `${filePath(name)}.${process.pid}.tmp`;
+  writeFileSync(temporary, JSON.stringify(data, null, 2), "utf-8");
+  renameSync(temporary, filePath(name));
 }
 
 /**

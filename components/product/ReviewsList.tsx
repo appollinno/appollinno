@@ -3,6 +3,8 @@ import type { Product } from "@/lib/types";
 import { Card } from "@/components/ui/Card";
 
 export function ReviewsList({ product }: { product: Product }) {
+  if (product.reviewCount === 0) return null;
+
   return (
     <section className="mt-16 border-t border-border pt-10">
       <div className="flex items-center gap-3">

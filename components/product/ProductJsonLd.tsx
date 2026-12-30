@@ -15,11 +15,13 @@ export async function ProductJsonLd({ product }: { product: Product }) {
         description: product.description,
         image: product.images.map((i) => i.url),
         brand: { "@type": "Brand", name: "Appollo Coffee Shop" },
-        aggregateRating: {
+        ...(product.reviewCount > 0 && {
+          aggregateRating: {
           "@type": "AggregateRating",
           ratingValue: product.rating,
           reviewCount: product.reviewCount,
-        },
+          },
+        }),
         offers: product.variants.map((v) => ({
           "@type": "Offer",
           name: v.label,

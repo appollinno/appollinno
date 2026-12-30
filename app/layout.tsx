@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
-import { SiteChrome } from "@/components/layout/SiteChrome";
 import { CartHydration } from "@/components/providers/CartHydration";
 import { JsonLd } from "@/components/seo/JsonLd";
 
@@ -84,7 +83,7 @@ export default function RootLayout({
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
-        <SiteChrome>{children}</SiteChrome>
+        {children}
         <CartHydration />
       </body>
     </html>

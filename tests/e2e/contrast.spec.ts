@@ -70,7 +70,7 @@ async function findContrastViolations(page: Page) {
       const el = node.parentElement;
       if (!el) continue;
       // Sits on the hero photo; hero-contrast.spec.ts measures those pixels.
-      if (el.closest("header .on-dark")) continue;
+      if (el.closest(".on-dark-over-hero") && document.querySelector('[data-hero="visible"]')) continue;
       const style = getComputedStyle(el);
       if (style.visibility === "hidden" || style.display === "none") continue;
       const rect = el.getBoundingClientRect();
@@ -114,7 +114,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     test("navigation meets WCAG AA contrast once scrolled past the hero", async ({ page }) => {
       await page.goto("/");
       await page.evaluate(() => window.scrollTo({ top: 1200, behavior: "instant" }));
-      await expect(page.locator("header .on-dark")).toHaveCount(0);
+      await expect(page.locator("header .on-dark-over-hero")).toHaveCount(0);
       // The header fades between its two colour sets.
       await expect.poll(() => findContrastViolations(page)).toEqual([]);
     });

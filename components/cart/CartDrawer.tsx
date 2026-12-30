@@ -18,13 +18,13 @@ export function CartDrawer() {
   const close = useCartStore((s) => s.close);
   const lines = useCartStore((s) => s.lines);
   const removeLine = useCartStore((s) => s.removeLine);
-  const couponCode = useCartStore((s) => s.couponCode);
+  const coupon = useCartStore((s) => s.coupon);
   const prefersReducedMotion = useReducedMotion();
   const dialogRef = useRef<HTMLDivElement>(null);
   const lastFocused = useRef<HTMLElement | null>(null);
 
   const subtotal = cartSubtotal(lines);
-  const discount = cartDiscount(lines, couponCode);
+  const discount = cartDiscount(lines, coupon);
 
   // Escape to close, focus the dialog on open, a basic focus trap while
   // open, and restore focus to whatever triggered it on close — the
@@ -161,7 +161,7 @@ export function CartDrawer() {
                   </div>
                   {discount > 0 && (
                     <div className="mt-1 flex justify-between text-sm text-accent">
-                      <span>Coupon ({couponCode})</span>
+                      <span>Coupon ({coupon?.code})</span>
                       <span>-{formatPrice(discount)}</span>
                     </div>
                   )}

@@ -118,7 +118,8 @@
 }
 
 /* Re-tones descendants for a surface that is dark in both themes. */
-.on-dark {
+.on-dark,
+body:has([data-hero="visible"]) .on-dark-over-hero {
   --foreground: var(--cream);
   --foreground-muted: color-mix(in srgb, var(--cream) 88%, transparent);
   --accent: var(--caramel);

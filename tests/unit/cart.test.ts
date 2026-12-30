@@ -36,16 +36,8 @@ describe("cartDiscount", () => {
     expect(cartDiscount(lines, null)).toBe(0);
   });
 
-  it("returns 0 for an unknown coupon code", () => {
-    expect(cartDiscount(lines, "NOTREAL")).toBe(0);
-  });
-
-  it("applies a known coupon's discount rate", () => {
-    // WAKEUP10 = 10% off
-    expect(cartDiscount(lines, "WAKEUP10")).toBe(200);
-  });
-
-  it("is case-insensitive is handled by caller, matches exact key here", () => {
-    expect(cartDiscount(lines, "FIRSTBREW")).toBe(300); // 15% of 2000
+  it("takes the coupon's share off the subtotal", () => {
+    expect(cartDiscount(lines, { code: "WAKEUP10", rate: 0.1 })).toBe(200);
+    expect(cartDiscount(lines, { code: "FIRSTBREW", rate: 0.15 })).toBe(300);
   });
 });

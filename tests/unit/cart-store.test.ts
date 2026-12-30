@@ -17,7 +17,7 @@ function lineFor(productIndex: number, variantIndex = 0) {
 }
 
 describe("cart store line identity", () => {
-  beforeEach(() => useCartStore.setState({ lines: [], couponCode: null }));
+  beforeEach(() => useCartStore.setState({ lines: [], coupon: null }));
 
   it("keeps two products of the same bag size as separate lines", () => {
     useCartStore.getState().addLine(lineFor(0));

@@ -37,17 +37,28 @@ This matters for anyone picking up the project, so it's stated plainly rather th
 
 | Feature | Status |
 |---|---|
-| Catalog, pricing, images, content | **Real data**, but stored as static TypeScript modules (`lib/data/*.ts`), not a database. |
+| Catalog, pricing, images, content | Starts from TypeScript modules (`lib/data/*.ts`); the admin area edits it. |
 | Cart | **Real**, client-side (Zustand + localStorage). No server-side cart. |
 | Checkout | **Real flow**, priced from the server's catalog — but payment is **mocked**: `app/api/checkout/route.ts` records the order as paid without calling a payment provider. No sandbox Stripe/PayPal keys have been provided. |
 | Auth (customer + admin) | **Functional but file-backed**, not Supabase Auth: `lib/auth/store.ts` hashes passwords with PBKDF2 and persists to a JSON file (`.data/`, gitignored) instead of a database. This exists so the whole app can be exercised end-to-end without credentials; it is explicitly documented in-code as not production-ready. |
 | Orders, inventory | **Functional, file-backed** for the same reason (`lib/orders.ts`, `lib/inventory.ts`). The admin dashboard's order-status updates and stock adjustments are real writes, just not to Postgres yet. |
 | Database schema | **Written, not connected** — `supabase/migrations/0001_init.sql` models the real tables (with RLS) that the file-backed stores above are standing in for. |
-| Admin content/CMS | **Read-only** — journal articles and coupon codes are static data; there's no CMS write UI yet (the `journal_articles`/`promo_banners` tables are ready for one). |
+| Admin editing | **Functional, file-backed**: products, prices, photos, coupons, the site banner and Journal articles. Changes sit on top of the catalog in `lib/data/*` (see `lib/catalog.ts`). |
 
 ### Why file-backed stores, not module-level state
 
 An early version used plain in-memory `Map`s. Next.js can compile different routes (API route handlers vs. pages) into separate module bundles even within one `next start` process, so a write in one route was sometimes invisible to a read in another — intermittently breaking login immediately after registration. `lib/server-store.ts` fixes this by reading/writing a JSON file on disk (with a simple lock for atomic read-modify-write), which is one real shared resource regardless of how the JS bundles split. This is documented in the code and is itself a mock mechanism — see DEPLOYMENT.md for what replaces it.
+
+## How an admin edit reaches the site
+
+1. The form sends the change to `/api/admin/*`. `lib/catalog-input.ts` checks every field; nothing is stored without passing through it.
+2. `lib/catalog.ts` saves it, and `refreshCatalog()` marks the cached pages out of date.
+3. The next visit rebuilds the page. Public pages read through `lib/cached-catalog.ts`, so they stay static and fast.
+4. Carts pick up new prices from `/api/stock` on each page change. Checkout always uses the live price, and refuses to charge a total the customer hasn't seen.
+
+Two rules keep step 3 working. Pages read `params` inside `<Suspense>`, and the shared header never reads the address. Breaking either makes product pages return an error after an edit, and only then; `tests/e2e/admin-editing.spec.ts` covers it.
+
+Public pages live in `app/(site)/`, which adds the header, footer and cart. The admin area has its own frame.
 
 ## Request flow: a purchase
 

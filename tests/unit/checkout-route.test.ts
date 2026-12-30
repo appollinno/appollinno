@@ -129,11 +129,29 @@ describe("POST /api/checkout", () => {
     expect(listOrders()[0].shippingAddress).toEqual(shippingAddress);
   });
 
-  it.each([[{ x: 1 }], ["constructor"], [null]])("ignores coupon %s", async (couponCode) => {
+  it.each([[{ x: 1 }], [null]])("treats coupon %s as no coupon", async (couponCode) => {
     const { checkout } = await load();
     const { order } = await (await checkout(line, { couponCode })).json();
     expect(order.discountCents).toBe(0);
     expect(order.couponCode).toBeNull();
+  });
+
+  it.each(["NOPE", "constructor"])("says so when the coupon %s doesn't work", async (couponCode) => {
+    const { checkout, listOrders } = await load();
+    const res = await checkout(line, { couponCode });
+    expect(res.status).toBe(409);
+    expect((await res.json()).reason).toBe("coupon");
+    expect(listOrders()).toHaveLength(0);
+  });
+
+  it("won't charge a total the customer hasn't seen", async () => {
+    const { checkout, getStock, listOrders } = await load();
+    const res = await checkout(line, { expectedTotalCents: variant.priceCents + 600 - 1 });
+    expect(res.status).toBe(409);
+    expect((await res.json()).reason).toBe("price");
+    expect(listOrders()).toHaveLength(0);
+    expect(getStock(variant.sku, variant.stock)).toBe(variant.stock);
+    expect((await checkout(line, { expectedTotalCents: variant.priceCents + 600 })).status).toBe(200);
   });
 
   it("prices coupons and shipping", async () => {

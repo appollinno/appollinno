@@ -408,3 +408,8 @@ export function img(name: keyof typeof PHOTOS) {
 export function allCreditedImages(): CommonsImage[] {
   return Object.values(PHOTOS);
 }
+
+/** The photos an admin can choose from. */
+export function photoLibrary() {
+  return Object.values(PHOTOS).map(({ path, alt }) => ({ url: path, alt }));
+}

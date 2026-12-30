@@ -25,7 +25,15 @@ export default defineConfig({
   },
   projects: [
     {
+      // Changes what the whole shop shows, so it waits for the others to finish.
+      name: "admin-editing",
+      testMatch: /admin-editing/,
+      dependencies: ["chromium", "mobile-chrome"],
+      use: { ...devices["Desktop Chrome"], launchOptions },
+    },
+    {
       name: "chromium",
+      testIgnore: /admin-editing/,
       use: {
         ...devices["Desktop Chrome"],
         launchOptions,
@@ -36,6 +44,7 @@ export default defineConfig({
       // descriptor: `isMobile`/`hasTouch` emulation is unstable under
       // Chromium's headless --no-sandbox mode in this sandboxed environment.
       name: "mobile-chrome",
+      testIgnore: /admin-editing/,
       use: {
         ...devices["Desktop Chrome"],
         viewport: { width: 390, height: 844 },

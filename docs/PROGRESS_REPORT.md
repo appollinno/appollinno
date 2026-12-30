@@ -41,7 +41,7 @@ features are missing or partial; see "Missing from the brief" below.
   AI-generated imagery.
 - **Database schema** for the real backend (Postgres/Supabase, with RLS),
   not yet connected — see "What's mocked" below.
-- **244 automated tests**: 100 Vitest unit tests, 144 Playwright e2e tests
+- **284 automated tests**: 128 Vitest unit tests, 156 Playwright e2e tests
   (navigation, shop/search, checkout, auth, admin, responsive layout,
   plus two dedicated accessibility suites) — all passing.
 - **CI**: `.github/workflows/ci.yml` — lint, typecheck, unit tests, build,
@@ -53,8 +53,8 @@ Found by an independent technical review; not started yet.
 
 - **Photography**: no Appollo packaging photos exist. Kenya and Rwanda show their
   country rather than the exact region.
-- **Admin**: products, content and promotions are read-only. Reports are four
-  totals, top products and low stock.
+- **Admin**: reports are four totals, top products and low stock. Orders and
+  customers have no detail pages.
 - **Shop and account**: filters cover category only, order tracking is a status
   word, the profile can't be edited, and the contact page links to a map instead
   of showing one.
@@ -167,7 +167,7 @@ writing code that looked right.
 | Cinematic animations | Framer Motion throughout, `prefers-reduced-motion` respected everywhere it's used. |
 | Optimized images | `next/image`, self-hosted, explicit `fetchPriority` on LCP candidates, measured CLS of 0. |
 | Accessibility | 100 on Lighthouse's axe-based audit on every page tested; also hand-verified contrast with a non-canvas-sampling method (axe-core has a known false-positive class on small uppercase/letter-spaced text — see tests/e2e/accessibility.spec.ts's comment). |
-| Automated tests | 244 passing (unit + e2e). |
+| Automated tests | 284 passing (unit + e2e). |
 | Deployment documentation | docs/DEPLOYMENT.md. |
 | Architecture diagrams | docs/ARCHITECTURE.md (text-based; no image-format diagram was produced). |
 | Security and performance assessment | docs/SECURITY.md. |

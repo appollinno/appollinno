@@ -1,9 +1,8 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth/session";
-import { findBySku } from "@/lib/data/products";
+import { findForSale, findUsableCoupon } from "@/lib/catalog";
 import { releaseStock, reserveStock, type StockRequest } from "@/lib/inventory";
 import { createOrder, generateOrderNumber, type Order, type OrderItem } from "@/lib/orders";
-import { COUPONS } from "@/lib/store/cart";
 import { cleanEmail, cleanText, readJsonObject } from "@/lib/validation";
 
 const SHIPPING_FLAT_CENTS = 600;
@@ -42,7 +41,7 @@ export async function POST(request: Request) {
   const items: OrderItem[] = [];
   const stockRequests: StockRequest[] = [];
   for (const [sku, quantity] of quantities) {
-    const match = findBySku(sku);
+    const match = findForSale(sku);
     if (!match) {
       return NextResponse.json(
         { error: "An item in your cart is no longer available." },
@@ -61,15 +60,30 @@ export async function POST(request: Request) {
 
   const subtotalCents = items.reduce((sum, i) => sum + i.unitPriceCents * i.quantity, 0);
 
-  const requestedCoupon = cleanText(body.couponCode, 40)?.toUpperCase();
-  const couponCode =
-    requestedCoupon && Object.hasOwn(COUPONS, requestedCoupon) ? requestedCoupon : null;
-  const discountRate = couponCode ? COUPONS[couponCode] : 0;
+  const requestedCoupon = cleanText(body.couponCode, 40);
+  const coupon = requestedCoupon ? findUsableCoupon(requestedCoupon) : null;
+  if (requestedCoupon && !coupon) {
+    return NextResponse.json(
+      { error: `The code ${requestedCoupon.toUpperCase()} is no longer valid.`, reason: "coupon" },
+      { status: 409 }
+    );
+  }
+  const couponCode = coupon?.code ?? null;
+  const discountRate = (coupon?.percent ?? 0) / 100;
   const discountCents = Math.round(subtotalCents * discountRate);
 
   const shippingCents =
     subtotalCents - discountCents >= FREE_SHIPPING_THRESHOLD_CENTS ? 0 : SHIPPING_FLAT_CENTS;
   const totalCents = subtotalCents - discountCents + shippingCents;
+
+  // Prices can change while someone is shopping. Never charge a total they
+  // haven't seen.
+  if (typeof body.expectedTotalCents === "number" && body.expectedTotalCents !== totalCents) {
+    return NextResponse.json(
+      { error: "Prices have just changed. Please check the new total.", reason: "price" },
+      { status: 409 }
+    );
+  }
 
   const user = await getCurrentUser();
 

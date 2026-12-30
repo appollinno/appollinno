@@ -50,7 +50,8 @@ bands and `py-page` (112px) around a page. Corners are square.
 | `Container` | `size` `md` to `7xl` (default), `as` |
 | `Button` | `variant`: `primary`, `secondary`, `ghost`, and `accent` or `inverse` on dark areas. `size`: `md`, `lg`. Give it `href` to render a link |
 | `Card` | `padding`: `sm` 16, `md` 20, `lg` 24px (default), `as` |
-| `Field` | `label`, `as="textarea"`, `tone="inverse"`, plus normal input props |
+| `Field` | `label`, `hint`, `error`, `as="textarea"` or `as="select"` with `options`, `tone="inverse"`, plus normal input props |
+| `Checkbox` | `label`, `hint`, `checked`, `onChange` |
 | `PageHeader` | `eyebrow`, `title`, intro as children |
 | `QuantityStepper` | `value`, `min`, `max`, `item` (read out to screen readers), `size` |
 | `FilterChips`, `SearchInput` | Shop and journal filters |

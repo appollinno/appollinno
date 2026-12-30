@@ -25,6 +25,10 @@ results (Lighthouse, axe-core, Playwright) this is based on.
 - **Admin password**: set by `ADMIN_SEED_PASSWORD`. Changing it changes the
   password and signs admin sessions out at the next start. In production there
   is no default: without the variable, admin sign-in is disabled.
+- **Photo uploads** (`lib/uploads.ts`): admins only, 15 MB at most. Every photo
+  is re-encoded, which rejects anything that isn't an image and removes hidden
+  data such as the GPS position phones record.
+- **Coupons** are checked on the server. The list of codes is not sent to browsers.
 - **Session expiry**: enforced on the server after 30 days, not just by the
   cookie.
 - **Role-based access**: admin routes (`app/admin/**`, `app/api/admin/**`)

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
@@ -27,12 +27,24 @@ interface HeroProps {
 export function Hero({ image }: HeroProps) {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+
+  // The menu turns light while this is on screen. Next.js keeps the homepage in
+  // the document, hidden, after you leave it; effects are cleaned up when it does.
+  useLayoutEffect(() => {
+    const hero = ref.current;
+    if (!hero) return;
+    hero.dataset.hero = "visible";
+    return () => {
+      hero.dataset.hero = "hidden";
+    };
+  }, []);
+
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], prefersReducedMotion ? [0, 0] : [0, 110]);
   const overlayOpacity = useTransform(scrollYProgress, [0, 1], [0.45, 0.75]);
 
   return (
-    <section ref={ref} className="relative h-[100vh] min-h-[640px] overflow-hidden bg-charcoal">
+    <section ref={ref} data-hero="visible" className="relative h-[100vh] min-h-[640px] overflow-hidden bg-charcoal">
       <motion.div style={{ y }} className="absolute inset-0 h-[120%]">
         <Image
           src={image.url}

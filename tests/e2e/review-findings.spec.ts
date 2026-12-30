@@ -141,6 +141,7 @@ test.describe("Finding things", () => {
     for (let i = 0; i < 2; i++) {
       await page.getByRole("link", { name: "Search products" }).click();
       await expect(box).toBeFocused();
+      await expect(page).toHaveURL(/\/shop$/);
       await box.blur();
     }
     await box.fill("tarrazu");

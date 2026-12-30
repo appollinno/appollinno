@@ -33,6 +33,13 @@ development, sign in to `/admin` as `admin@appollo.coffee` with
 builds (`npm run start`) have no default: set `ADMIN_SEED_PASSWORD` or admin
 sign-in is disabled.
 
+### On your phone
+
+Connect the phone and the computer to the same Wi-Fi, run `npm run dev`, and
+open the **Network** address it prints (for example `http://192.168.1.20:3000`)
+on the phone. Use `npm run dev` rather than `npm run start` for this: production
+builds only keep you signed in over HTTPS or on `localhost`.
+
 ## Scripts
 
 ```bash

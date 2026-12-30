@@ -78,9 +78,9 @@ export function Footer() {
 
           {COLUMNS.map((col) => (
             <div key={col.title}>
-              <h3 className="type-label text-cream/65">
+              <h2 className="type-label text-cream/65">
                 {col.title}
-              </h3>
+              </h2>
               <ul className="mt-4 space-y-3">
                 {col.links.map((link) => (
                   <li key={link.href}>
@@ -100,7 +100,7 @@ export function Footer() {
         <div className="mt-16 border-t border-cream/10 pt-10">
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
-              <h3 className="font-display text-xl">Stay in the loop</h3>
+              <h2 className="font-display text-xl">Stay in the loop</h2>
               <p className="mt-2 max-w-sm text-sm text-cream/70">
                 New arrivals, brewing guides, and first access to limited
                 lots — straight to your inbox.

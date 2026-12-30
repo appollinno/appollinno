@@ -8,7 +8,7 @@ export function RelatedProducts({ products }: { products: Product[] }) {
       <h2 className="font-display text-2xl">You Might Also Like</h2>
       <div className="mt-8 grid grid-cols-2 gap-6 sm:grid-cols-4">
         {products.map((p) => (
-          <ProductCard key={p.id} product={p} />
+          <ProductCard key={p.id} product={p} morph />
         ))}
       </div>
     </section>

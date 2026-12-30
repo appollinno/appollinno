@@ -1,12 +1,12 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import type { JournalArticle } from "@/lib/types";
 import { FilterChips } from "@/components/ui/FilterChips";
 import { SearchInput } from "@/components/ui/SearchInput";
-import { useCategoryFilter } from "@/lib/use-category-filter";
+import { CategoryFromUrl, pushCategory } from "@/components/ui/CategoryFromUrl";
 import { searchable } from "@/lib/utils";
 
 const CATEGORIES: JournalArticle["category"][] = [
@@ -16,8 +16,8 @@ const CATEGORIES: JournalArticle["category"][] = [
   "Craft",
 ];
 
-function ExplorerInner({ articles }: { articles: JournalArticle[] }) {
-  const { category, setCategory } = useCategoryFilter(CATEGORIES);
+export function JournalExplorer({ articles }: { articles: JournalArticle[] }) {
+  const [category, setCategory] = useState("All");
   const [query, setQuery] = useState("");
 
   const filtered = useMemo(() => {
@@ -37,11 +37,10 @@ function ExplorerInner({ articles }: { articles: JournalArticle[] }) {
   return (
     <div>
       <div className="flex flex-col gap-6 border-b border-border pb-8 md:flex-row md:items-center md:justify-between">
-        <FilterChips options={["All", ...CATEGORIES]} value={category} onChange={setCategory} />
+        <FilterChips options={["All", ...CATEGORIES]} value={category} onChange={pushCategory} />
         <SearchInput
           label="Search articles"
           placeholder="Search articles…"
-          value={query}
           onChange={setQuery}
         />
       </div>
@@ -73,14 +72,8 @@ function ExplorerInner({ articles }: { articles: JournalArticle[] }) {
           No articles match that search.
         </p>
       )}
+      {/* Last, so everything it updates is already in place. */}
+      <CategoryFromUrl categories={CATEGORIES} onChange={setCategory} />
     </div>
-  );
-}
-
-export function JournalExplorer({ articles }: { articles: JournalArticle[] }) {
-  return (
-    <Suspense fallback={<div className="py-16 text-center text-foreground-muted">Loading articles…</div>}>
-      <ExplorerInner articles={articles} />
-    </Suspense>
   );
 }

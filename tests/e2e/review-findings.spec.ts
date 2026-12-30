@@ -39,6 +39,7 @@ test.describe("Checkout", () => {
     // Stay on in-site links: a reload would hide a stale page.
     await page.getByRole("link", { name: "Appollo.", exact: true }).first().click();
     await page.getByRole("link", { name: /Shop Coffee/ }).first().click();
+    await expect(page.getByRole("heading", { name: "Shop Coffee" })).toBeVisible();
     await page.getByRole("main").getByRole("link", { name: /Kenya Nyeri AA/ }).click();
     await page.getByRole("button", { name: "Add to Cart" }).click();
     await page.getByRole("link", { name: "Checkout" }).click();
@@ -58,6 +59,7 @@ test.describe("Checkout", () => {
     await expect(page.getByRole("row", { name: new RegExp(orderNumber) })).toBeVisible();
 
     await page.getByRole("contentinfo").getByRole("link", { name: "All Coffee" }).click();
+    await expect(page.getByRole("heading", { name: "Shop Coffee" })).toBeVisible();
     await page.getByRole("main").getByRole("link", { name: /Kenya Nyeri AA/ }).click();
     await page.getByRole("button", { name: "Add to Cart" }).click();
     await page.getByRole("link", { name: "Checkout" }).click();

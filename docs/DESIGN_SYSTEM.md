@@ -69,6 +69,23 @@ bands and `py-page` (112px) around a page. Corners are square.
 | `OFFSET` | `sm` 10, `md` 16, `lg` 28px |
 | `EASE_OUT`, `STAGGER`, `VIEWPORT` | One curve, 0.05s between items, reveal once |
 
+| Component | Does |
+|---|---|
+| `PageTransition` | Wraps a page's content so page changes fade |
+| `BeanField` | Real beans that drop in once, then follow scroll and pointer |
+| `AmbientFilm` | A silent film that plays on screen, with a pause button |
+| `ParallaxImage` | A framed photo that drifts slightly as the page scrolls |
+
+`ProductCard morph` carries the photo to the product page. Use it only where a
+coffee appears once, because transition names must be unique on a page.
+
+Never fade in the first screen's headline or main photo. Hiding them until a
+script runs made pages feel seconds slower. Use the `rise-in` class, which moves
+without hiding, or `priority` on `ProductCard` and `StoryBlock`.
+
+Nothing moves forever on its own: motion that lasts over five seconds would need
+a pause button (WCAG 2.2.2).
+
 Every animated component must check `useReducedMotion()`. The CSS override in
 `globals.css` doesn't affect Framer Motion.
 

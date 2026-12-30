@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { DURATION, EASE_OUT, OFFSET, VIEWPORT } from "@/lib/motion";
-import { cn } from "@/lib/utils";
+import { ParallaxImage } from "@/components/motion/ParallaxImage";
 
 interface StoryBlockProps {
   eyebrow: string;
@@ -29,23 +28,17 @@ export function StoryBlock({
   return (
     <div className="grid gap-10 py-16 md:grid-cols-2 md:items-center md:gap-16">
       <motion.div
-        initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 0.98 }}
+        initial={priority ? false : { opacity: 0, scale: prefersReducedMotion ? 1 : 0.98 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={VIEWPORT}
         transition={{ duration: prefersReducedMotion ? 0 : DURATION.slow, ease: EASE_OUT }}
-        className={cn(
-          "relative aspect-[4/5] overflow-hidden ring-1 ring-border",
-          reverse ? "md:order-2" : "md:order-1"
-        )}
+        className={reverse ? "md:order-2" : "md:order-1"}
       >
-        <Image
-          src={image.url}
-          alt={image.alt}
-          fill
-          loading={priority ? "eager" : undefined}
-          fetchPriority={priority ? "high" : undefined}
+        <ParallaxImage
+          image={image}
+          priority={priority}
           sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover"
+          className="aspect-[4/5]"
         />
       </motion.div>
       <motion.div

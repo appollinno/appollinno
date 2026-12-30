@@ -36,53 +36,69 @@ docs if more images are needed later.
 
 ## Required attribution
 
+`public/videos/pour.*` is cut from
+[Pour Over](https://commons.wikimedia.org/wiki/File:Pour_Over.ogv) by Lev
+Lazinskiy (CC BY-SA 4.0). It was shortened to 11 seconds, cropped and
+colour-graded, and its music removed. The result is shared under the same licence.
+
+`public/images/bean.webp`, the floating bean, is cut out of
+[Coffee Beans Photographed in Macro](https://commons.wikimedia.org/wiki/File:Coffee_Beans_Photographed_in_Macro.jpg)
+by Robert Knapp (CC BY-SA 3.0). The background and shadow were removed, and the
+cutout is shared under the same licence.
+
 CC BY and CC BY-SA require crediting the author. The full list below is
 the attribution record for every image currently in `public/images/commons/`.
-`lib/data/images.ts` is generated from the same manifest and carries this
-same metadata (`license`, `artist`, `source`) on every entry, so a credits
-page can be built from it (`allCreditedImages()`) without hand-maintaining
-a second list.
+`lib/data/images.ts` holds the same details (`license`, `artist`, `source`),
+and the `/credits` page is built from it. Each photo has one name and one true
+description there, used everywhere it appears.
 
-| File | Title | Photographer | License | Source |
+Each coffee shows photos from its own country where a suitable one exists.
+Close-ups of identifiable people were left out: a free licence covers the photo,
+not the person's agreement to advertise a shop. Photos were resized to at most
+1600px, and `black-coffee` and `sumatra-gayo-cup` were cropped.
+
+| File | Shows | Photographer | License | Source |
 |---|---|---|---|---|
-
-| `/images/commons/2-bridge-street-jedburgh-inside-new-naked-sourdough-caf.jpg` | 2 Bridge Street, Jedburgh inside new Naked Sourdough Café.jpg | Victuallers | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:2_Bridge_Street,_Jedburgh_inside_new_Naked_Sourdough_Café.jpg) |
-| `/images/commons/arabica-coffee-plant-in-palm-house-at-kew-gardens.jpg` | Arabica coffee plant in Palm House at Kew Gardens.jpg | Daniel Case | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Arabica_coffee_plant_in_Palm_House_at_Kew_Gardens.jpg) |
-| `/images/commons/baratza-encore-burr-coffee-grinder-and-coffee-beans.jpg` | Baratza Encore burr coffee grinder and coffee beans.jpg | massage-techniques | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Baratza_Encore_burr_coffee_grinder_and_coffee_beans.jpg) |
-| `/images/commons/barista-frothing-milk-for-cappuccino-at-tabak-shop-in-esino-.jpg` | Barista frothing milk for cappuccino at Tabak shop in Esino Lario.jpg | Daniel Case | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Barista_frothing_milk_for_cappuccino_at_Tabak_shop_in_Esino_Lario.jpg) |
-| `/images/commons/barista-portland.jpg` | Barista Portland.jpg | Bobzemuda | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Barista_Portland.jpg) |
-| `/images/commons/barista-prepares-coffee-in-modern-caf-with-steam-rising-duri.jpg` | Barista prepares coffee in modern café with steam rising during busy morning hours.jpg | Shixart1985 | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Barista_prepares_coffee_in_modern_café_with_steam_rising_during_busy_morning_hours.jpg) |
-| `/images/commons/barista-prepares-espresso-at-coffee-shop.jpg` | Barista prepares espresso at coffee shop.jpg | Shixart1985 | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Barista_prepares_espresso_at_coffee_shop.jpg) |
-| `/images/commons/barista-preparing-espresso-in-a-cozy-coffee-shop-during-afte.jpg` | Barista preparing espresso in a cozy coffee shop during afternoon rush hour with warm lighting and relaxed ambiance.jpg | Shixart1985 | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Barista_preparing_espresso_in_a_cozy_coffee_shop_during_afternoon_rush_hour_with_warm_lighting_and_relaxed_ambiance.jpg) |
-| `/images/commons/berne-botanic-garden-coffea-arabica.jpg` | Berne Botanic garden Coffea arabica.jpg | Feloidea | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Berne_Botanic_garden_Coffea_arabica.jpg) |
-| `/images/commons/caf-coado.jpg` | Café coado.jpg | Melsj | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Café_coado.jpg) |
-| `/images/commons/cafe-bustelo-espresso-ground-coffee-15837063936.jpg` | Cafe Bustelo Espresso Ground Coffee (15837063936).jpg | Willis Lam | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Cafe_Bustelo_Espresso_Ground_Coffee_(15837063936).jpg) |
-| `/images/commons/coffea-arabica-36zz.jpg` | Coffea arabica 36zz.jpg | Photo by David J. Stang | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coffea_arabica_36zz.jpg) |
-| `/images/commons/coffea-arabica-41zz.jpg` | Coffea arabica 41zz.jpg | Photo by David J. Stang | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coffea_arabica_41zz.jpg) |
-| `/images/commons/coffea-arabica-42zz.jpg` | Coffea arabica 42zz.jpg | Photo by David J. Stang | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coffea_arabica_42zz.jpg) |
-| `/images/commons/coffee-beans-photographed-in-macro.jpg` | Coffee Beans Photographed in Macro.jpg | Photographer Robert Knapp www.modernartphotograph.com | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coffee_Beans_Photographed_in_Macro.jpg) |
-| `/images/commons/coffee-beans-seeds-23404782504.jpg` | Coffee Beans(seeds) - 23404782504.jpg | Pasi Mammela | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coffee_Beans(seeds)_-_23404782504.jpg) |
-| `/images/commons/coffee-beans2.jpg` | Coffee beans2.jpg | Popo le Chien | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coffee_beans2.jpg) |
-| `/images/commons/coffee-pour-over-setup.jpg` | Coffee Pour Over Setup.jpg | Cerebral726 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coffee_Pour_Over_Setup.jpg) |
-| `/images/commons/cup-of-coffee-with-latte-art-2016.jpg` | Cup of coffee with latte art 2016.jpg | Abdulrohmatt | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Cup_of_coffee_with_latte_art_2016.jpg) |
-| `/images/commons/dfc-6090-colorful-neighborhood-caf-in-khao-chi-chan-baristas.jpg` | DFC 6090 Colorful neighborhood café in Khao Chi Chan - baristas at work behind the counter amid baked goods jars of treats and a cheerful rainbow-painted interior.jpg | PattayaPatrol | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:DFC_6090_Colorful_neighborhood_café_in_Khao_Chi_Chan_-_baristas_at_work_behind_the_counter_amid_baked_goods_jars_of_treats_and_a_cheerful_rainbow-painted_interior.jpg) |
-| `/images/commons/doutor-coffee-shop-53208125399.jpg` | Doutor Coffee Shop. (53208125399).jpg | MIKI Yoshihito | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Doutor_Coffee_Shop._(53208125399).jpg) |
-| `/images/commons/drip-coffee-bangkok.jpg` | Drip Coffee Bangkok.jpg | Takeaway | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Drip_Coffee_Bangkok.jpg) |
-| `/images/commons/drip-filter-coffee-after-pouring-water.jpg` | Drip filter coffee after pouring water.jpg | Suginami | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Drip_filter_coffee_after_pouring_water.jpg) |
-| `/images/commons/drip-filter-coffee-before-pouring-water.jpg` | Drip filter coffee Before pouring water.jpg | Suginami | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Drip_filter_coffee_Before_pouring_water.jpg) |
-| `/images/commons/french-press-coffee-making-05.jpg` | French Press coffee making 05.jpg | Infrogmation | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:French_Press_coffee_making_05.jpg) |
-| `/images/commons/french-press-coffee-making-08.jpg` | French Press coffee making 08.jpg | Infrogmation | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:French_Press_coffee_making_08.jpg) |
-| `/images/commons/french-press-coffee-making-11.jpg` | French Press coffee making 11.jpg | Infrogmation | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:French_Press_coffee_making_11.jpg) |
-| `/images/commons/hamilton-beach-home-coffee-maker.jpg` | Hamilton Beach home coffee maker.jpg | Infrogmation of New Orleans | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hamilton_Beach_home_coffee_maker.jpg) |
-| `/images/commons/hearts-in-latte-art-krak-w-poland-2023.jpg` | Hearts in latte art, Kraków, Poland, 2023.jpg | Kgbo | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hearts_in_latte_art,_Kraków,_Poland,_2023.jpg) |
-| `/images/commons/last-stand-coffee-roaster-eugene-oregon.jpg` | Last Stand Coffee Roaster (Eugene, Oregon).jpg | Visitor7 | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Last_Stand_Coffee_Roaster_(Eugene,_Oregon).jpg) |
-| `/images/commons/latte-art-london-grind-london-uk.jpg` | Latte art - London Grind, London, UK.jpg | Bex Walton | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Latte_art_-_London_Grind,_London,_UK.jpg) |
-| `/images/commons/latte-art.jpg` | Latte Art.jpg | Lirazelf | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Latte_Art.jpg) |
-| `/images/commons/lca-of-electric-drip-coffee-maker-vs-press-pot-5622181773.jpg` | LCA of Electric Drip Coffee Maker vs. Press Pot (5622181773).jpg | University of Michigan School for Environment and Sustainability from Ann Arbor | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:LCA_of_Electric_Drip_Coffee_Maker_vs._Press_Pot_(5622181773).jpg) |
-| `/images/commons/macro-close-up-look-of-roasted-coffee-beans.jpg` | Macro close up look of roasted coffee beans.jpg | Jameswasswa | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Macro_close_up_look_of_roasted_coffee_beans.jpg) |
-| `/images/commons/single-drip-coffee-filter.jpg` | Single drip coffee filter.jpg | watashiwani from Brooklyn, NY | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Single_drip_coffee_filter.jpg) |
-| `/images/commons/starr-090519-7985-coffea-arabica-fruit-and-leaves-kula-maui-.jpg` | Starr-090519-7985-Coffea arabica-fruit and leaves-Kula-Maui (24862236381).jpg | Forest and Kim Starr | CC BY 3.0 us | [Commons](https://commons.wikimedia.org/wiki/File:Starr-090519-7985-Coffea_arabica-fruit_and_leaves-Kula-Maui_(24862236381).jpg) |
-| `/images/commons/starr-090618-1070-coffea-arabica-leaves-hana-hwy-maui-245979.jpg` | Starr-090618-1070-Coffea arabica-leaves-Hana Hwy-Maui (24597910769).jpg | Forest and Kim Starr | CC BY 3.0 us | [Commons](https://commons.wikimedia.org/wiki/File:Starr-090618-1070-Coffea_arabica-leaves-Hana_Hwy-Maui_(24597910769).jpg) |
-| `/images/commons/starr-110209-0804-coffea-arabica-berries-and-leaves-resort-m.jpg` | Starr-110209-0804-Coffea arabica-berries and leaves-Resort Management Group Nursery Kihei-Maui (24981379541).jpg | Forest and Kim Starr | CC BY 3.0 us | [Commons](https://commons.wikimedia.org/wiki/File:Starr-110209-0804-Coffea_arabica-berries_and_leaves-Resort_Management_Group_Nursery_Kihei-Maui_(24981379541).jpg) |
-
-**38 unique images**, reused across 38 content slots (several products/articles share an image where a dedicated photo for that exact context wasn't available — always a real, on-topic coffee photo, never a mismatched or placeholder one).
+| `/images/commons/coffea-arabica-42zz.jpg` | Sunlight falling across coffee plant leaves | Photo by David J. Stang | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coffea_arabica_42zz.jpg) |
+| `/images/commons/coffee-beans-seeds-23404782504.jpg` | Close-up of dark roasted coffee beans | Pasi Mammela | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coffee_Beans%28seeds%29_-_23404782504.jpg) |
+| `/images/commons/coffee-beans-photographed-in-macro.jpg` | A single roasted coffee bean ringed by other beans on white | Photographer Robert Knapp www.modernartphotograph.com | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coffee_Beans_Photographed_in_Macro.jpg) |
+| `/images/commons/coffee-beans2.jpg` | Roasted coffee beans filling the frame | Popo le Chien | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coffee_beans2.jpg) |
+| `/images/commons/macro-close-up-look-of-roasted-coffee-beans.jpg` | Roasted coffee beans heaped in a metal scoop | Jameswasswa | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Macro_close_up_look_of_roasted_coffee_beans.jpg) |
+| `/images/commons/starr-090519-7985-coffea-arabica-fruit-and-leaves-kula-maui-.jpg` | Coffee branches covered in ripening red cherries | Forest and Kim Starr | CC BY 3.0 us | [Commons](https://commons.wikimedia.org/wiki/File:Starr-090519-7985-Coffea_arabica-fruit_and_leaves-Kula-Maui_%2824862236381%29.jpg) |
+| `/images/commons/starr-110209-0804-coffea-arabica-berries-and-leaves-resort-m.jpg` | A cluster of red and green coffee cherries on the branch | Forest and Kim Starr | CC BY 3.0 us | [Commons](https://commons.wikimedia.org/wiki/File:Starr-110209-0804-Coffea_arabica-berries_and_leaves-Resort_Management_Group_Nursery_Kihei-Maui_%2824981379541%29.jpg) |
+| `/images/commons/last-stand-coffee-roaster-eugene-oregon.jpg` | A vintage drum coffee roaster standing in a coffee shop | Visitor7 | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Last_Stand_Coffee_Roaster_%28Eugene,_Oregon%29.jpg) |
+| `/images/commons/french-press-coffee-making-11.jpg` | A French press holding ground coffee, ready for water | Infrogmation | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:French_Press_coffee_making_11.jpg) |
+| `/images/commons/barista-prepares-espresso-at-coffee-shop.jpg` | Hands tamping coffee into a portafilter | Shixart1985 | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Barista_prepares_espresso_at_coffee_shop.jpg) |
+| `/images/commons/hearts-in-latte-art-krak-w-poland-2023.jpg` | A cup of coffee topped with heart-shaped latte art | Kgbo | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hearts_in_latte_art,_Kraków,_Poland,_2023.jpg) |
+| `/images/commons/coffee-pour-over-setup.jpg` | A pour-over setup with a scale, a dripper and a gooseneck kettle | Cerebral726 | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coffee_Pour_Over_Setup.jpg) |
+| `/images/commons/hamilton-beach-home-coffee-maker.jpg` | A steel drip coffee maker on a kitchen counter | Infrogmation of New Orleans | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Hamilton_Beach_home_coffee_maker.jpg) |
+| `/images/commons/ethiopia-cherries.jpg` | Hands lifting ripe coffee cherries from a sorting bed near Hawassa, Ethiopia | Niels Van Iperen | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coffee_sorting_process,_near_Hawassa._Holding_up_beans.jpg) |
+| `/images/commons/ethiopia-ceremony.jpg` | Coffee beans roasting over charcoal for a coffee ceremony in Addis Ababa, Ethiopia | ProtoplasmaKid | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coffee_ceremony_of_Ethiopia_and_Eritrea_3.jpg) |
+| `/images/commons/ethiopia-pan-roast.jpg` | Coffee beans roasting in a pan over glowing charcoal in Ethiopia | Rod Waddington from Kergunyah, Australia | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coffee_Bean_Roasting,_Ethiopia_%2811815309196%29.jpg) |
+| `/images/commons/colombia-dried-beans.jpg` | Hands scooping dried coffee beans from a sack on a farm in Cauca, Colombia | Neil Palmer (CIAT) | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:NP_2DU_colombia_45_lo_%285244282683%29.jpg) |
+| `/images/commons/colombia-huila-farm.jpg` | A coffee farmhouse below green hills in Pitalito, Huila, Colombia | Jhysus | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Finca_cafetera_en_Pitalito,_Huila,_Colombia.jpg) |
+| `/images/commons/colombia-cherries.jpg` | Just-picked coffee cherries on a farm in Cauca, Colombia | Neil Palmer (CIAT) | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:NP_2DU_colombia_38_lo_%285244277267%29.jpg) |
+| `/images/commons/colombia-husked-beans.jpg` | A farmer's open hand holding freshly husked coffee beans in Cauca, Colombia | Neil Palmer (CIAT) | CC BY-SA 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:NP_2DU_colombia_39_lo_%285244876054%29.jpg) |
+| `/images/commons/colombia-shade-farm.jpg` | Coffee growing in the shade of tall trees on a farm in Colombia | U.S. Fish and Wildlife Service Northeast Region | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coffee_farm_in_Colombia.jpg) |
+| `/images/commons/colombia-farm-rows.jpg` | Rows of young coffee plants on a hillside farm in Colombia | U. S. Fish and Wildlife Service - Northeast Region | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Reserve_coffee_farm_in_Colombia_%284604550720%29.jpg) |
+| `/images/commons/kenya-plantation.jpg` | Coffee bushes growing in red soil in Kiambu County, Kenya | Lebu Ayiga | CC BY 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coffee_plantation_near_Kawaida_Falls,_Cianda,_Kiambu_County_01.jpg) |
+| `/images/commons/latte-fern.jpg` | A white cup of coffee topped with fern-shaped latte art | Antony Trivet | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:IMAGES-125.jpg) |
+| `/images/commons/guatemala-cafe.jpg` | A macchiato on a woven cloth at a cafe in Antigua, Guatemala | mrgarin on Flickr | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Macchiato_at_cafe_condesa.jpg) |
+| `/images/commons/sumatra-gayo-cup.jpg` | A glass of black Gayo coffee from Sumatra beside scattered roasted beans | Adilarmaya | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Kopi_Hitam_King_Gayo_Arabika.jpg) |
+| `/images/commons/sumatra-branches.jpg` | Coffee branches heavy with ripening cherries in Pagar Alam, South Sumatra | Susansumi | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coffe_of_Pagalaram,_South_Sumatra,_Indonesia.jpg) |
+| `/images/commons/sumatra-basket.jpg` | A woven basket of picked coffee cherries in Pagar Alam, South Sumatra | Susansumi | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:COFFEE_OF_PAGARALAM_SUMATERA_INDONESIA.jpg) |
+| `/images/commons/rwanda-drying-racks.jpg` | Coffee drying on long raised racks in Maraba, Rwanda | Amakuru / SteveRwanda | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:MarabaCoffeeDryingRacks.jpg) |
+| `/images/commons/rwanda-garden.jpg` | Young coffee plants in a school garden in Sovu, Rwanda | SuSanA Secretariat | CC BY 2.0 | [Commons](https://commons.wikimedia.org/wiki/File:Sovu_Primary_School_Garden_-_Jardin_de_l%27%C3%A9cole_primaire_de_Sovu_%284134025673%29.jpg) |
+| `/images/commons/tarrazu-drying.jpg` | Red coffee cherries and pale beans drying in the sun in San Marcos de Tarrazú, Costa Rica | Tarrazu at en.wikipedia | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Coffee-cherries-green-coffee-tarrazu-costa-rica.jpg) |
+| `/images/commons/tarrazu-farm.jpg` | Coffee farms covering the hills of San Marcos de Tarrazú, Costa Rica | Tarrazu at en.wikipedia | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Coffee-farm-san-marcos-tarrazu-costa-rica.jpg) |
+| `/images/commons/tarrazu-drying-beds.jpg` | Raised coffee drying beds in evening light in Tarrazú, Costa Rica | Tarrazu at en.wikipedia | Public domain | [Commons](https://commons.wikimedia.org/wiki/File:Coffee-cherries-afternoon-in-san-marcos-tarrazu-costa-rica.jpg) |
+| `/images/commons/brazil-sunset.jpg` | Rows of coffee at sunset in the Caparaó region of Brazil | Lucasknupp | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:P%C3%B4r_do_Sol_na_Cafeicultura.jpg) |
+| `/images/commons/brazil-rows.jpg` | Coffee planted in long curving rows on a farm in Minas Gerais, Brazil | Knase | CC BY 3.0 de | [Commons](https://commons.wikimedia.org/wiki/File:Fazenda_Da_Lagoa.jpg) |
+| `/images/commons/brazil-cherries.jpg` | Ripe red coffee cherries on the branch | Jonathan Wilkins | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Coffee_Berries.jpg) |
+| `/images/commons/espresso-pour.jpg` | Espresso streaming from a machine into two white cups | Antony Trivet | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:IMAGES-115.jpg) |
+| `/images/commons/espresso-crema.jpg` | An espresso with golden crema in a double-walled glass | Deerpeter | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:Espresso_shot_close-up.jpg) |
+| `/images/commons/espresso-cups.jpg` | Espresso pouring into a pair of cups under a machine | Antony Trivet | CC BY-SA 4.0 | [Commons](https://commons.wikimedia.org/wiki/File:IMAGES-114.jpg) |
+| `/images/commons/black-coffee.jpg` | A black cup of coffee on an outdoor cafe table | Karl Chor | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Karl_chor_2015-03-13_%28Unsplash%29.jpg) |
+| `/images/commons/coffee-from-above.jpg` | A cup of black coffee seen from above on a white table | Jubair1985 | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:Espresso_Coffee_01.jpg) |
+| `/images/commons/decaf-sack.jpg` | A sack of green coffee decaffeinated by the Swiss Water Process | Jkafader | CC BY-SA 3.0 | [Commons](https://commons.wikimedia.org/wiki/File:Green_Decaffeinated_Brazilian_Coffee_Sack.JPG) |
+| `/images/commons/moka-grounds.jpg` | Ground coffee heaped in the base of a moka pot | Irene Coco | CC0 | [Commons](https://commons.wikimedia.org/wiki/File:IRENE_COCO_2016_%28Unsplash%29.jpg) |

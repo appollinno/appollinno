@@ -36,12 +36,12 @@ features are missing or partial; see "Missing from the brief" below.
 - **Brand system**: a real color/typography system (`app/globals.css`),
   not Tailwind defaults — verified for WCAG AA contrast (see below), with
   a documented reduced-motion path throughout.
-- **38 real, licensed photographs** (Wikimedia Commons, CC-attributed —
+- **43 real, licensed photographs** (Wikimedia Commons, CC-attributed —
   see docs/IMAGE_SOURCING.md), self-hosted, zero placeholder or
   AI-generated imagery.
 - **Database schema** for the real backend (Postgres/Supabase, with RLS),
   not yet connected — see "What's mocked" below.
-- **187 automated tests**: 55 Vitest unit tests, 132 Playwright e2e tests
+- **244 automated tests**: 100 Vitest unit tests, 144 Playwright e2e tests
   (navigation, shop/search, checkout, auth, admin, responsive layout,
   plus two dedicated accessibility suites) — all passing.
 - **CI**: `.github/workflows/ci.yml` — lint, typecheck, unit tests, build,
@@ -51,16 +51,13 @@ features are missing or partial; see "Missing from the brief" below.
 
 Found by an independent technical review; not started yet.
 
-- **Photography**: eight coffees share four bean photos, and there is no
-  Appollo packaging. Photo descriptions now say what each picture shows.
-- **Motion**: no coffee-pouring animation; one faint bean, desktop only; few
-  page transitions; parallax on the hero only.
+- **Photography**: no Appollo packaging photos exist. Kenya and Rwanda show their
+  country rather than the exact region.
 - **Admin**: products, content and promotions are read-only. Reports are four
   totals, top products and low stock.
 - **Shop and account**: filters cover category only, order tracking is a status
   word, the profile can't be edited, and the contact page links to a map instead
   of showing one.
-- **Homepage**: the featured collection has only two products.
 - **Journal**: six articles, one of them a recipe.
 - **Accessibility**: tested against WCAG 2.1 rules, not the 2.2 the brief asks for.
 
@@ -100,15 +97,18 @@ against the production build, in this sandboxed container:
 
 | Page | Performance | Accessibility | Best Practices | SEO |
 |---|---|---|---|---|
-| Home | 75–79 (ran 3×) | 100 | 100 | 100 |
-| Shop | 73 | 100 (after a fix — see below) | 100 | 100 |
-| Product detail | 77 | 100 | 100 | 100 |
+| Home | 100 | 100 | 100 | 100 |
+| Shop | 85 | 100 | 100 | 100 |
+| Product detail | 84 | 100 | 100 | 100 |
+| Our Story | 91 | 100 | 100 | 100 |
+| Coffee Journal | 92 | 100 | 100 | 100 |
 
-Accessibility, Best Practices, and SEO hit the 95+/95+ targets everywhere
-tested. Performance did not hit 90+ in this environment; docs/SECURITY.md
-explains why that's plausibly an artifact of running Lighthouse's
-throttling simulation inside a shared sandbox container rather than a
-real gap in the app, and what to re-measure once deployed.
+One run each, using Lighthouse's default simulated phone. Shop and product pages
+are still below the 90 target because their main photo has to load first.
+
+An earlier version of this report blamed scores of 73 to 79 on the test machine.
+That was wrong: the headline and first photos were hidden until JavaScript ran,
+and every page loaded 200 KB of unused fonts.
 
 **Bugs this process actually found and fixed** (the point of running real
 tools instead of asserting compliance):
@@ -167,7 +167,7 @@ writing code that looked right.
 | Cinematic animations | Framer Motion throughout, `prefers-reduced-motion` respected everywhere it's used. |
 | Optimized images | `next/image`, self-hosted, explicit `fetchPriority` on LCP candidates, measured CLS of 0. |
 | Accessibility | 100 on Lighthouse's axe-based audit on every page tested; also hand-verified contrast with a non-canvas-sampling method (axe-core has a known false-positive class on small uppercase/letter-spaced text — see tests/e2e/accessibility.spec.ts's comment). |
-| Automated tests | 187 passing (unit + e2e). |
+| Automated tests | 244 passing (unit + e2e). |
 | Deployment documentation | docs/DEPLOYMENT.md. |
 | Architecture diagrams | docs/ARCHITECTURE.md (text-based; no image-format diagram was produced). |
 | Security and performance assessment | docs/SECURITY.md. |
@@ -180,8 +180,7 @@ writing code that looked right.
 2. **Decide on Supabase + payment provider** and provide credentials via
    the secure credential flow (never pasted in chat) — docs/DEPLOYMENT.md
    has the exact integration steps once they're available.
-3. **Re-run Lighthouse against a real deployment**, not this sandbox, to
-   get a trustworthy Performance number.
+3. **Re-run Lighthouse against a real deployment** to confirm the scores.
 4. **Review docs/SECURITY.md's "not production-ready" list** — rate
    limiting and email verification in particular should land before any
    real user traffic.

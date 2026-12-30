@@ -70,9 +70,8 @@ results (Lighthouse, axe-core, Playwright) this is based on.
 Measured with Lighthouse against the production build, run in this
 sandboxed development container (not the eventual production host) —
 see docs/PROGRESS_REPORT.md for the full numbers and what they mean.
-Headline: **Accessibility 100, Best Practices 100, SEO 100** on every
-page tested; **Performance 73–79**, short of the 90+ target, in this
-environment specifically.
+Accessibility, Best Practices and SEO score 100 on every page tested.
+Performance is 100 on the homepage and 84 to 92 elsewhere.
 
 What's already in place:
 - Every content image goes through `next/image` (automatic responsive
@@ -88,14 +87,3 @@ What's already in place:
 - Cache Components (Partial Prerendering) means most routes ship a static
   HTML shell with only the genuinely dynamic parts (cart, auth-gated
   content) streamed in.
-
-Why Performance likely scores higher on a real deployment: Lighthouse's
-default mode simulates a throttled mobile network/CPU on top of an
-*observed* trace, and in a shared/virtualized sandbox container, CPU
-scheduling jitter in that observed trace gets amplified by the simulation
-math — individual asset sizes measured in the same run are small (the
-hero image is ~28KB transferred), and main-thread work (0.9–2.2s across
-runs) is itself noisy run to run. A dedicated Vercel deployment, with a
-real edge CDN and no neighbor contention, is the environment Lighthouse's
-simulated-throttling model is actually designed to approximate — this
-should be re-measured once deployed rather than assumed.

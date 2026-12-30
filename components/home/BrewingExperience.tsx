@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
+import { AmbientFilm } from "@/components/motion/AmbientFilm";
 import { Container } from "@/components/ui/Container";
 import { DURATION, EASE_OUT, OFFSET, STAGGER, VIEWPORT } from "@/lib/motion";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -33,7 +34,13 @@ export function BrewingExperience({ steps }: { steps: Step[] }) {
           }
         />
 
-        <div className="mt-14 grid gap-10 md:grid-cols-3">
+        <AmbientFilm
+          name="/videos/pour"
+          label="Hot water pours over ground coffee in a filter, and a glass below slowly fills with dark coffee."
+          className="mt-14 aspect-[4/3] ring-1 ring-cream/15 md:aspect-[21/9]"
+        />
+
+        <div className="mt-10 grid gap-10 md:grid-cols-3">
           {steps.map((step, i) => (
             <motion.div
               key={step.title}

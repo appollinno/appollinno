@@ -17,7 +17,7 @@ export function BrewingExperience({ steps }: { steps: Step[] }) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="bg-charcoal py-section text-cream">
+    <section className="on-dark bg-charcoal py-section text-cream">
       <Container>
         <SectionHeading
           tone="inverse"

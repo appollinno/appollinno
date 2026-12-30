@@ -1,11 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [error, setError] = useState("");
+
+  // Next.js keeps this page's state while hidden; don't greet a returning
+  // visitor with an old thank-you.
+  useLayoutEffect(() => () => setStatus((s) => (s === "success" ? "idle" : s)), []);
+
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
 
   async function handleSubmit(e: React.FormEvent) {
@@ -17,11 +23,16 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-      if (!res.ok) throw new Error("Request failed");
+      if (!res.ok) {
+        setStatus("error");
+        setError((await res.json()).error);
+        return;
+      }
       setStatus("success");
       setForm({ name: "", email: "", subject: "", message: "" });
     } catch {
       setStatus("error");
+      setError("Something went wrong. Please try again.");
     }
   }
 
@@ -65,7 +76,9 @@ export function ContactForm() {
         onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
       />
       {status === "error" && (
-        <p className="text-sm text-danger">Something went wrong — please try again.</p>
+        <p role="alert" className="text-sm text-danger">
+          {error}
+        </p>
       )}
       <Button type="submit" disabled={status === "loading"}>
         {status === "loading" ? "Sending…" : "Send Message"}

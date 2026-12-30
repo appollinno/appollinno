@@ -1,12 +1,9 @@
-import { NextResponse, type NextRequest } from "next/server";
-import { getProductBySlug } from "@/lib/data/products";
-import { getStock } from "@/lib/inventory";
+import { connection, NextResponse } from "next/server";
+import { listInventory } from "@/lib/inventory";
 
-export async function GET(request: NextRequest) {
-  const product = getProductBySlug(request.nextUrl.searchParams.get("product") ?? "");
-  if (!product) return NextResponse.json({ error: "Unknown product" }, { status: 404 });
-
+export async function GET() {
+  await connection();
   return NextResponse.json({
-    stock: Object.fromEntries(product.variants.map((v) => [v.sku, getStock(v.sku, v.stock)])),
+    stock: Object.fromEntries(listInventory().map((row) => [row.sku, row.stock])),
   });
 }

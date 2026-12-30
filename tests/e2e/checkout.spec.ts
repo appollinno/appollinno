@@ -48,9 +48,9 @@ test.describe("Cart and checkout", () => {
   });
 
   test("a signed-in order reaches order history and reduces stock", async ({ page }) => {
-    const slug = "rwanda-nyamasheke";
+    const sku = "APC-RWA-NYA-250";
     const readStock = async () =>
-      Object.values((await (await page.request.get(`/api/stock?product=${slug}`)).json()).stock)[0];
+      Number((await (await page.request.get("/api/stock")).json()).stock[sku]);
 
     await page.request.post("/api/auth/register", {
       data: {
@@ -62,10 +62,7 @@ test.describe("Cart and checkout", () => {
     await page.goto("/account/orders");
     await expect(page.getByText("No orders yet")).toBeVisible();
 
-    const sku = Object.keys(
-      (await (await page.request.get(`/api/stock?product=${slug}`)).json()).stock
-    )[0];
-    const before = Number(await readStock());
+    const before = await readStock();
     const res = await page.request.post("/api/checkout", {
       data: {
         lines: [{ sku, quantity: 2 }],
@@ -86,6 +83,6 @@ test.describe("Cart and checkout", () => {
     await page.goto("/account/orders");
     await expect(page.getByText(order.orderNumber)).toBeVisible();
     // Other workers may also be buying, so only the direction is guaranteed.
-    expect(Number(await readStock())).toBeLessThanOrEqual(before - 2);
+    expect(await readStock()).toBeLessThanOrEqual(before - 2);
   });
 });

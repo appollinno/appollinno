@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Field } from "@/components/ui/Field";
 
 export default function AdminLoginPage() {
-  const [form, setForm] = useState({ email: "admin@appollo.coffee", password: "" });
+  const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -36,7 +36,7 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-charcoal px-5 text-cream">
+    <div className="on-dark flex min-h-screen items-center justify-center bg-charcoal px-5 text-cream">
       <div className="w-full max-w-sm">
         <p className="text-center font-display text-2xl">Appollo Admin</p>
         <form onSubmit={handleSubmit} className="mt-8 space-y-4">
@@ -61,10 +61,12 @@ export default function AdminLoginPage() {
             {loading ? "Signing in…" : "Sign In"}
           </Button>
         </form>
+        {process.env.NODE_ENV !== "production" && (
         <p className="mt-6 text-center text-xs text-cream/65">
-          Demo credentials — email admin@appollo.coffee, password set via
-          ADMIN_SEED_PASSWORD (defaults to AppolloAdmin!2026 in development).
+          Development only: password is ADMIN_SEED_PASSWORD, or
+          AppolloAdmin!2026 if that is not set.
         </p>
+        )}
       </div>
     </div>
   );

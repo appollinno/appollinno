@@ -26,11 +26,11 @@ async function load() {
   const { POST } = await import("@/app/api/checkout/route");
   const { getStock } = await import("@/lib/inventory");
   const { listOrders } = await import("@/lib/orders");
-  const checkout = (lines: unknown) =>
+  const checkout = (lines: unknown, overrides: object = {}) =>
     POST(
       new Request("http://localhost/api/checkout", {
         method: "POST",
-        body: JSON.stringify({ lines, paymentMethod: "card", shippingAddress }),
+        body: JSON.stringify({ lines, paymentMethod: "card", shippingAddress, ...overrides }),
       })
     );
   return { checkout, getStock, listOrders };
@@ -45,6 +45,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  vi.restoreAllMocks();
   vi.unstubAllEnvs();
   rmSync(dir, { recursive: true, force: true });
 });
@@ -106,5 +107,51 @@ describe("POST /api/checkout", () => {
     session.user = { id: "user-1" };
     await checkout([{ sku: variant.sku, quantity: 1 }]);
     expect(listOrders().map((o) => o.userId).sort()).toEqual([null, "user-1"].sort());
+  });
+
+  const line = [{ sku: variant.sku, quantity: 1 }];
+
+  it.each([
+    ["an object instead of text", { fullName: { x: 1 } }],
+    ["only spaces", { line1: "   " }],
+    ["an email without a domain", { email: "a@b" }],
+    ["very long text", { city: "x".repeat(101) }],
+  ])("rejects an address with %s", async (_, bad) => {
+    const { checkout, listOrders } = await load();
+    const res = await checkout(line, { shippingAddress: { ...shippingAddress, ...bad } });
+    expect(res.status).toBe(400);
+    expect(listOrders()).toHaveLength(0);
+  });
+
+  it("stores only known address fields", async () => {
+    const { checkout, listOrders } = await load();
+    await checkout(line, { shippingAddress: { ...shippingAddress, extra: "x" } });
+    expect(listOrders()[0].shippingAddress).toEqual(shippingAddress);
+  });
+
+  it.each([[{ x: 1 }], ["constructor"], [null]])("ignores coupon %s", async (couponCode) => {
+    const { checkout } = await load();
+    const { order } = await (await checkout(line, { couponCode })).json();
+    expect(order.discountCents).toBe(0);
+    expect(order.couponCode).toBeNull();
+  });
+
+  it("prices coupons and shipping", async () => {
+    const { checkout } = await load();
+    const small = (await (await checkout(line, { couponCode: "wakeup10" })).json()).order;
+    expect(small.discountCents).toBe(Math.round(variant.priceCents * 0.1));
+    expect(small.totalCents).toBe(small.subtotalCents - small.discountCents + 600);
+    const large = (await (await checkout([{ sku: variant.sku, quantity: 5 }])).json()).order;
+    expect(large.shippingCents).toBe(0);
+  });
+
+  it("returns stock if the order can't be saved", async () => {
+    const orders = await import("@/lib/orders");
+    vi.spyOn(orders, "createOrder").mockImplementation(() => {
+      throw new Error("disk full");
+    });
+    const { checkout, getStock } = await load();
+    await expect(checkout(line)).rejects.toThrow("disk full");
+    expect(getStock(variant.sku, variant.stock)).toBe(variant.stock);
   });
 });

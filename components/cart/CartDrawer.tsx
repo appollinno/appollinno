@@ -3,11 +3,12 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Minus, Plus, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useCartStore, cartSubtotal, cartDiscount } from "@/lib/store/cart";
 import { formatPrice } from "@/lib/utils";
 import { Button } from "@/components/ui/Button";
 import { DURATION, EASE_OUT } from "@/lib/motion";
+import { CartLineQuantity } from "@/components/cart/CartLineQuantity";
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -16,7 +17,6 @@ export function CartDrawer() {
   const isOpen = useCartStore((s) => s.isOpen);
   const close = useCartStore((s) => s.close);
   const lines = useCartStore((s) => s.lines);
-  const setQuantity = useCartStore((s) => s.setQuantity);
   const removeLine = useCartStore((s) => s.removeLine);
   const couponCode = useCartStore((s) => s.couponCode);
   const prefersReducedMotion = useReducedMotion();
@@ -144,29 +144,7 @@ export function CartDrawer() {
                           </button>
                         </div>
                         <div className="mt-2 flex items-center justify-between">
-                          <div className="flex items-center gap-3 border border-border px-2 py-1">
-                            <button
-                              type="button"
-                              aria-label="Decrease quantity"
-                              onClick={() =>
-                                setQuantity(line.sku, line.quantity - 1)
-                              }
-                            >
-                              <Minus size={14} />
-                            </button>
-                            <span className="min-w-4 text-center text-sm">
-                              {line.quantity}
-                            </span>
-                            <button
-                              type="button"
-                              aria-label="Increase quantity"
-                              onClick={() =>
-                                setQuantity(line.sku, line.quantity + 1)
-                              }
-                            >
-                              <Plus size={14} />
-                            </button>
-                          </div>
+                          <CartLineQuantity line={line} />
                           <p className="text-sm font-medium">
                             {formatPrice(line.priceCents * line.quantity)}
                           </p>

@@ -81,7 +81,23 @@ export default function ConfirmationPage() {
             </li>
           ))}
         </ul>
-        <div className="mt-4 flex justify-between border-t border-border pt-4 font-display text-lg">
+        <dl className="mt-4 space-y-2 border-t border-border pt-4 text-sm">
+          <div className="flex justify-between">
+            <dt className="text-foreground-muted">Subtotal</dt>
+            <dd>{formatPrice(order.subtotalCents)}</dd>
+          </div>
+          {order.discountCents > 0 && (
+            <div className="flex justify-between text-accent">
+              <dt>Discount ({order.couponCode})</dt>
+              <dd>-{formatPrice(order.discountCents)}</dd>
+            </div>
+          )}
+          <div className="flex justify-between">
+            <dt className="text-foreground-muted">Shipping</dt>
+            <dd>{order.shippingCents === 0 ? "Free" : formatPrice(order.shippingCents)}</dd>
+          </div>
+        </dl>
+        <div className="mt-2 flex justify-between font-display text-lg">
           <span>Total</span>
           <span>{formatPrice(order.totalCents)}</span>
         </div>

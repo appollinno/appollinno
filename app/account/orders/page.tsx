@@ -5,6 +5,7 @@ import { AccountNav } from "@/components/account/AccountNav";
 import { listOrdersForUser } from "@/lib/orders";
 import { formatPrice } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
+import { RefreshOnVisit } from "@/components/ui/RefreshOnVisit";
 
 async function OrdersContent() {
   const user = await getCurrentUser();
@@ -14,6 +15,7 @@ async function OrdersContent() {
 
   return (
     <Container size="5xl" className="py-page">
+      <RefreshOnVisit />
       <h1 className="type-section">My Account</h1>
       <div className="mt-10 flex flex-col gap-10 md:flex-row">
         <AccountNav userName={user.name} />

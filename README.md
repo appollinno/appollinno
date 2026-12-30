@@ -27,10 +27,11 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). An admin account is
-seeded automatically at `admin@appollo.coffee` — password from
-`ADMIN_SEED_PASSWORD` if set, otherwise `AppolloAdmin!2026` (development
-only; see docs/DEPLOYMENT.md before deploying anywhere reachable).
+Open [http://localhost:3000](http://localhost:3000). In
+development, sign in to `/admin` as `admin@appollo.coffee` with
+`ADMIN_SEED_PASSWORD`, or `AppolloAdmin!2026` if that is not set. Production
+builds (`npm run start`) have no default: set `ADMIN_SEED_PASSWORD` or admin
+sign-in is disabled.
 
 ## Scripts
 

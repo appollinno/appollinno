@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -19,6 +19,7 @@ const NAV_LINKS = [
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const isSolid = scrolled || mobileOpen;
   const overHero = usePathname() === "/" && !isSolid;
@@ -34,11 +35,21 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMobileOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
   return (
     <header
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-colors duration-300",
-        overHero && "on-dark",
         isSolid
           ? "bg-background/95 backdrop-blur-sm border-b border-border"
           : "bg-transparent"
@@ -46,10 +57,14 @@ export function Navbar() {
     >
       <nav
         aria-label="Primary"
-        className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8"
+        className={cn(
+          "mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8",
+          overHero && "on-dark"
+        )}
       >
         <Link
           href="/"
+          onClick={() => setMobileOpen(false)}
           className="font-display text-xl tracking-tight-display text-foreground"
         >
           Appollo
@@ -98,6 +113,7 @@ export function Navbar() {
             )}
           </button>
           <button
+            ref={menuButtonRef}
             type="button"
             className="text-foreground-muted transition-colors hover:text-foreground md:hidden"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}

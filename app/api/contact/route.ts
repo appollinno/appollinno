@@ -1,35 +1,22 @@
 import { NextResponse } from "next/server";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-interface ContactBody {
-  name?: string;
-  email?: string;
-  subject?: string;
-  message?: string;
-}
+import { cleanEmail, cleanText, readJsonObject } from "@/lib/validation";
 
 export async function POST(request: Request) {
-  let body: ContactBody;
-  try {
-    body = await request.json();
-  } catch {
-    return NextResponse.json({ error: "Invalid request body" }, { status: 400 });
-  }
+  const body = await readJsonObject(request);
+  const name = cleanText(body?.name, 100);
+  const email = cleanEmail(body?.email);
+  const message = cleanText(body?.message, 5000, { multiline: true });
 
-  const name = body.name?.trim();
-  const email = body.email?.trim();
-  const message = body.message?.trim();
-
-  if (!name || !email || !EMAIL_RE.test(email) || !message) {
+  if (!name || !email || !message) {
     return NextResponse.json(
-      { error: "Name, a valid email, and a message are required." },
+      { error: "Please enter your name, a valid email, and a message of up to 5,000 characters." },
       { status: 400 }
     );
   }
 
   // TODO: forward to a real inbox / CRM once an email provider is connected.
-  console.log(`[contact] ${name} <${email}>: ${body.subject ?? "(no subject)"}`);
+  const subject = cleanText(body?.subject, 200) ?? "(no subject)";
+  console.log(`[contact] ${name} <${email}>: ${subject}`);
 
   return NextResponse.json({ ok: true });
 }

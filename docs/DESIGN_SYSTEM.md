@@ -16,7 +16,9 @@ Use the semantic tokens. They switch with the theme; brand colours don't.
 | `primary` | coffee `#70452e` | caramel `#b87945` | Main buttons |
 | `accent` | deep caramel `#855328` | caramel | Eyebrows, highlights |
 | `danger` | `#b3261e` | `#f2978f` | Errors |
-| `border`, `ring` | | | Lines, keyboard focus |
+| `border` | espresso 14% | cream 16% | Decorative lines and cards |
+| `control` | espresso 58% | cream 45% | Outlines of inputs and buttons (at least 3:1) |
+| `ring` | deep caramel | caramel | Keyboard focus |
 
 - `#855328` is the one addition to the brief's palette. Brand caramel is about
   3.1:1 on ivory, below the 4.5:1 that WCAG AA needs for text.
@@ -50,6 +52,8 @@ bands and `py-page` (112px) around a page. Corners are square.
 | `Card` | `padding`: `sm` 16, `md` 20, `lg` 24px (default), `as` |
 | `Field` | `label`, `as="textarea"`, `tone="inverse"`, plus normal input props |
 | `PageHeader` | `eyebrow`, `title`, intro as children |
+| `QuantityStepper` | `value`, `min`, `max`, `item` (read out to screen readers), `size` |
+| `FilterChips`, `SearchInput` | Shop and journal filters |
 | `SectionHeading` | `eyebrow`, `title`, `description`, `action`, `align`, `tone` |
 
 - Framer Motion elements can't render through `Card`, so give them
@@ -72,4 +76,5 @@ Every animated component must check `useReducedMotion()`. The CSS override in
 
 - `tests/e2e/contrast.spec.ts`: text contrast in both themes.
 - `tests/e2e/hero-contrast.spec.ts`: hero and navigation against the photo itself.
+- `tests/e2e/review-findings.spec.ts`: form outlines of at least 3:1.
 - `tests/e2e/accessibility.spec.ts`: axe WCAG 2.1 A/AA rules.

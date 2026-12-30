@@ -4,6 +4,8 @@
 
 export interface CommonsImage {
   path: string;
+  /** What the photo actually shows, not what the page would like it to. */
+  alt: string;
   width: number;
   height: number;
   license: string;
@@ -15,6 +17,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
   beans_closeup: [
     {
       path: "/images/commons/coffee-beans-seeds-23404782504.jpg",
+      alt: "Close-up of dark roasted coffee beans",
       width: 6016,
       height: 4016,
       license: "CC BY-SA 2.0",
@@ -23,6 +26,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/coffee-beans-photographed-in-macro.jpg",
+      alt: "A single roasted coffee bean ringed by other beans on white",
       width: 4288,
       height: 2848,
       license: "CC BY-SA 3.0",
@@ -31,6 +35,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/coffee-beans2.jpg",
+      alt: "Roasted coffee beans filling the frame",
       width: 8688,
       height: 5792,
       license: "CC BY-SA 4.0",
@@ -39,6 +44,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/macro-close-up-look-of-roasted-coffee-beans.jpg",
+      alt: "Roasted coffee beans heaped in a metal scoop",
       width: 6000,
       height: 4000,
       license: "CC BY-SA 4.0",
@@ -49,6 +55,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
   cherries: [
     {
       path: "/images/commons/coffea-arabica-36zz.jpg",
+      alt: "Glossy green leaves of a coffee plant",
       width: 2544,
       height: 1696,
       license: "CC BY-SA 4.0",
@@ -57,6 +64,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/starr-090519-7985-coffea-arabica-fruit-and-leaves-kula-maui-.jpg",
+      alt: "Coffee branches covered in ripening red cherries",
       width: 2112,
       height: 2816,
       license: "CC BY 3.0 us",
@@ -65,6 +73,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/starr-110209-0804-coffea-arabica-berries-and-leaves-resort-m.jpg",
+      alt: "A cluster of red and green coffee cherries on the branch",
       width: 3648,
       height: 2736,
       license: "CC BY 3.0 us",
@@ -75,6 +84,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
   plantation: [
     {
       path: "/images/commons/arabica-coffee-plant-in-palm-house-at-kew-gardens.jpg",
+      alt: "A young coffee plant growing in a glasshouse",
       width: 3016,
       height: 5672,
       license: "CC BY-SA 3.0",
@@ -83,6 +93,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/coffea-arabica-41zz.jpg",
+      alt: "Sunlit leaves of a coffee plant",
       width: 3504,
       height: 2336,
       license: "CC BY-SA 4.0",
@@ -91,6 +102,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/coffea-arabica-42zz.jpg",
+      alt: "Sunlight falling across coffee plant leaves",
       width: 3504,
       height: 2336,
       license: "CC BY-SA 4.0",
@@ -99,6 +111,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/starr-090618-1070-coffea-arabica-leaves-hana-hwy-maui-245979.jpg",
+      alt: "Rain-wet leaves on a coffee plant",
       width: 3648,
       height: 2736,
       license: "CC BY 3.0 us",
@@ -109,6 +122,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
   roasting: [
     {
       path: "/images/commons/last-stand-coffee-roaster-eugene-oregon.jpg",
+      alt: "A vintage drum coffee roaster standing in a coffee shop",
       width: 2856,
       height: 2142,
       license: "CC BY-SA 3.0",
@@ -119,6 +133,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
   coffeeplant: [
     {
       path: "/images/commons/berne-botanic-garden-coffea-arabica.jpg",
+      alt: "A tall, densely leaved coffee plant",
       width: 1944,
       height: 2592,
       license: "CC BY-SA 3.0",
@@ -129,6 +144,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
   frenchpress: [
     {
       path: "/images/commons/french-press-coffee-making-05.jpg",
+      alt: "An empty copper French press beside its plunger",
       width: 4062,
       height: 3109,
       license: "CC BY-SA 2.0",
@@ -137,6 +153,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/french-press-coffee-making-08.jpg",
+      alt: "A French press seen from above, with its plunger on a plate",
       width: 3888,
       height: 5184,
       license: "CC BY-SA 2.0",
@@ -145,6 +162,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/french-press-coffee-making-11.jpg",
+      alt: "A French press holding ground coffee, ready for water",
       width: 5184,
       height: 3888,
       license: "CC BY-SA 2.0",
@@ -155,6 +173,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
   barista: [
     {
       path: "/images/commons/barista-portland.jpg",
+      alt: "A barista working at an espresso machine",
       width: 331,
       height: 499,
       license: "CC BY-SA 3.0",
@@ -163,6 +182,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/barista-frothing-milk-for-cappuccino-at-tabak-shop-in-esino-.jpg",
+      alt: "A barista steaming milk at an espresso machine",
       width: 4200,
       height: 4032,
       license: "CC BY-SA 3.0",
@@ -171,6 +191,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/barista-prepares-coffee-in-modern-caf-with-steam-rising-duri.jpg",
+      alt: "A barista preparing coffee behind a cafe counter",
       width: 6016,
       height: 4016,
       license: "CC BY 2.0",
@@ -179,6 +200,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/barista-prepares-espresso-at-coffee-shop.jpg",
+      alt: "Hands tamping coffee into a portafilter",
       width: 6048,
       height: 4032,
       license: "CC BY 2.0",
@@ -187,6 +209,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/barista-preparing-espresso-in-a-cozy-coffee-shop-during-afte.jpg",
+      alt: "An espresso machine in warm cafe light",
       width: 4160,
       height: 6240,
       license: "CC BY 2.0",
@@ -197,6 +220,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
   latte: [
     {
       path: "/images/commons/cup-of-coffee-with-latte-art-2016.jpg",
+      alt: "A cup of latte with a poured leaf pattern",
       width: 4096,
       height: 2731,
       license: "CC BY-SA 4.0",
@@ -205,6 +229,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/hearts-in-latte-art-krak-w-poland-2023.jpg",
+      alt: "A cup of coffee topped with heart-shaped latte art",
       width: 4032,
       height: 3024,
       license: "CC BY-SA 4.0",
@@ -213,6 +238,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/latte-art.jpg",
+      alt: "A latte decorated with swirls and three coffee beans",
       width: 2981,
       height: 2615,
       license: "CC BY-SA 4.0",
@@ -221,6 +247,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/latte-art-london-grind-london-uk.jpg",
+      alt: "A red cup of coffee with leaf-shaped latte art",
       width: 2448,
       height: 2448,
       license: "CC BY 2.0",
@@ -231,6 +258,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
   pourover: [
     {
       path: "/images/commons/caf-coado.jpg",
+      alt: "A cup of black coffee served with a biscuit",
       width: 3760,
       height: 2828,
       license: "CC BY-SA 4.0",
@@ -239,6 +267,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/coffee-pour-over-setup.jpg",
+      alt: "A pour-over setup with a scale, a dripper and a gooseneck kettle",
       width: 3359,
       height: 2144,
       license: "CC BY-SA 4.0",
@@ -247,6 +276,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/drip-coffee-bangkok.jpg",
+      alt: "Pour-over drippers lined up on a cafe bar",
       width: 2880,
       height: 1944,
       license: "CC BY-SA 3.0",
@@ -255,6 +285,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/drip-filter-coffee-before-pouring-water.jpg",
+      alt: "A single-cup drip filter filled with ground coffee",
       width: 4608,
       height: 3456,
       license: "CC0",
@@ -263,6 +294,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/drip-filter-coffee-after-pouring-water.jpg",
+      alt: "A single-cup drip filter with the coffee grounds wet",
       width: 4608,
       height: 3456,
       license: "CC0",
@@ -271,6 +303,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/single-drip-coffee-filter.jpg",
+      alt: "A drip coffee sachet hooked over a mug",
       width: 1768,
       height: 2656,
       license: "CC BY 2.0",
@@ -281,6 +314,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
   dripcoffee: [
     {
       path: "/images/commons/hamilton-beach-home-coffee-maker.jpg",
+      alt: "A steel drip coffee maker on a kitchen counter",
       width: 3888,
       height: 5184,
       license: "CC BY-SA 4.0",
@@ -289,6 +323,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/lca-of-electric-drip-coffee-maker-vs-press-pot-5622181773.jpg",
+      alt: "A research poster comparing coffee makers",
       width: 2321,
       height: 1775,
       license: "CC BY 2.0",
@@ -299,6 +334,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
   packaging: [
     {
       path: "/images/commons/baratza-encore-burr-coffee-grinder-and-coffee-beans.jpg",
+      alt: "A burr coffee grinder next to a tin of coffee",
       width: 3024,
       height: 4032,
       license: "CC BY-SA 2.0",
@@ -307,6 +343,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/cafe-bustelo-espresso-ground-coffee-15837063936.jpg",
+      alt: "A yellow can of ground espresso coffee",
       width: 816,
       height: 1215,
       license: "CC BY-SA 2.0",
@@ -317,6 +354,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
   cafe: [
     {
       path: "/images/commons/2-bridge-street-jedburgh-inside-new-naked-sourdough-caf.jpg",
+      alt: "A cafe interior with green velvet chairs",
       width: 8000,
       height: 6000,
       license: "CC BY-SA 4.0",
@@ -325,6 +363,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/dfc-6090-colorful-neighborhood-caf-in-khao-chi-chan-baristas.jpg",
+      alt: "A colourful neighbourhood cafe with baristas at work",
       width: 5568,
       height: 3712,
       license: "CC BY-SA 4.0",
@@ -333,6 +372,7 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
     },
     {
       path: "/images/commons/doutor-coffee-shop-53208125399.jpg",
+      alt: "Customers seated by the window of a coffee shop",
       width: 6000,
       height: 3375,
       license: "CC BY 2.0",
@@ -342,13 +382,13 @@ export const IMAGE_POOLS: Record<string, CommonsImage[]> = {
   ],
 };
 
-export function img(category: string, index: number, alt: string) {
+export function img(category: string, index: number) {
   const pool = IMAGE_POOLS[category];
   if (!pool || pool.length === 0) {
     throw new Error(`No images available for category "${category}"`);
   }
   const entry = pool[index % pool.length];
-  return { url: entry.path, alt };
+  return { url: entry.path, alt: entry.alt };
 }
 
 export function allCreditedImages(): CommonsImage[] {

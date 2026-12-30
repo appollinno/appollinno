@@ -16,8 +16,8 @@ done, not a claim that 20 agents ran.
 
 ## What's live in this branch
 
-A working Next.js 16 application — not a mockup — covering every page and
-flow in the brief:
+A working Next.js 16 application. Every page in the brief exists, but several
+features are missing or partial; see "Missing from the brief" below.
 
 - **Storefront**: homepage (cinematic hero, featured/best-seller
   collections, craftsmanship story, brewing guide, testimonials,
@@ -41,11 +41,28 @@ flow in the brief:
   AI-generated imagery.
 - **Database schema** for the real backend (Postgres/Supabase, with RLS),
   not yet connected — see "What's mocked" below.
-- **136 automated tests**: 36 Vitest unit tests, 100 Playwright e2e tests
+- **187 automated tests**: 55 Vitest unit tests, 132 Playwright e2e tests
   (navigation, shop/search, checkout, auth, admin, responsive layout,
   plus two dedicated accessibility suites) — all passing.
 - **CI**: `.github/workflows/ci.yml` — lint, typecheck, unit tests, build,
   e2e, on every pull request and push to `main`.
+
+## Missing from the brief
+
+Found by an independent technical review; not started yet.
+
+- **Photography**: eight coffees share four bean photos, and there is no
+  Appollo packaging. Photo descriptions now say what each picture shows.
+- **Motion**: no coffee-pouring animation; one faint bean, desktop only; few
+  page transitions; parallax on the hero only.
+- **Admin**: products, content and promotions are read-only. Reports are four
+  totals, top products and low stock.
+- **Shop and account**: filters cover category only, order tracking is a status
+  word, the profile can't be edited, and the contact page links to a map instead
+  of showing one.
+- **Homepage**: the featured collection has only two products.
+- **Journal**: six articles, one of them a recipe.
+- **Accessibility**: tested against WCAG 2.1 rules, not the 2.2 the brief asks for.
 
 ## What's mocked, and why that's the right call for now
 
@@ -123,6 +140,15 @@ tools instead of asserting compliance):
   mock order history; the confirmation page claimed an email was sent; and the
   navigation was unreadable over the hero photo. All fixed, with tests.
 
+- Found by three independent review agents (security, QA, technical): a
+  malformed guest order could permanently crash the admin Orders page; the admin
+  password couldn't be changed after first run; sessions never expired; blank
+  addresses were accepted; order history and admin pages went stale; mobile
+  checkout scrolled sideways; the cart ignored stock; and shop category links
+  stopped working after the first visit. All fixed.
+  `tests/e2e/review-findings.spec.ts` covers the browser ones, and each of its
+  tests was confirmed to fail on the code before the fix.
+
 None of these would have been caught by eyeballing the UI once. This is
 also the honest reason the build process took the shape it did: finding
 and fixing real, reproducible bugs via automated testing, not just
@@ -141,7 +167,7 @@ writing code that looked right.
 | Cinematic animations | Framer Motion throughout, `prefers-reduced-motion` respected everywhere it's used. |
 | Optimized images | `next/image`, self-hosted, explicit `fetchPriority` on LCP candidates, measured CLS of 0. |
 | Accessibility | 100 on Lighthouse's axe-based audit on every page tested; also hand-verified contrast with a non-canvas-sampling method (axe-core has a known false-positive class on small uppercase/letter-spaced text — see tests/e2e/accessibility.spec.ts's comment). |
-| Automated tests | 136 passing (unit + e2e). |
+| Automated tests | 187 passing (unit + e2e). |
 | Deployment documentation | docs/DEPLOYMENT.md. |
 | Architecture diagrams | docs/ARCHITECTURE.md (text-based; no image-format diagram was produced). |
 | Security and performance assessment | docs/SECURITY.md. |

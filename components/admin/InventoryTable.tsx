@@ -14,6 +14,11 @@ interface InventoryRow {
 
 export function InventoryTable({ initialRows }: { initialRows: InventoryRow[] }) {
   const [rows, setRows] = useState(initialRows);
+  const [loaded, setLoaded] = useState(initialRows);
+  if (loaded !== initialRows) {
+    setLoaded(initialRows);
+    setRows(initialRows);
+  }
   const [pending, setPending] = useState<string | null>(null);
 
   async function adjust(sku: string, delta: number) {
@@ -64,7 +69,7 @@ export function InventoryTable({ initialRows }: { initialRows: InventoryRow[] })
                     disabled={pending === row.sku}
                     onClick={() => adjust(row.sku, -1)}
                     aria-label={`Decrease stock for ${row.productName} ${row.label}`}
-                    className="flex h-7 w-7 items-center justify-center border border-border"
+                    className="flex h-7 w-7 items-center justify-center border border-control"
                   >
                     <Minus size={12} />
                   </button>
@@ -73,7 +78,7 @@ export function InventoryTable({ initialRows }: { initialRows: InventoryRow[] })
                     disabled={pending === row.sku}
                     onClick={() => adjust(row.sku, 1)}
                     aria-label={`Increase stock for ${row.productName} ${row.label}`}
-                    className="flex h-7 w-7 items-center justify-center border border-border"
+                    className="flex h-7 w-7 items-center justify-center border border-control"
                   >
                     <Plus size={12} />
                   </button>

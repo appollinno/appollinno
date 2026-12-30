@@ -4,6 +4,7 @@ import {
   mkdirSync,
   openSync,
   readFileSync,
+  statSync,
   unlinkSync,
   writeFileSync,
 } from "node:fs";
@@ -44,6 +45,10 @@ function acquireLock(name: string, retries = 50) {
       closeSync(openSync(lock, "wx"));
       return;
     } catch {
+      if (isAbandoned(lock)) {
+        releaseLock(name);
+        continue;
+      }
       // Busy-wait briefly; fine for a dev/demo store, not a production lock.
       const until = Date.now() + 20;
       while (Date.now() < until) {
@@ -52,6 +57,15 @@ function acquireLock(name: string, retries = 50) {
     }
   }
   throw new Error(`Timed out acquiring lock for store "${name}"`);
+}
+
+/** A crash mid-write leaves its lock behind; writes take milliseconds. */
+function isAbandoned(lock: string) {
+  try {
+    return Date.now() - statSync(lock).mtimeMs > 5000;
+  } catch {
+    return false;
+  }
 }
 
 function releaseLock(name: string) {

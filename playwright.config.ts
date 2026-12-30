@@ -18,7 +18,7 @@ export default defineConfig({
   },
   webServer: {
     command: "rm -rf .data/e2e && npm run build && npm run start",
-    env: { APPOLLO_DATA_SUBDIR: "e2e" },
+    env: { APPOLLO_DATA_SUBDIR: "e2e", ADMIN_SEED_PASSWORD: "e2e-admin-password" },
     url: "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,

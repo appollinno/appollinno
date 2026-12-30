@@ -7,6 +7,7 @@ import { Star } from "lucide-react";
 import { DURATION, EASE_OUT, OFFSET, VIEWPORT } from "@/lib/motion";
 import type { Product } from "@/lib/types";
 import { formatPrice } from "@/lib/utils";
+import { stockOf, useStockStore } from "@/lib/store/stock";
 
 interface ProductCardProps {
   product: Product;
@@ -18,7 +19,7 @@ interface ProductCardProps {
 export function ProductCard({ product, priority = false }: ProductCardProps) {
   const prefersReducedMotion = useReducedMotion();
   const cheapestVariant = product.variants[0];
-  const inStock = product.variants.some((v) => v.stock > 0);
+  const inStock = useStockStore((s) => product.variants.some((v) => stockOf(s.bySku, v) > 0));
 
   return (
     <motion.div

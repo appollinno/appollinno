@@ -27,7 +27,7 @@ export function BestSellers({ products }: { products: Product[] }) {
                 type="button"
                 onClick={() => scrollBy(-1)}
                 aria-label="Scroll left"
-                className="flex h-10 w-10 items-center justify-center border border-border text-foreground hover:bg-foreground hover:text-background"
+                className="flex h-10 w-10 items-center justify-center border border-control text-foreground hover:bg-foreground hover:text-background"
               >
                 <ChevronLeft size={18} />
               </button>
@@ -35,7 +35,7 @@ export function BestSellers({ products }: { products: Product[] }) {
                 type="button"
                 onClick={() => scrollBy(1)}
                 aria-label="Scroll right"
-                className="flex h-10 w-10 items-center justify-center border border-border text-foreground hover:bg-foreground hover:text-background"
+                className="flex h-10 w-10 items-center justify-center border border-control text-foreground hover:bg-foreground hover:text-background"
               >
                 <ChevronRight size={18} />
               </button>

@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,7 +8,7 @@ import { AddToCartForm } from "@/components/product/AddToCartForm";
 import { SaveButton } from "@/components/product/SaveButton";
 import { ReviewsList } from "@/components/product/ReviewsList";
 import { RelatedProducts } from "@/components/product/RelatedProducts";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { ProductJsonLd } from "@/components/product/ProductJsonLd";
 import { PRODUCTS, getProductBySlug, getRelatedProducts } from "@/lib/data/products";
 import { Container } from "@/components/ui/Container";
 
@@ -47,32 +48,9 @@ export default async function ProductPage({
 
   return (
     <Container className="py-page">
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "Product",
-          name: product.name,
-          description: product.description,
-          image: product.images.map((i) => i.url),
-          brand: { "@type": "Brand", name: "Appollo Coffee Shop" },
-          aggregateRating: {
-            "@type": "AggregateRating",
-            ratingValue: product.rating,
-            reviewCount: product.reviewCount,
-          },
-          offers: product.variants.map((v) => ({
-            "@type": "Offer",
-            name: v.label,
-            sku: v.sku,
-            price: (v.priceCents / 100).toFixed(2),
-            priceCurrency: "USD",
-            availability:
-              v.stock > 0
-                ? "https://schema.org/InStock"
-                : "https://schema.org/OutOfStock",
-          })),
-        }}
-      />
+      <Suspense fallback={null}>
+        <ProductJsonLd product={product} />
+      </Suspense>
       <nav aria-label="Breadcrumb" className="text-sm text-foreground-muted">
         <Link href="/shop" className="hover:text-foreground">
           Shop

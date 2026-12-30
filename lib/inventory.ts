@@ -53,6 +53,10 @@ export function reserveStock(requests: StockRequest[]) {
   );
 }
 
+export function releaseStock(requests: StockRequest[]) {
+  for (const { sku, baseStock, quantity } of requests) adjustStock(sku, baseStock, quantity);
+}
+
 export function listInventory() {
   const overrides = load();
   return PRODUCTS.flatMap((product) =>

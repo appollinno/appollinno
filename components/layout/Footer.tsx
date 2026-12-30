@@ -34,7 +34,7 @@ const COLUMNS = [
 
 export function Footer() {
   return (
-    <footer className="mt-32 border-t border-border bg-charcoal text-cream">
+    <footer className="on-dark mt-32 border-t border-border bg-charcoal text-cream">
       <Container className="py-16">
         <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>

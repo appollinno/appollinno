@@ -13,6 +13,11 @@ const STATUS_OPTIONS: Order["fulfillmentStatus"][] = [
 
 export function OrdersTable({ initialOrders }: { initialOrders: Order[] }) {
   const [orders, setOrders] = useState(initialOrders);
+  const [loaded, setLoaded] = useState(initialOrders);
+  if (loaded !== initialOrders) {
+    setLoaded(initialOrders);
+    setOrders(initialOrders);
+  }
   const [updating, setUpdating] = useState<string | null>(null);
 
   async function updateStatus(id: string, status: Order["fulfillmentStatus"]) {
@@ -46,7 +51,7 @@ export function OrdersTable({ initialOrders }: { initialOrders: Order[] }) {
         <thead>
           <tr className="border-b border-border text-foreground-muted">
             <th className="py-2 font-medium">Order</th>
-            <th className="py-2 font-medium">Customer</th>
+            <th className="py-2 pr-4 font-medium">Ship to</th>
             <th className="py-2 font-medium">Items</th>
             <th className="py-2 font-medium">Total</th>
             <th className="py-2 font-medium">Status</th>
@@ -54,25 +59,31 @@ export function OrdersTable({ initialOrders }: { initialOrders: Order[] }) {
         </thead>
         <tbody>
           {orders.map((order) => (
-            <tr key={order.id} className="border-b border-border">
+            <tr key={order.id} className="border-b border-border align-top">
               <td className="py-3 font-medium">{order.orderNumber}</td>
-              <td className="py-3 text-foreground-muted">
-                {order.shippingAddress.fullName}
-                <br />
-                <span className="text-xs">{order.shippingAddress.email}</span>
+              <td className="py-3 pr-4">
+                <ShipTo address={order.shippingAddress} />
               </td>
-              <td className="py-3 text-foreground-muted">
-                {order.items.map((i) => `${i.name} ×${i.quantity}`).join(", ")}
+              <td className="py-3 pr-4">
+                <ul className="space-y-1">
+                  {order.items.map((i) => (
+                    <li key={i.sku}>
+                      {i.quantity} × {i.name}{" "}
+                      <span className="text-foreground-muted">({i.variantLabel})</span>
+                    </li>
+                  ))}
+                </ul>
               </td>
               <td className="py-3">{formatPrice(order.totalCents)}</td>
               <td className="py-3">
                 <select
+                  aria-label={`Status of order ${order.orderNumber}`}
                   value={order.fulfillmentStatus}
                   disabled={updating === order.id}
                   onChange={(e) =>
                     updateStatus(order.id, e.target.value as Order["fulfillmentStatus"])
                   }
-                  className="border border-border bg-background px-2 py-1 text-xs capitalize"
+                  className="border border-control bg-background px-2 py-1 text-xs capitalize"
                 >
                   {STATUS_OPTIONS.map((s) => (
                     <option key={s} value={s}>
@@ -86,5 +97,22 @@ export function OrdersTable({ initialOrders }: { initialOrders: Order[] }) {
         </tbody>
       </table>
     </div>
+  );
+}
+
+function ShipTo({ address }: { address: Order["shippingAddress"] }) {
+  const cityLine = [address.city, address.region, address.postalCode].filter(Boolean).join(", ");
+  return (
+    <address className="not-italic">
+      {address.fullName}
+      <span className="block text-foreground-muted">
+        {address.line1}
+        <br />
+        {cityLine}
+        <br />
+        {address.country}
+      </span>
+      <span className="block break-all text-xs text-foreground-muted">{address.email}</span>
+    </address>
   );
 }

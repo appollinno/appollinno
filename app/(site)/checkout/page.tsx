@@ -4,13 +4,13 @@ import { useState } from "react";
 import Link from "next/link";
 import { Check, Lock } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { useCartStore, cartSubtotal, cartDiscount, COUPONS, type CartLine } from "@/lib/store/cart";
+import { useCartStore, cartSubtotal, cartDiscount, type CartLine } from "@/lib/store/cart";
 import { formatPrice } from "@/lib/utils";
 import { Container } from "@/components/ui/Container";
 import { Card } from "@/components/ui/Card";
 import { Field } from "@/components/ui/Field";
 import { CartLineQuantity } from "@/components/cart/CartLineQuantity";
-import { useStockStore } from "@/lib/store/stock";
+import { cartStockOf, useStockStore } from "@/lib/store/stock";
 
 type Step = "shipping" | "payment" | "review";
 
@@ -18,9 +18,12 @@ const STEPS: Step[] = ["shipping", "payment", "review"];
 const SHIPPING_FLAT_CENTS = 600;
 const FREE_SHIPPING_THRESHOLD_CENTS = 5000;
 
+/** What is in the cart and how many, ignoring prices. */
+const contentsOf = (lines: CartLine[]) => lines.map((l) => `${l.sku}x${l.quantity}`).join();
+
 export default function CheckoutPage() {
   const lines = useCartStore((s) => s.lines);
-  const couponCode = useCartStore((s) => s.couponCode);
+  const coupon = useCartStore((s) => s.coupon);
   const applyCoupon = useCartStore((s) => s.applyCoupon);
   const clearCoupon = useCartStore((s) => s.clearCoupon);
   const clearCart = useCartStore((s) => s.clear);
@@ -32,7 +35,7 @@ export default function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false);
   const [placed, setPlaced] = useState(false);
   // Tied to the cart it was reported for, so editing the cart clears it.
-  const [submitError, setSubmitError] = useState<{ message: string; lines: CartLine[] } | null>(null);
+  const [submitError, setSubmitError] = useState<{ message: string; cart: string } | null>(null);
   const [shipping, setShipping] = useState({
     fullName: "",
     email: "",
@@ -44,11 +47,11 @@ export default function CheckoutPage() {
   });
 
   const subtotal = cartSubtotal(lines);
-  const discount = cartDiscount(lines, couponCode);
+  const discount = cartDiscount(lines, coupon);
   const shippingCents =
     subtotal - discount >= FREE_SHIPPING_THRESHOLD_CENTS ? 0 : SHIPPING_FLAT_CENTS;
   const total = subtotal - discount + shippingCents;
-  const exceedsStock = useStockStore((s) => lines.some((l) => l.quantity > (s.bySku[l.sku] ?? Infinity)));
+  const exceedsStock = useStockStore((s) => lines.some((l) => l.quantity > cartStockOf(s.bySku, l.sku)));
   const refreshStock = useStockStore((s) => s.refresh);
 
   if (placed) {
@@ -75,16 +78,23 @@ export default function CheckoutPage() {
     );
   }
 
-  function handleCoupon(e: React.FormEvent) {
+  async function handleCoupon(e: React.FormEvent) {
     e.preventDefault();
-    const code = couponInput.trim().toUpperCase();
+    const code = couponInput.trim();
     if (!code) return;
-    if (!COUPONS[code]) {
-      setCouponError("That code isn't valid.");
-      return;
-    }
-    applyCoupon(code);
     setCouponError("");
+    try {
+      const res = await fetch("/api/coupons", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ code }),
+      });
+      const data = await res.json();
+      if (res.ok) applyCoupon(data);
+      else setCouponError(data.error);
+    } catch {
+      setCouponError("We couldn't check that code. Please try again.");
+    }
   }
 
   function handleShippingSubmit(e: React.FormEvent) {
@@ -110,13 +120,17 @@ export default function CheckoutPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           lines: lines.map((l) => ({ sku: l.sku, quantity: l.quantity })),
-          couponCode,
+          couponCode: coupon?.code,
+          expectedTotalCents: total,
           paymentMethod,
           shippingAddress: shipping,
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error ?? "Checkout failed");
+      if (!res.ok) {
+        if (data.reason === "coupon") clearCoupon();
+        throw new Error(data.error ?? "Checkout failed");
+      }
 
       sessionStorage.setItem("appollo-last-order", JSON.stringify(data.order));
       setPlaced(true);
@@ -128,7 +142,7 @@ export default function CheckoutPage() {
     } catch (err) {
       setSubmitError({
         message: err instanceof Error ? err.message : "Something went wrong",
-        lines,
+        cart: contentsOf(lines),
       });
       void refreshStock();
     } finally {
@@ -283,7 +297,7 @@ export default function CheckoutPage() {
                 Paying with{" "}
                 <span className="font-semibold capitalize">{paymentMethod}</span>
               </Card>
-              {submitError?.lines === lines && (
+              {submitError?.cart === contentsOf(lines) && (
                 <p role="alert" className="text-sm text-danger">
                   {submitError.message}
                 </p>
@@ -329,9 +343,9 @@ export default function CheckoutPage() {
             </Button>
           </form>
           {couponError && <p role="alert" className="mt-1 text-xs text-danger">{couponError}</p>}
-          {couponCode && (
+          {coupon && (
             <p className="mt-1 flex items-center justify-between text-xs text-accent">
-              {couponCode} applied
+              {coupon.code} applied
               <button type="button" onClick={clearCoupon} className="underline">
                 Remove
               </button>

@@ -117,3 +117,10 @@ files plus a transactional "order confirmed" email triggered from
 tests → production build → Playwright e2e (against the built app). There
 is no deploy step in CI — deployment is a manual decision, consistent with
 "do not deploy to production without approval."
+
+## Admin edits and uploads need storage that lasts
+
+Products, coupons, articles, the banner and uploaded photos are saved in `.data/`
+on the server's own disk. Hosts such as Vercel don't keep that disk, so edits
+would fail or disappear. Connect Supabase (database and file storage) before
+using the admin area on a live site.

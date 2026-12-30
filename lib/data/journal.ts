@@ -107,7 +107,3 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     ],
   },
 ];
-
-export function getArticleBySlug(slug: string) {
-  return JOURNAL_ARTICLES.find((a) => a.slug === slug);
-}

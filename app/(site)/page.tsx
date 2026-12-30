@@ -6,13 +6,10 @@ import { CraftsmanshipStory } from "@/components/home/CraftsmanshipStory";
 import { BrewingExperience } from "@/components/home/BrewingExperience";
 import { Testimonials } from "@/components/home/Testimonials";
 import { NewsletterSection } from "@/components/home/NewsletterSection";
-import { PRODUCTS } from "@/lib/data/products";
+import { getProducts } from "@/lib/cached-catalog";
 import { TESTIMONIALS } from "@/lib/data/testimonials";
 import { img } from "@/lib/data/images";
 import { PageTransition } from "@/components/motion/PageTransition";
-
-const featured = PRODUCTS.filter((p) => p.featured);
-const bestSellers = PRODUCTS.filter((p) => p.bestSeller);
 
 const brewingSteps = [
   {
@@ -35,13 +32,15 @@ const brewingSteps = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const products = await getProducts();
+
   return (
     <PageTransition>
       <Hero image={img("coffee-leaves")} />
       <IntroStatement />
-      <FeaturedCollection products={featured} />
-      <BestSellers products={bestSellers} />
+      <FeaturedCollection products={products.filter((p) => p.featured)} />
+      <BestSellers products={products.filter((p) => p.bestSeller)} />
       <CraftsmanshipStory image={img("roaster-drum")} />
       <BrewingExperience steps={brewingSteps} />
       <Testimonials testimonials={TESTIMONIALS} />

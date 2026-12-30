@@ -1,30 +1,17 @@
-"use client";
-
-import { useEffect } from "react";
-import { usePathname } from "next/navigation";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { CartDrawer } from "@/components/cart/CartDrawer";
-import { useStockStore } from "@/lib/store/stock";
+import { Footer } from "@/components/layout/Footer";
+import { Navbar } from "@/components/layout/Navbar";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
+import { StockRefresher } from "@/components/layout/StockRefresher";
+import { getBanner } from "@/lib/cached-catalog";
 
-export function SiteChrome({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
-  const isAdmin = pathname?.startsWith("/admin");
-  const refreshStock = useStockStore((s) => s.refresh);
-
-  useEffect(() => {
-    if (!isAdmin) void refreshStock();
-  }, [pathname, isAdmin, refreshStock]);
-
-  if (isAdmin) {
-    return <>{children}</>;
-  }
-
+/** Header, footer and cart around every public page. The admin area has its own. */
+export async function SiteChrome({ children }: { children: React.ReactNode }) {
   return (
     <>
+      <StockRefresher />
       <ScrollProgress />
-      <Navbar />
+      <Navbar banner={await getBanner()} />
       <main id="main-content" className="flex-1">
         {children}
       </main>

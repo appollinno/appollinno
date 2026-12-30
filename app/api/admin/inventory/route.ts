@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentAdmin } from "@/lib/auth/session";
 import { listInventory, adjustStock } from "@/lib/inventory";
-import { findBySku } from "@/lib/data/products";
+import { findBySku } from "@/lib/catalog";
 import { readJsonObject } from "@/lib/validation";
 
 export async function GET() {

@@ -5,10 +5,10 @@ import Link from "next/link";
 import { AccountNav } from "@/components/account/AccountNav";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { useSavedStore } from "@/lib/store/saved";
-import { PRODUCTS } from "@/lib/data/products";
+import type { Product } from "@/lib/types";
 import { Container } from "@/components/ui/Container";
 
-export default function SavedProductsPage() {
+export function SavedProducts({ products }: { products: Product[] }) {
   const [user, setUser] = useState<{ name: string } | null>(null);
   const [checked, setChecked] = useState(false);
   const productIds = useSavedStore((s) => s.productIds);
@@ -27,7 +27,7 @@ export default function SavedProductsPage() {
     }
   }, [checked, user]);
 
-  const savedProducts = PRODUCTS.filter((p) => productIds.includes(p.id));
+  const savedProducts = products.filter((p) => productIds.includes(p.id));
 
   if (checked && !user) {
     return null;

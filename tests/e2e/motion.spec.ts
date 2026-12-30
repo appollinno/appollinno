@@ -75,7 +75,11 @@ test("a coffee's photo travels from the shop to its page", async ({ page }) => {
       return transition;
     }) as typeof document.startViewTransition;
   });
-  await page.getByRole("main").getByRole("link", { name: /Colombia Huila/ }).click();
+  // The product page loads ahead once its card is on screen, so arrive first.
+  const card = page.getByRole("main").getByRole("link", { name: /Colombia Huila/ });
+  await card.scrollIntoViewIfNeeded();
+  await page.waitForTimeout(600);
+  await card.click();
   await expect(page).toHaveURL(/colombia-huila/);
   await expect(page.locator("html")).toHaveAttribute(
     "data-moved",

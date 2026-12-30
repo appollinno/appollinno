@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { PRODUCTS, getProductBySlug, getRelatedProducts } from "@/lib/data/products";
+import { PRODUCTS } from "@/lib/data/products";
 
 describe("product catalog integrity", () => {
   it("has at least one product", () => {
@@ -30,30 +30,5 @@ describe("product catalog integrity", () => {
         expect(variant.stock).toBeGreaterThanOrEqual(0);
       }
     }
-  });
-});
-
-describe("getProductBySlug", () => {
-  it("finds an existing product", () => {
-    const product = getProductBySlug("ethiopia-yirgacheffe");
-    expect(product?.name).toBe("Ethiopia Yirgacheffe");
-  });
-
-  it("returns undefined for an unknown slug", () => {
-    expect(getProductBySlug("does-not-exist")).toBeUndefined();
-  });
-});
-
-describe("getRelatedProducts", () => {
-  it("never includes the product itself", () => {
-    const product = PRODUCTS[0];
-    const related = getRelatedProducts(product);
-    expect(related.find((p) => p.id === product.id)).toBeUndefined();
-  });
-
-  it("respects the limit argument", () => {
-    const product = PRODUCTS[0];
-    const related = getRelatedProducts(product, 2);
-    expect(related.length).toBeLessThanOrEqual(2);
   });
 });

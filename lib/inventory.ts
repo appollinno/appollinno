@@ -1,7 +1,7 @@
-import { PRODUCTS } from "@/lib/data/products";
+import { listProducts } from "@/lib/catalog";
 import { readStore, withStore } from "@/lib/server-store";
 
-// File-backed inventory overlay on top of the static PRODUCTS catalog (see
+// File-backed inventory overlay on top of each size's starting stock (see
 // lib/server-store.ts for why — a module-level Map isn't reliably shared
 // between the admin API route and the pages that read it back). Replace
 // with the `inventory` table (supabase/migrations/0001_init.sql) once a
@@ -59,7 +59,7 @@ export function releaseStock(requests: StockRequest[]) {
 
 export function listInventory() {
   const overrides = load();
-  return PRODUCTS.flatMap((product) =>
+  return listProducts().flatMap((product) =>
     product.variants.map((variant) => ({
       productId: product.id,
       productName: product.name,

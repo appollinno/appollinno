@@ -513,32 +513,3 @@ export const PRODUCTS: Product[] = [
     ],
   },
 ];
-
-export function getProductBySlug(slug: string) {
-  return PRODUCTS.find((p) => p.slug === slug);
-}
-
-export function getRelatedProducts(product: Product, limit = 4) {
-  return PRODUCTS.filter(
-    (p) => p.id !== product.id && p.category === product.category
-  )
-    .slice(0, limit)
-    .concat(
-      PRODUCTS.filter((p) => p.id !== product.id && p.category !== product.category)
-    )
-    .slice(0, limit);
-}
-
-export const CATEGORIES = [
-  "Single Origin",
-  "Blends",
-  "Decaf",
-] as const;
-
-export function findBySku(sku: string) {
-  for (const product of PRODUCTS) {
-    const variant = product.variants.find((v) => v.sku === sku);
-    if (variant) return { product, variant };
-  }
-  return null;
-}

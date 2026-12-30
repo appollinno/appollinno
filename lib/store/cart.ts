@@ -13,19 +13,26 @@ export interface CartLine {
   quantity: number;
 }
 
+export interface AppliedCoupon {
+  code: string;
+  /** 0.1 for 10% off. Checked by the server, again at checkout. */
+  rate: number;
+}
+
 interface CartState {
   lines: CartLine[];
   isOpen: boolean;
-  couponCode: string | null;
+  coupon: AppliedCoupon | null;
   open: () => void;
   close: () => void;
   toggle: () => void;
   addLine: (line: Omit<CartLine, "quantity">, quantity?: number) => void;
   removeLine: (sku: string) => void;
   setQuantity: (sku: string, quantity: number) => void;
-  applyCoupon: (code: string) => void;
+  applyCoupon: (coupon: AppliedCoupon) => void;
   clearCoupon: () => void;
   clear: () => void;
+  syncPrices: (prices: Record<string, number>) => void;
 }
 
 export const useCartStore = create<CartState>()(
@@ -33,7 +40,7 @@ export const useCartStore = create<CartState>()(
     (set, get) => ({
       lines: [],
       isOpen: false,
-      couponCode: null,
+      coupon: null,
       open: () => set({ isOpen: true }),
       close: () => set({ isOpen: false }),
       toggle: () => set({ isOpen: !get().isOpen }),
@@ -56,17 +63,27 @@ export const useCartStore = create<CartState>()(
             .lines.map((l) => (l.sku === sku ? { ...l, quantity } : l))
             .filter((l) => l.quantity > 0),
         }),
-      applyCoupon: (code) => set({ couponCode: code.toUpperCase() }),
-      clearCoupon: () => set({ couponCode: null }),
-      clear: () => set({ lines: [], couponCode: null }),
+      applyCoupon: (coupon) => set({ coupon }),
+      clearCoupon: () => set({ coupon: null }),
+      clear: () => set({ lines: [], coupon: null }),
+      syncPrices: (prices) => {
+        const lines = get().lines;
+        const changed = lines.some((l) => (prices[l.sku] ?? l.priceCents) !== l.priceCents);
+        if (!changed) return;
+        set({ lines: lines.map((l) => ({ ...l, priceCents: prices[l.sku] ?? l.priceCents })) });
+      },
     }),
     {
       name: "appollo-cart",
       skipHydration: true,
-      version: 1,
-      partialize: ({ lines, couponCode }) => ({ lines, couponCode }),
-      // Version 0 lines have no SKU and may already be wrongly merged.
-      migrate: () => ({ lines: [], couponCode: null }),
+      version: 2,
+      partialize: ({ lines, coupon }) => ({ lines, coupon }),
+      // Version 0 lines have no SKU and may already be wrongly merged. Version 1
+      // stored only a coupon's code, so it has to be entered again.
+      migrate: (saved, version) => ({
+        lines: version === 0 ? [] : (saved as { lines: CartLine[] }).lines,
+        coupon: null,
+      }),
     }
   )
 );
@@ -75,14 +92,6 @@ export function cartSubtotal(lines: CartLine[]) {
   return lines.reduce((sum, l) => sum + l.priceCents * l.quantity, 0);
 }
 
-export const COUPONS: Record<string, number> = {
-  WAKEUP10: 0.1,
-  FIRSTBREW: 0.15,
-};
-
-export function cartDiscount(lines: CartLine[], couponCode: string | null) {
-  if (!couponCode) return 0;
-  const rate = COUPONS[couponCode];
-  if (!rate) return 0;
-  return Math.round(cartSubtotal(lines) * rate);
+export function cartDiscount(lines: CartLine[], coupon: AppliedCoupon | null) {
+  return coupon ? Math.round(cartSubtotal(lines) * coupon.rate) : 0;
 }

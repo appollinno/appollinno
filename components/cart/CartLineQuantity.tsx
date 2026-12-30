@@ -2,11 +2,11 @@
 
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { useCartStore, type CartLine } from "@/lib/store/cart";
-import { useStockStore } from "@/lib/store/stock";
+import { cartStockOf, useStockStore } from "@/lib/store/stock";
 
 export function CartLineQuantity({ line }: { line: CartLine }) {
   const setQuantity = useCartStore((s) => s.setQuantity);
-  const stock = useStockStore((s) => s.bySku[line.sku]) ?? Infinity;
+  const stock = useStockStore((s) => cartStockOf(s.bySku, line.sku));
 
   return (
     <div>

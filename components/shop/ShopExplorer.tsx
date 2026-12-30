@@ -3,7 +3,7 @@
 import { useCallback, useMemo, useRef, useState } from "react";
 import { ProductCard } from "@/components/shop/ProductCard";
 import type { Product } from "@/lib/types";
-import { CATEGORIES } from "@/lib/data/products";
+import { CATEGORIES } from "@/lib/catalog-options";
 import { FilterChips } from "@/components/ui/FilterChips";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { CategoryFromUrl, pushCategory } from "@/components/ui/CategoryFromUrl";

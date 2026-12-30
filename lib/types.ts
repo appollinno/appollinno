@@ -46,6 +46,8 @@ export interface Product {
   bestSeller?: boolean;
   featured?: boolean;
   new?: boolean;
+  /** Hidden products stay in the admin area but leave the shop. */
+  hidden?: boolean;
 }
 
 export interface JournalArticle {
@@ -58,6 +60,7 @@ export interface JournalArticle {
   date: string;
   coverImage: { url: string; alt: string };
   body: string[];
+  hidden?: boolean;
 }
 
 export interface Testimonial {
@@ -66,4 +69,19 @@ export interface Testimonial {
   location: string;
   quote: string;
   rating: 1 | 2 | 3 | 4 | 5;
+}
+
+export interface Coupon {
+  code: string;
+  percent: number;
+  active: boolean;
+  /** Last day it works, as YYYY-MM-DD, or null for no end date. */
+  expiresOn: string | null;
+}
+
+export interface Banner {
+  active: boolean;
+  text: string;
+  linkLabel: string;
+  linkHref: string;
 }

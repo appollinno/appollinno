@@ -15,7 +15,8 @@ interface ProductCardProps {
   /** Set for the first few cards in an above-the-fold grid so the browser
    * doesn't lazy-load a likely LCP image (Next.js flags this at runtime). */
   priority?: boolean;
-  /** Carry the photo over to the product page. Names must be unique on a page,
+  /** Carry the photo over to the product page, which is loaded ahead so it is
+   * ready to receive it. Names must be unique on a page,
    * so leave this off where the same coffee can appear twice. */
   morph?: boolean;
 }
@@ -34,7 +35,7 @@ export function ProductCard({ product, priority = false, morph = false }: Produc
       transition={{ duration: prefersReducedMotion ? 0 : DURATION.fast, ease: EASE_OUT }}
       className="group"
     >
-      <Link href={`/shop/${product.slug}`} className="block">
+      <Link href={`/shop/${product.slug}`} prefetch={morph ? true : undefined} className="block">
         <ViewTransition
           name={morph ? `product-photo-${product.slug}` : undefined}
           share="product-photo"
@@ -87,12 +88,14 @@ export function ProductCard({ product, priority = false, morph = false }: Produc
                 names the product for assistive tech. */}
             <p className="font-display text-lg leading-tight">{product.name}</p>
             <p className="mt-1 text-sm text-foreground-muted">{product.tagline}</p>
-            <div className="mt-2 flex items-center gap-1">
-              <Star size={13} className="fill-caramel text-caramel" />
-              <span className="text-xs text-foreground-muted">
-                {product.rating.toFixed(1)} ({product.reviewCount})
-              </span>
-            </div>
+            {product.reviewCount > 0 && (
+              <div className="mt-2 flex items-center gap-1">
+                <Star size={13} className="fill-caramel text-caramel" />
+                <span className="text-xs text-foreground-muted">
+                  {product.rating.toFixed(1)} ({product.reviewCount})
+                </span>
+              </div>
+            )}
           </div>
           <p className="shrink-0 font-display text-base">
             {formatPrice(cheapestVariant.priceCents)}

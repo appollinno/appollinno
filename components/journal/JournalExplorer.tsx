@@ -3,18 +3,12 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { ARTICLE_CATEGORIES as CATEGORIES } from "@/lib/catalog-options";
 import type { JournalArticle } from "@/lib/types";
 import { FilterChips } from "@/components/ui/FilterChips";
 import { SearchInput } from "@/components/ui/SearchInput";
 import { CategoryFromUrl, pushCategory } from "@/components/ui/CategoryFromUrl";
 import { searchable } from "@/lib/utils";
-
-const CATEGORIES: JournalArticle["category"][] = [
-  "Brewing Guides",
-  "Origins",
-  "Recipes",
-  "Craft",
-];
 
 export function JournalExplorer({ articles }: { articles: JournalArticle[] }) {
   const [category, setCategory] = useState("All");

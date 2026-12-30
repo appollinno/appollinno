@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ShopExplorer } from "@/components/shop/ShopExplorer";
-import { PRODUCTS } from "@/lib/data/products";
+import { getProducts } from "@/lib/cached-catalog";
 import { Container } from "@/components/ui/Container";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { PageTransition } from "@/components/motion/PageTransition";
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     "Browse Appollo's single-origin coffees, blends, and decaf — ethically sourced, roasted in small batches.",
 };
 
-export default function ShopPage() {
+export default async function ShopPage() {
   return (
     <PageTransition>
       <Container className="py-page">
@@ -21,7 +21,7 @@ export default function ShopPage() {
         </PageHeader>
 
         <div className="mt-10">
-          <ShopExplorer products={PRODUCTS} />
+          <ShopExplorer products={await getProducts()} />
         </div>
       </Container>
     </PageTransition>

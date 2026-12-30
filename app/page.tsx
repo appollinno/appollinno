@@ -9,6 +9,7 @@ import { NewsletterSection } from "@/components/home/NewsletterSection";
 import { PRODUCTS } from "@/lib/data/products";
 import { TESTIMONIALS } from "@/lib/data/testimonials";
 import { img } from "@/lib/data/images";
+import { PageTransition } from "@/components/motion/PageTransition";
 
 const featured = PRODUCTS.filter((p) => p.featured);
 const bestSellers = PRODUCTS.filter((p) => p.bestSeller);
@@ -36,7 +37,7 @@ const brewingSteps = [
 
 export default function Home() {
   return (
-    <>
+    <PageTransition>
       <Hero image={img("plantation", 2)} />
       <IntroStatement />
       <FeaturedCollection products={featured} />
@@ -45,6 +46,6 @@ export default function Home() {
       <BrewingExperience steps={brewingSteps} />
       <Testimonials testimonials={TESTIMONIALS} />
       <NewsletterSection />
-    </>
+    </PageTransition>
   );
 }

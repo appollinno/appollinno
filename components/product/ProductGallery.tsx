@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, ViewTransition } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
@@ -8,16 +8,18 @@ import { DURATION, EASE_OUT } from "@/lib/motion";
 
 interface ProductGalleryProps {
   images: { url: string; alt: string }[];
+  slug: string;
 }
 
-export function ProductGallery({ images }: ProductGalleryProps) {
+export function ProductGallery({ images, slug }: ProductGalleryProps) {
   const [active, setActive] = useState(0);
   const prefersReducedMotion = useReducedMotion();
 
   return (
     <div>
+      <ViewTransition name={`product-photo-${slug}`} share="product-photo" default="none">
       <div className="relative aspect-square overflow-hidden bg-surface ring-1 ring-border">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={active}
             initial={{ opacity: prefersReducedMotion ? 1 : 0 }}
@@ -38,6 +40,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
           </motion.div>
         </AnimatePresence>
       </div>
+      </ViewTransition>
 
       {images.length > 1 && (
         <div className="mt-4 grid grid-cols-4 gap-3">

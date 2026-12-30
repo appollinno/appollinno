@@ -41,7 +41,7 @@ features are missing or partial; see "Missing from the brief" below.
   AI-generated imagery.
 - **Database schema** for the real backend (Postgres/Supabase, with RLS),
   not yet connected — see "What's mocked" below.
-- **187 automated tests**: 55 Vitest unit tests, 132 Playwright e2e tests
+- **193 automated tests**: 55 Vitest unit tests, 138 Playwright e2e tests
   (navigation, shop/search, checkout, auth, admin, responsive layout,
   plus two dedicated accessibility suites) — all passing.
 - **CI**: `.github/workflows/ci.yml` — lint, typecheck, unit tests, build,
@@ -53,8 +53,7 @@ Found by an independent technical review; not started yet.
 
 - **Photography**: eight coffees share four bean photos, and there is no
   Appollo packaging. Photo descriptions now say what each picture shows.
-- **Motion**: no coffee-pouring animation; one faint bean, desktop only; few
-  page transitions; parallax on the hero only.
+- **Motion**: no coffee-pouring animation yet.
 - **Admin**: products, content and promotions are read-only. Reports are four
   totals, top products and low stock.
 - **Shop and account**: filters cover category only, order tracking is a status
@@ -167,7 +166,7 @@ writing code that looked right.
 | Cinematic animations | Framer Motion throughout, `prefers-reduced-motion` respected everywhere it's used. |
 | Optimized images | `next/image`, self-hosted, explicit `fetchPriority` on LCP candidates, measured CLS of 0. |
 | Accessibility | 100 on Lighthouse's axe-based audit on every page tested; also hand-verified contrast with a non-canvas-sampling method (axe-core has a known false-positive class on small uppercase/letter-spaced text — see tests/e2e/accessibility.spec.ts's comment). |
-| Automated tests | 187 passing (unit + e2e). |
+| Automated tests | 193 passing (unit + e2e). |
 | Deployment documentation | docs/DEPLOYMENT.md. |
 | Architecture diagrams | docs/ARCHITECTURE.md (text-based; no image-format diagram was produced). |
 | Security and performance assessment | docs/SECURITY.md. |

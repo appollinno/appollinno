@@ -36,6 +36,11 @@ docs if more images are needed later.
 
 ## Required attribution
 
+`public/images/bean.webp`, the floating bean, is cut out of
+[Coffee Beans Photographed in Macro](https://commons.wikimedia.org/wiki/File:Coffee_Beans_Photographed_in_Macro.jpg)
+by Robert Knapp (CC BY-SA 3.0). The background and shadow were removed, and the
+cutout is shared under the same licence.
+
 CC BY and CC BY-SA require crediting the author. The full list below is
 the attribution record for every image currently in `public/images/commons/`.
 `lib/data/images.ts` is generated from the same manifest and carries this

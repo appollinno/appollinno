@@ -6,7 +6,19 @@ import { useRef } from "react";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { BeanField, type Bean } from "@/components/motion/BeanField";
 import { DURATION, EASE_OUT, OFFSET, STAGGER } from "@/lib/motion";
+
+// Kept to the right of the copy, and above it on phones.
+const BEANS: Bean[] = [
+  { x: 64, y: 25, size: 92, rotate: -20, depth: 0.45 },
+  { x: 86, y: 18, size: 58, rotate: 70, depth: 0.25 },
+  { x: 73, y: 47, size: 190, rotate: 12, depth: 0.85, desktopOnly: true },
+  { x: 91, y: 58, size: 124, rotate: -75, depth: 0.6, desktopOnly: true },
+  { x: 57, y: 72, size: 66, rotate: 130, depth: 0.35, desktopOnly: true },
+  { x: 82, y: 84, size: 150, rotate: 200, depth: 1, desktopOnly: true },
+  { x: 28, y: 18, size: 112, rotate: 160, depth: 0.7 },
+];
 
 interface HeroProps {
   image: { url: string; alt: string };
@@ -16,7 +28,7 @@ export function Hero({ image }: HeroProps) {
   const ref = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], prefersReducedMotion ? [0, 0] : [0, 48]);
+  const y = useTransform(scrollYProgress, [0, 1], prefersReducedMotion ? [0, 0] : [0, 110]);
   const overlayOpacity = useTransform(scrollYProgress, [0, 1], [0.45, 0.75]);
 
   return (
@@ -46,6 +58,8 @@ export function Hero({ image }: HeroProps) {
         className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-charcoal/80 to-transparent"
         aria-hidden="true"
       />
+
+      <BeanField beans={BEANS} progress={scrollYProgress} />
 
       <Container className="relative z-10 flex h-full flex-col items-start justify-end pb-20 md:pb-28">
         <motion.p
@@ -99,7 +113,7 @@ export function Hero({ image }: HeroProps) {
       >
         <motion.div
           animate={prefersReducedMotion ? {} : { y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+          transition={{ repeat: 2, duration: 1.4, ease: "easeInOut" }}
         >
           <ChevronDown size={24} />
         </motion.div>

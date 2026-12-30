@@ -152,6 +152,55 @@ html {
   }
 }
 
+/* Page changes: the old page leaves quickly, the new one settles in, and a
+   product's photo travels from the shop to its own page. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(.page-exit) {
+  animation: 140ms ease-out both vt-fade reverse;
+}
+::view-transition-new(.page-enter) {
+  animation:
+    220ms ease-out 100ms both vt-fade,
+    360ms cubic-bezier(0.16, 1, 0.3, 1) 100ms both vt-rise;
+}
+::view-transition-group(.product-photo) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+::view-transition-old(.product-photo),
+::view-transition-new(.product-photo) {
+  height: 100%;
+  object-fit: cover;
+}
+/* The other cards have nowhere to travel to, so they leave with the page. */
+::view-transition-old(.product-photo):only-child {
+  animation-duration: 140ms;
+}
+/* Keeps the menu still, and above the page moving beneath it. */
+::view-transition-group(site-header) {
+  z-index: 1;
+}
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vt-rise {
+  from {
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
+
 body {
   background: var(--color-background);
   color: var(--color-foreground);

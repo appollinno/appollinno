@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import type { NextResponse } from "next/server";
+import { connection, type NextResponse } from "next/server";
 import {
   createSession,
   deleteSession,
@@ -11,6 +11,8 @@ import {
 const SESSION_COOKIE = "appollo_session";
 
 export async function getCurrentUser() {
+  // Checking session expiry reads the clock, which Next.js only allows per request.
+  await connection();
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE)?.value;
   const user = getUserBySessionToken(token);

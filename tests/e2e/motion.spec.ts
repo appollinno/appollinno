@@ -33,6 +33,32 @@ test("reduced motion: beans are visible at once and never move", async ({ page }
   expect(await positions(page)).toEqual(before);
 });
 
+const film = (page: Page) => page.locator("video");
+const filmPaused = (page: Page) => film(page).evaluate((v: HTMLVideoElement) => v.paused);
+
+test("the pouring film plays on screen, pauses on request, and stays paused", async ({ page }) => {
+  await page.goto("/");
+  expect(await filmPaused(page)).toBe(true);
+  await film(page).scrollIntoViewIfNeeded();
+  await expect.poll(() => filmPaused(page)).toBe(false);
+  await page.getByRole("button", { name: "Pause film" }).click();
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.waitForTimeout(400);
+  await film(page).scrollIntoViewIfNeeded();
+  await page.waitForTimeout(700);
+  expect(await filmPaused(page)).toBe(true);
+});
+
+test("reduced motion: the pouring film waits to be played", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await film(page).scrollIntoViewIfNeeded();
+  await page.waitForTimeout(900);
+  expect(await filmPaused(page)).toBe(true);
+  await page.getByRole("button", { name: "Play film" }).click();
+  await expect.poll(() => filmPaused(page)).toBe(false);
+});
+
 test("a coffee's photo travels from the shop to its page", async ({ page }) => {
   await page.goto("/shop");
   await page.waitForTimeout(800);

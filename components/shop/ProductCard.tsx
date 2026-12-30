@@ -27,7 +27,8 @@ export function ProductCard({ product, priority = false, morph = false }: Produc
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: prefersReducedMotion ? 0 : OFFSET.sm }}
+      // First-screen cards show at once: fading them in delays the page's main photo.
+      initial={priority ? false : { opacity: 0, y: prefersReducedMotion ? 0 : OFFSET.sm }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT}
       transition={{ duration: prefersReducedMotion ? 0 : DURATION.fast, ease: EASE_OUT }}

@@ -1,12 +1,12 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { ProductCard } from "@/components/shop/ProductCard";
 import type { Product } from "@/lib/types";
 import { CATEGORIES } from "@/lib/data/products";
 import { FilterChips } from "@/components/ui/FilterChips";
 import { SearchInput } from "@/components/ui/SearchInput";
-import { useCategoryFilter } from "@/lib/use-category-filter";
+import { CategoryFromUrl, pushCategory } from "@/components/ui/CategoryFromUrl";
 import { searchable } from "@/lib/utils";
 
 type SortKey = "featured" | "price-asc" | "price-desc" | "rating";
@@ -18,12 +18,11 @@ const SORT_LABELS: Record<SortKey, string> = {
   rating: "Highest Rated",
 };
 
-function ExplorerInner({ products }: { products: Product[] }) {
-  const { category, setCategory, searchParams } = useCategoryFilter(CATEGORIES);
+export function ShopExplorer({ products }: { products: Product[] }) {
   const searchRef = useRef<HTMLInputElement>(null);
-  const wantsSearch = searchParams.get("focus") === "search";
-
-  useEffect(() => {
+  const [category, setCategory] = useState("All");
+  const readUrl = useCallback((fromUrl: string, wantsSearch: boolean) => {
+    setCategory(fromUrl);
     if (!wantsSearch) return;
     searchRef.current?.focus();
     // Drop the flag so the search icon works again next time.
@@ -31,7 +30,7 @@ function ExplorerInner({ products }: { products: Product[] }) {
     params.delete("focus");
     const query = params.toString();
     window.history.replaceState(null, "", query ? `?${query}` : window.location.pathname);
-  }, [wantsSearch]);
+  }, []);
 
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortKey>("featured");
@@ -67,14 +66,13 @@ function ExplorerInner({ products }: { products: Product[] }) {
   return (
     <div>
       <div className="flex flex-col gap-6 border-b border-border pb-8 md:flex-row md:items-center md:justify-between">
-        <FilterChips options={["All", ...CATEGORIES]} value={category} onChange={setCategory} />
+        <FilterChips options={["All", ...CATEGORIES]} value={category} onChange={pushCategory} />
 
         <div className="flex flex-wrap gap-3">
           <SearchInput
             ref={searchRef}
             label="Search products"
             placeholder="Search coffee, notes…"
-            value={query}
             onChange={setQuery}
           />
           <label className="sr-only" htmlFor="shop-sort">
@@ -110,14 +108,8 @@ function ExplorerInner({ products }: { products: Product[] }) {
           ))}
         </div>
       )}
+      {/* Last, so everything it updates is already in place. */}
+      <CategoryFromUrl categories={CATEGORIES} onChange={readUrl} />
     </div>
-  );
-}
-
-export function ShopExplorer({ products }: { products: Product[] }) {
-  return (
-    <Suspense fallback={<div className="py-16 text-center text-foreground-muted">Loading coffee…</div>}>
-      <ExplorerInner products={products} />
-    </Suspense>
   );
 }

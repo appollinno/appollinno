@@ -28,7 +28,7 @@ export function StoryBlock({
   return (
     <div className="grid gap-10 py-16 md:grid-cols-2 md:items-center md:gap-16">
       <motion.div
-        initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 0.98 }}
+        initial={priority ? false : { opacity: 0, scale: prefersReducedMotion ? 1 : 0.98 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={VIEWPORT}
         transition={{ duration: prefersReducedMotion ? 0 : DURATION.slow, ease: EASE_OUT }}

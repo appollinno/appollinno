@@ -19,30 +19,30 @@ const brewingSteps = [
     title: "Grind Fresh",
     description:
       "Grind just before brewing — a burr grinder set to medium-fine keeps extraction even and consistent.",
-    image: img("beans_closeup", 2),
+    image: img("moka-grounds"),
   },
   {
     title: "Bloom & Pour",
     description:
       "Bloom with twice the coffee's weight in water, then pour in slow, steady circles for an even extraction.",
-    image: img("pourover", 0),
+    image: img("pour-over-setup"),
   },
   {
     title: "Pour & Savour",
     description:
       "Let it drawdown fully, then pour into your favourite cup. Taste, adjust, and brew again tomorrow.",
-    image: img("latte", 1),
+    image: img("coffee-from-above"),
   },
 ];
 
 export default function Home() {
   return (
     <PageTransition>
-      <Hero image={img("plantation", 2)} />
+      <Hero image={img("coffee-leaves")} />
       <IntroStatement />
       <FeaturedCollection products={featured} />
       <BestSellers products={bestSellers} />
-      <CraftsmanshipStory image={img("roasting", 0)} />
+      <CraftsmanshipStory image={img("roaster-drum")} />
       <BrewingExperience steps={brewingSteps} />
       <Testimonials testimonials={TESTIMONIALS} />
       <NewsletterSection />

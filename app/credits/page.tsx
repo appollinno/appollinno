@@ -37,7 +37,17 @@ export default function CreditsPage() {
             docs/IMAGE_SOURCING.md
           </a>{" "}
           for how these were sourced. The floating coffee bean is cut out
-          of Robert Knapp&apos;s photograph, credited in the list.
+          of Robert Knapp&apos;s photograph, credited in the list. The pouring film is
+          shortened and recoloured from{" "}
+          <a
+            href="https://commons.wikimedia.org/wiki/File:Pour_Over.ogv"
+            target="_blank"
+            rel="noreferrer noopener"
+            className="underline"
+          >
+            Pour Over
+          </a>{" "}
+          by Lev Lazinskiy (CC BY-SA 4.0).
         </p>
 
         <ul className="mt-10 divide-y divide-border">

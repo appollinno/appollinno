@@ -7,7 +7,7 @@ import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { BeanField, type Bean } from "@/components/motion/BeanField";
-import { DURATION, EASE_OUT, OFFSET, STAGGER } from "@/lib/motion";
+import { DURATION, EASE_OUT, STAGGER } from "@/lib/motion";
 
 // Kept to the right of the copy, and above it on phones.
 const BEANS: Bean[] = [
@@ -62,38 +62,30 @@ export function Hero({ image }: HeroProps) {
       <BeanField beans={BEANS} progress={scrollYProgress} />
 
       <Container className="relative z-10 flex h-full flex-col items-start justify-end pb-20 md:pb-28">
-        <motion.p
-          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : OFFSET.sm }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: DURATION.fast, delay: STAGGER, ease: EASE_OUT }}
-          className="mb-4 type-eyebrow text-cream"
+        <p
+          style={{ animationDelay: `${STAGGER * 1}s` }}
+          className="rise-in mb-4 type-eyebrow text-cream"
         >
           Specialty Coffee, Roasted With Purpose
-        </motion.p>
-        <motion.h1
-          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : OFFSET.md }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: DURATION.base, delay: STAGGER * 2, ease: EASE_OUT }}
-          className="font-display text-[14vw] leading-[0.9] tracking-tight-display text-cream sm:text-[11vw] md:text-[8vw] lg:text-[7rem]"
+        </p>
+        <h1
+          style={{ animationDelay: `${STAGGER * 2}s` }}
+          className="rise-in font-display text-[14vw] leading-[0.9] tracking-tight-display text-cream sm:text-[11vw] md:text-[8vw] lg:text-[7rem]"
         >
           Wake Up
           <br />
           The Beans
-        </motion.h1>
-        <motion.p
-          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : OFFSET.sm }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: DURATION.fast, delay: STAGGER * 3, ease: EASE_OUT }}
-          className="mt-6 max-w-md text-base text-cream/80 md:text-lg"
+        </h1>
+        <p
+          style={{ animationDelay: `${STAGGER * 3}s` }}
+          className="rise-in mt-6 max-w-md text-base text-cream/80 md:text-lg"
         >
           Single-origin lots, sourced directly from the farms that grow them,
           roasted in small batches, and shipped within days of roasting.
-        </motion.p>
-        <motion.div
-          initial={{ opacity: 0, y: prefersReducedMotion ? 0 : OFFSET.sm }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: DURATION.fast, delay: STAGGER * 4, ease: EASE_OUT }}
-          className="mt-8 flex flex-wrap gap-4"
+        </p>
+        <div
+          style={{ animationDelay: `${STAGGER * 4}s` }}
+          className="rise-in mt-8 flex flex-wrap gap-4"
         >
           <Button href="/shop" variant="accent" size="lg">
             Shop Coffee
@@ -101,7 +93,7 @@ export function Hero({ image }: HeroProps) {
           <Button href="/our-story" variant="inverse" size="lg">
             Our Story
           </Button>
-        </motion.div>
+        </div>
       </Container>
 
       <motion.div

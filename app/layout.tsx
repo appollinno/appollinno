@@ -8,8 +8,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 const fraunces = Fraunces({
   variable: "--font-fraunces",
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["opsz", "SOFT", "WONK"],
+  axes: ["opsz"],
 });
 
 const inter = Inter({

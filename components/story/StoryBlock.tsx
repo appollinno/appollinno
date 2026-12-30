@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { DURATION, EASE_OUT, OFFSET, VIEWPORT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 interface StoryBlockProps {
@@ -23,15 +24,17 @@ export function StoryBlock({
   reverse,
   priority = false,
 }: StoryBlockProps) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <div className="grid gap-10 py-16 md:grid-cols-2 md:items-center md:gap-16">
       <motion.div
-        initial={{ opacity: 0, scale: 0.97 }}
+        initial={{ opacity: 0, scale: prefersReducedMotion ? 1 : 0.98 }}
         whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.6 }}
+        viewport={VIEWPORT}
+        transition={{ duration: prefersReducedMotion ? 0 : DURATION.slow, ease: EASE_OUT }}
         className={cn(
-          "relative aspect-[4/5] overflow-hidden",
+          "relative aspect-[4/5] overflow-hidden ring-1 ring-border",
           reverse ? "md:order-2" : "md:order-1"
         )}
       >
@@ -46,16 +49,16 @@ export function StoryBlock({
         />
       </motion.div>
       <motion.div
-        initial={{ opacity: 0, x: reverse ? 24 : -24 }}
+        initial={{ opacity: 0, x: prefersReducedMotion ? 0 : reverse ? OFFSET.md : -OFFSET.md }}
         whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.6 }}
+        viewport={VIEWPORT}
+        transition={{ duration: prefersReducedMotion ? 0 : DURATION.base, ease: EASE_OUT }}
         className={reverse ? "md:order-1" : "md:order-2"}
       >
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">
+        <p className="type-eyebrow text-accent">
           {eyebrow}
         </p>
-        <h2 className="mt-2 font-display text-3xl tracking-tight-display md:text-4xl">
+        <h2 className="mt-2 type-section">
           {title}
         </h2>
         <div className="mt-5 space-y-4 text-foreground-muted">

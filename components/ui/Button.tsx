@@ -1,23 +1,27 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
-type ButtonBaseProps = {
-  variant?: "primary" | "secondary" | "ghost";
-  size?: "md" | "lg";
-  className?: string;
-  children: React.ReactNode;
-};
-
-const VARIANTS: Record<string, string> = {
+const VARIANTS = {
   primary: "bg-primary text-primary-foreground hover:opacity-90",
   secondary:
     "bg-transparent border border-foreground text-foreground hover:bg-foreground hover:text-background",
   ghost: "bg-transparent text-foreground underline-offset-4 hover:underline",
-};
+  // For the surfaces that stay dark in both themes (hero, footer, admin login).
+  accent: "bg-caramel text-charcoal hover:opacity-90",
+  inverse:
+    "bg-transparent border border-cream text-cream hover:bg-cream hover:text-charcoal",
+} as const;
 
-const SIZES: Record<string, string> = {
+const SIZES = {
   md: "px-6 py-3 text-sm",
   lg: "px-8 py-4 text-base",
+} as const;
+
+type ButtonBaseProps = {
+  variant?: keyof typeof VARIANTS;
+  size?: keyof typeof SIZES;
+  className?: string;
+  children: React.ReactNode;
 };
 
 type AnchorProps = ButtonBaseProps &

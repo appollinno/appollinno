@@ -2,6 +2,7 @@ import Link from "next/link";
 import { InstagramIcon, FacebookIcon, YoutubeIcon } from "@/components/icons/SocialIcons";
 import { NewsletterForm } from "@/components/home/NewsletterForm";
 import { CopyrightYear } from "@/components/layout/CopyrightYear";
+import { Container } from "@/components/ui/Container";
 
 const COLUMNS = [
   {
@@ -33,8 +34,8 @@ const COLUMNS = [
 
 export function Footer() {
   return (
-    <footer className="mt-32 border-t border-border bg-charcoal text-cream">
-      <div className="mx-auto max-w-7xl px-5 py-16 md:px-8">
+    <footer className="on-dark mt-32 border-t border-border bg-charcoal text-cream">
+      <Container className="py-16">
         <div className="grid gap-12 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
           <div>
             <p className="font-display text-2xl tracking-tight-display">
@@ -77,7 +78,7 @@ export function Footer() {
 
           {COLUMNS.map((col) => (
             <div key={col.title}>
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-cream/65">
+              <h3 className="type-label text-cream/65">
                 {col.title}
               </h3>
               <ul className="mt-4 space-y-3">
@@ -124,7 +125,7 @@ export function Footer() {
             <span>Maputo · Mozambique</span>
           </div>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }

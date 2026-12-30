@@ -24,7 +24,7 @@ export function AdminNav() {
   }
 
   return (
-    <aside className="w-full border-b border-border bg-charcoal text-cream md:w-56 md:border-b-0 md:border-r">
+    <aside className="on-dark w-full border-b border-border bg-charcoal text-cream md:w-56 md:border-b-0 md:border-r">
       <div className="px-5 py-5">
         <p className="font-display text-lg">Appollo Admin</p>
       </div>

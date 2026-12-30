@@ -1,11 +1,13 @@
 "use client";
 
 import { Suspense, useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { Search } from "lucide-react";
 import type { JournalArticle } from "@/lib/types";
+import { FilterChips } from "@/components/ui/FilterChips";
+import { SearchInput } from "@/components/ui/SearchInput";
+import { useCategoryFilter } from "@/lib/use-category-filter";
+import { searchable } from "@/lib/utils";
 
 const CATEGORIES: JournalArticle["category"][] = [
   "Brewing Guides",
@@ -15,10 +17,7 @@ const CATEGORIES: JournalArticle["category"][] = [
 ];
 
 function ExplorerInner({ articles }: { articles: JournalArticle[] }) {
-  const searchParams = useSearchParams();
-  const [category, setCategory] = useState<string>(
-    searchParams.get("category") ?? "All"
-  );
+  const { category, setCategory } = useCategoryFilter(CATEGORIES);
   const [query, setQuery] = useState("");
 
   const filtered = useMemo(() => {
@@ -26,11 +25,10 @@ function ExplorerInner({ articles }: { articles: JournalArticle[] }) {
     if (category !== "All") {
       list = list.filter((a) => a.category === category);
     }
-    if (query.trim()) {
-      const q = query.trim().toLowerCase();
-      list = list.filter(
-        (a) =>
-          a.title.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q)
+    const q = searchable(query.trim());
+    if (q) {
+      list = list.filter((a) =>
+        [a.title, a.excerpt, ...a.body].some((text) => searchable(text).includes(q))
       );
     }
     return list;
@@ -39,36 +37,13 @@ function ExplorerInner({ articles }: { articles: JournalArticle[] }) {
   return (
     <div>
       <div className="flex flex-col gap-6 border-b border-border pb-8 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-wrap gap-2">
-          {["All", ...CATEGORIES].map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setCategory(cat)}
-              className={`px-4 py-2 text-sm font-medium transition-colors ${
-                category === cat
-                  ? "bg-primary text-primary-foreground"
-                  : "border border-border text-foreground-muted hover:text-foreground"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-        <div className="relative">
-          <Search
-            size={16}
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foreground-muted"
-          />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search articles…"
-            aria-label="Search articles"
-            className="w-56 border border-border bg-background py-2 pl-9 pr-3 text-sm outline-none focus-visible:border-primary"
-          />
-        </div>
+        <FilterChips options={["All", ...CATEGORIES]} value={category} onChange={setCategory} />
+        <SearchInput
+          label="Search articles"
+          placeholder="Search articles…"
+          value={query}
+          onChange={setQuery}
+        />
       </div>
 
       <div className="mt-10 grid gap-10 md:grid-cols-2 lg:grid-cols-3">

@@ -17,24 +17,28 @@ results (Lighthouse, axe-core, Playwright) this is based on.
   an `httpOnly`, `sameSite: lax` cookie, `secure` when `NODE_ENV ===
   "production"`. The token maps server-side to a user id — nothing about
   the session is readable or forgeable from the client.
-- **Server-side total recomputation**: `app/api/checkout/route.ts` ignores
-  any price/total the client sends and recalculates subtotal, discount,
-  shipping, and total from the authoritative product/coupon data. A
-  tampered client request cannot buy coffee below its real price.
+- **Server-side pricing**: `app/api/checkout/route.ts` accepts only SKUs and
+  quantities, and takes every price from the catalog. An earlier version
+  recomputed totals from prices the client sent, so a tampered request could
+  pay any amount; `tests/unit/checkout-route.test.ts` covers this now.
+- **Stock**: checkout reserves every line or none, and rejects oversells.
+- **Admin password**: set by `ADMIN_SEED_PASSWORD`. Changing it changes the
+  password and signs admin sessions out at the next start. In production there
+  is no default: without the variable, admin sign-in is disabled.
+- **Session expiry**: enforced on the server after 30 days, not just by the
+  cookie.
 - **Role-based access**: admin routes (`app/admin/**`, `app/api/admin/**`)
   check `getCurrentAdmin()` — a session whose underlying user has
   `role: "admin"` — not a client-supplied flag. Every `/api/admin/*` route
   independently re-checks this server-side (not just the page), so there's
   no API endpoint reachable by a logged-in customer that a non-admin
   session can reach by calling it directly.
-- **Input validation at the boundary**: every API route validates its
-  body before acting on it (email format, required fields, known enum
-  values for payment method / order status) and returns 400 on failure,
-  not a 500 or silent acceptance.
+- **Input validation at the boundary**: `lib/validation.ts` checks type, length
+  and format on every route that takes a body, caps body size, and strips
+  control characters. Checkout stores only known address fields.
 - **No secrets in the repo**: no API keys, connection strings, or
-  credentials are committed. `ADMIN_SEED_PASSWORD` has a documented
-  development-only default that must be overridden for any reachable
-  deployment (see docs/DEPLOYMENT.md).
+  credentials are committed. The admin password has a known default in development
+  only (see docs/DEPLOYMENT.md).
 
 ### OWASP Top 10, specifically
 

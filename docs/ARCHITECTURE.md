@@ -39,7 +39,7 @@ This matters for anyone picking up the project, so it's stated plainly rather th
 |---|---|
 | Catalog, pricing, images, content | **Real data**, but stored as static TypeScript modules (`lib/data/*.ts`), not a database. |
 | Cart | **Real**, client-side (Zustand + localStorage). No server-side cart. |
-| Checkout | **Real flow**, server recomputes totals — but payment is **mocked**: `app/api/checkout/route.ts` records the order as paid without calling a payment provider. No sandbox Stripe/PayPal keys have been provided. |
+| Checkout | **Real flow**, priced from the server's catalog — but payment is **mocked**: `app/api/checkout/route.ts` records the order as paid without calling a payment provider. No sandbox Stripe/PayPal keys have been provided. |
 | Auth (customer + admin) | **Functional but file-backed**, not Supabase Auth: `lib/auth/store.ts` hashes passwords with PBKDF2 and persists to a JSON file (`.data/`, gitignored) instead of a database. This exists so the whole app can be exercised end-to-end without credentials; it is explicitly documented in-code as not production-ready. |
 | Orders, inventory | **Functional, file-backed** for the same reason (`lib/orders.ts`, `lib/inventory.ts`). The admin dashboard's order-status updates and stock adjustments are real writes, just not to Postgres yet. |
 | Database schema | **Written, not connected** — `supabase/migrations/0001_init.sql` models the real tables (with RLS) that the file-backed stores above are standing in for. |
@@ -53,7 +53,7 @@ An early version used plain in-memory `Map`s. Next.js can compile different rout
 
 1. `/shop` → `ShopExplorer` (client component) filters/searches `PRODUCTS` (static data) client-side.
 2. `/shop/[slug]` → `AddToCartForm` writes to the Zustand cart store (persisted to `localStorage`).
-3. `/checkout` → multi-step form; on submit, `POST /api/checkout` **recomputes the subtotal/discount/shipping/total server-side** (never trusts client totals), validates the payload, and records the order via `lib/orders.ts`.
+3. `/checkout` → multi-step form; on submit, `POST /api/checkout` receives only SKUs and quantities, prices them from the catalog, reserves stock via `lib/inventory.ts`, and records the order (linked to the signed-in user, if any) via `lib/orders.ts`.
 4. The client stores the returned order in `sessionStorage` and navigates to `/checkout/confirmation`, which reads it back (not a server round-trip, since there's no session tying an anonymous cart to an account yet).
 5. `/admin/orders` reads the same file-backed order store and can update fulfillment status.
 

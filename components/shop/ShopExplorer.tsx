@@ -1,11 +1,13 @@
 "use client";
 
-import { Suspense, useMemo, useState } from "react";
-import { useSearchParams } from "next/navigation";
-import { Search } from "lucide-react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { ProductCard } from "@/components/shop/ProductCard";
 import type { Product } from "@/lib/types";
 import { CATEGORIES } from "@/lib/data/products";
+import { FilterChips } from "@/components/ui/FilterChips";
+import { SearchInput } from "@/components/ui/SearchInput";
+import { useCategoryFilter } from "@/lib/use-category-filter";
+import { searchable } from "@/lib/utils";
 
 type SortKey = "featured" | "price-asc" | "price-desc" | "rating";
 
@@ -17,9 +19,20 @@ const SORT_LABELS: Record<SortKey, string> = {
 };
 
 function ExplorerInner({ products }: { products: Product[] }) {
-  const searchParams = useSearchParams();
-  const initialCategory = searchParams.get("category") ?? "All";
-  const [category, setCategory] = useState<string>(initialCategory);
+  const { category, setCategory, searchParams } = useCategoryFilter(CATEGORIES);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const wantsSearch = searchParams.get("focus") === "search";
+
+  useEffect(() => {
+    if (!wantsSearch) return;
+    searchRef.current?.focus();
+    // Drop the flag so the search icon works again next time.
+    const params = new URLSearchParams(window.location.search);
+    params.delete("focus");
+    const query = params.toString();
+    window.history.replaceState(null, "", query ? `?${query}` : window.location.pathname);
+  }, [wantsSearch]);
+
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortKey>("featured");
 
@@ -28,13 +41,10 @@ function ExplorerInner({ products }: { products: Product[] }) {
     if (category !== "All") {
       list = list.filter((p) => p.category === category);
     }
-    if (query.trim()) {
-      const q = query.trim().toLowerCase();
-      list = list.filter(
-        (p) =>
-          p.name.toLowerCase().includes(q) ||
-          p.tagline.toLowerCase().includes(q) ||
-          p.tastingNotes.some((n) => n.toLowerCase().includes(q))
+    const q = searchable(query.trim());
+    if (q) {
+      list = list.filter((p) =>
+        [p.name, p.tagline, ...p.tastingNotes].some((text) => searchable(text).includes(q))
       );
     }
     const sorted = [...list];
@@ -49,7 +59,7 @@ function ExplorerInner({ products }: { products: Product[] }) {
         sorted.sort((a, b) => b.rating - a.rating);
         break;
       default:
-        sorted.sort((a, b) => Number(b.featured) - Number(a.featured));
+        sorted.sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
     }
     return sorted;
   }, [products, category, query, sort]);
@@ -57,39 +67,16 @@ function ExplorerInner({ products }: { products: Product[] }) {
   return (
     <div>
       <div className="flex flex-col gap-6 border-b border-border pb-8 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-wrap gap-2">
-          {["All", ...CATEGORIES].map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setCategory(cat)}
-              className={`px-4 py-2 text-sm font-medium transition-colors ${
-                category === cat
-                  ? "bg-primary text-primary-foreground"
-                  : "border border-border text-foreground-muted hover:text-foreground"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
+        <FilterChips options={["All", ...CATEGORIES]} value={category} onChange={setCategory} />
 
-        <div className="flex gap-3">
-          <div className="relative">
-            <Search
-              size={16}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-foreground-muted"
-            />
-            <input
-              id="shop-search"
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search coffee, notes…"
-              aria-label="Search products"
-              className="w-56 border border-border bg-background py-2 pl-9 pr-3 text-sm outline-none focus-visible:border-primary"
-            />
-          </div>
+        <div className="flex flex-wrap gap-3">
+          <SearchInput
+            ref={searchRef}
+            label="Search products"
+            placeholder="Search coffee, notes…"
+            value={query}
+            onChange={setQuery}
+          />
           <label className="sr-only" htmlFor="shop-sort">
             Sort products
           </label>
@@ -97,7 +84,7 @@ function ExplorerInner({ products }: { products: Product[] }) {
             id="shop-sort"
             value={sort}
             onChange={(e) => setSort(e.target.value as SortKey)}
-            className="border border-border bg-background px-3 py-2 text-sm outline-none focus-visible:border-primary"
+            className="border border-control bg-background px-3 py-2 text-sm focus-visible:border-primary"
           >
             {Object.entries(SORT_LABELS).map(([key, label]) => (
               <option key={key} value={key}>

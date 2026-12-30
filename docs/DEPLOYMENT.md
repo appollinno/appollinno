@@ -24,8 +24,8 @@ or scale past one serverless instance** — see "Known limitation" below.
 
 | Variable | Required | Purpose |
 |---|---|---|
-| `ADMIN_SEED_PASSWORD` | Recommended | Password for the seeded `admin@appollo.coffee` account (`lib/auth/store.ts`). Defaults to `AppolloAdmin!2026` if unset — **do not leave the default in any deployment someone else can reach.** |
-| `NODE_ENV` | Set by the platform | Controls the `Secure` flag on the session cookie (`app/api/auth/*/route.ts`) — must be `production` for HTTPS deployments. |
+| `ADMIN_SEED_PASSWORD` | For admin access | Password for `admin@appollo.coffee`. There is no default in production: without it, admin sign-in is disabled. To change the password, change the variable and restart; existing admin sessions are signed out. |
+| `NODE_ENV` | Set by the platform | Controls the `Secure` flag on the session cookie (`lib/auth/session.ts`) — must be `production` for HTTPS deployments. |
 
 No other variables exist yet because no real external service (database,
 payment provider, email) is connected. The sections below list what each

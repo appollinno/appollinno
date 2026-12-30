@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentAdmin } from "@/lib/auth/session";
 import { updateOrderStatus, type Order } from "@/lib/orders";
+import { readJsonObject } from "@/lib/validation";
 
 export async function PATCH(
   request: Request,
@@ -10,13 +11,13 @@ export async function PATCH(
   if (!admin) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const { id } = await params;
-  const body: { status?: Order["fulfillmentStatus"] } = await request.json();
+  const status = (await readJsonObject(request))?.status as Order["fulfillmentStatus"];
   const allowed: Order["fulfillmentStatus"][] = ["pending", "fulfilled", "shipped", "delivered"];
-  if (!body.status || !allowed.includes(body.status)) {
+  if (!allowed.includes(status)) {
     return NextResponse.json({ error: "Invalid status" }, { status: 400 });
   }
 
-  const order = updateOrderStatus(id, body.status);
+  const order = updateOrderStatus(id, status);
   if (!order) return NextResponse.json({ error: "Order not found" }, { status: 404 });
   return NextResponse.json({ order });
 }

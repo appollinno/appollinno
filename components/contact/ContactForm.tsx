@@ -1,10 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { Field } from "@/components/ui/Field";
 
 export function ContactForm() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [error, setError] = useState("");
+
+  // Next.js keeps this page's state while hidden; don't greet a returning
+  // visitor with an old thank-you.
+  useLayoutEffect(() => () => setStatus((s) => (s === "success" ? "idle" : s)), []);
+
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
 
   async function handleSubmit(e: React.FormEvent) {
@@ -16,11 +23,16 @@ export function ContactForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-      if (!res.ok) throw new Error("Request failed");
+      if (!res.ok) {
+        setStatus("error");
+        setError((await res.json()).error);
+        return;
+      }
       setStatus("success");
       setForm({ name: "", email: "", subject: "", message: "" });
     } catch {
       setStatus("error");
+      setError("Something went wrong. Please try again.");
     }
   }
 
@@ -36,46 +48,37 @@ export function ContactForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
-        <label className="block text-sm">
-          <span className="text-foreground-muted">Name</span>
-          <input
-            required
-            value={form.name}
-            onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-            className="mt-1 w-full border border-border px-3 py-2 outline-none focus-visible:border-primary"
-          />
-        </label>
-        <label className="block text-sm">
-          <span className="text-foreground-muted">Email</span>
-          <input
-            type="email"
-            required
-            value={form.email}
-            onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
-            className="mt-1 w-full border border-border px-3 py-2 outline-none focus-visible:border-primary"
-          />
-        </label>
-      </div>
-      <label className="block text-sm">
-        <span className="text-foreground-muted">Subject</span>
-        <input
-          value={form.subject}
-          onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))}
-          className="mt-1 w-full border border-border px-3 py-2 outline-none focus-visible:border-primary"
-        />
-      </label>
-      <label className="block text-sm">
-        <span className="text-foreground-muted">Message</span>
-        <textarea
+        <Field
+          label="Name"
           required
-          rows={5}
-          value={form.message}
-          onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
-          className="mt-1 w-full border border-border px-3 py-2 outline-none focus-visible:border-primary"
+          value={form.name}
+          onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
         />
-      </label>
+        <Field
+          label="Email"
+          type="email"
+          required
+          value={form.email}
+          onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+        />
+      </div>
+      <Field
+        label="Subject"
+        value={form.subject}
+        onChange={(e) => setForm((f) => ({ ...f, subject: e.target.value }))}
+      />
+      <Field
+        label="Message"
+        as="textarea"
+        required
+        rows={5}
+        value={form.message}
+        onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))}
+      />
       {status === "error" && (
-        <p className="text-sm text-red-600">Something went wrong — please try again.</p>
+        <p role="alert" className="text-sm text-danger">
+          {error}
+        </p>
       )}
       <Button type="submit" disabled={status === "loading"}>
         {status === "loading" ? "Sending…" : "Send Message"}

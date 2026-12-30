@@ -1,12 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Check, Lock } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { useCartStore, cartSubtotal, cartDiscount, COUPONS } from "@/lib/store/cart";
+import { useCartStore, cartSubtotal, cartDiscount, COUPONS, type CartLine } from "@/lib/store/cart";
 import { formatPrice } from "@/lib/utils";
+import { Container } from "@/components/ui/Container";
+import { Card } from "@/components/ui/Card";
+import { Field } from "@/components/ui/Field";
+import { CartLineQuantity } from "@/components/cart/CartLineQuantity";
+import { useStockStore } from "@/lib/store/stock";
 
 type Step = "shipping" | "payment" | "review";
 
@@ -15,7 +19,6 @@ const SHIPPING_FLAT_CENTS = 600;
 const FREE_SHIPPING_THRESHOLD_CENTS = 5000;
 
 export default function CheckoutPage() {
-  const router = useRouter();
   const lines = useCartStore((s) => s.lines);
   const couponCode = useCartStore((s) => s.couponCode);
   const applyCoupon = useCartStore((s) => s.applyCoupon);
@@ -27,7 +30,9 @@ export default function CheckoutPage() {
   const [couponError, setCouponError] = useState("");
   const [paymentMethod, setPaymentMethod] = useState<"card" | "paypal">("card");
   const [submitting, setSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState("");
+  const [placed, setPlaced] = useState(false);
+  // Tied to the cart it was reported for, so editing the cart clears it.
+  const [submitError, setSubmitError] = useState<{ message: string; lines: CartLine[] } | null>(null);
   const [shipping, setShipping] = useState({
     fullName: "",
     email: "",
@@ -43,22 +48,35 @@ export default function CheckoutPage() {
   const shippingCents =
     subtotal - discount >= FREE_SHIPPING_THRESHOLD_CENTS ? 0 : SHIPPING_FLAT_CENTS;
   const total = subtotal - discount + shippingCents;
+  const exceedsStock = useStockStore((s) => lines.some((l) => l.quantity > (s.bySku[l.sku] ?? Infinity)));
+  const refreshStock = useStockStore((s) => s.refresh);
+
+  if (placed) {
+    return (
+      <Container size="xl" className="py-page text-center">
+        <p role="status" className="text-foreground-muted">
+          Order placed. Opening your confirmation…
+        </p>
+      </Container>
+    );
+  }
 
   if (lines.length === 0) {
     return (
-      <div className="mx-auto max-w-xl px-5 py-28 text-center md:px-8">
-        <h1 className="font-display text-3xl">Your cart is empty</h1>
+      <Container size="xl" className="py-page text-center">
+        <h1 className="type-section">Your cart is empty</h1>
         <p className="mt-3 text-foreground-muted">
           Add some coffee before heading to checkout.
         </p>
         <Button href="/shop" className="mt-8">
           Shop Coffee
         </Button>
-      </div>
+      </Container>
     );
   }
 
-  function handleCoupon() {
+  function handleCoupon(e: React.FormEvent) {
+    e.preventDefault();
     const code = couponInput.trim().toUpperCase();
     if (!code) return;
     if (!COUPONS[code]) {
@@ -71,23 +89,27 @@ export default function CheckoutPage() {
 
   function handleShippingSubmit(e: React.FormEvent) {
     e.preventDefault();
+    setShipping((s) => ({
+      fullName: s.fullName.trim(),
+      email: s.email.trim(),
+      line1: s.line1.trim(),
+      city: s.city.trim(),
+      region: s.region.trim(),
+      postalCode: s.postalCode.trim(),
+      country: s.country.trim(),
+    }));
     setStep("payment");
   }
 
   async function handlePlaceOrder() {
     setSubmitting(true);
-    setSubmitError("");
+    setSubmitError(null);
     try {
       const res = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          lines: lines.map((l) => ({
-            name: l.name,
-            variantLabel: l.variantLabel,
-            priceCents: l.priceCents,
-            quantity: l.quantity,
-          })),
+          lines: lines.map((l) => ({ sku: l.sku, quantity: l.quantity })),
           couponCode,
           paymentMethod,
           shippingAddress: shipping,
@@ -97,18 +119,26 @@ export default function CheckoutPage() {
       if (!res.ok) throw new Error(data.error ?? "Checkout failed");
 
       sessionStorage.setItem("appollo-last-order", JSON.stringify(data.order));
+      setPlaced(true);
       clearCart();
-      router.push(`/checkout/confirmation?order=${data.order.id}`);
+      // A full page load, so the next checkout starts fresh and order history
+      // isn't served from the client cache. Replaces this entry so Back doesn't
+      // return to a finished checkout.
+      window.location.replace(`/checkout/confirmation?order=${data.order.id}`);
     } catch (err) {
-      setSubmitError(err instanceof Error ? err.message : "Something went wrong");
+      setSubmitError({
+        message: err instanceof Error ? err.message : "Something went wrong",
+        lines,
+      });
+      void refreshStock();
     } finally {
       setSubmitting(false);
     }
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-5 py-28 md:px-8">
-      <h1 className="font-display text-3xl md:text-4xl">Checkout</h1>
+    <Container size="5xl" className="py-page">
+      <h1 className="type-section">Checkout</h1>
 
       <ol className="mt-6 flex gap-6 text-sm">
         {STEPS.map((s, i) => (
@@ -134,8 +164,8 @@ export default function CheckoutPage() {
         ))}
       </ol>
 
-      <div className="mt-10 grid gap-12 md:grid-cols-[1.4fr_1fr]">
-        <div>
+      <div className="mt-10 grid gap-12 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div className="min-w-0">
           {step === "shipping" && (
             <form onSubmit={handleShippingSubmit} className="space-y-4">
               <h2 className="font-display text-xl">Shipping Information</h2>
@@ -143,46 +173,52 @@ export default function CheckoutPage() {
                 <Field
                   label="Full name"
                   value={shipping.fullName}
-                  onChange={(v) => setShipping((s) => ({ ...s, fullName: v }))}
+                  maxLength={100}
+                  onChange={(e) => setShipping((s) => ({ ...s, fullName: e.target.value }))}
                   required
                 />
                 <Field
                   label="Email"
                   type="email"
                   value={shipping.email}
-                  onChange={(v) => setShipping((s) => ({ ...s, email: v }))}
+                  onChange={(e) => setShipping((s) => ({ ...s, email: e.target.value }))}
                   required
                 />
               </div>
               <Field
                 label="Address"
                 value={shipping.line1}
-                onChange={(v) => setShipping((s) => ({ ...s, line1: v }))}
+                maxLength={200}
+                onChange={(e) => setShipping((s) => ({ ...s, line1: e.target.value }))}
                 required
               />
               <div className="grid gap-4 sm:grid-cols-3">
                 <Field
                   label="City"
                   value={shipping.city}
-                  onChange={(v) => setShipping((s) => ({ ...s, city: v }))}
+                  maxLength={100}
+                  onChange={(e) => setShipping((s) => ({ ...s, city: e.target.value }))}
                   required
                 />
                 <Field
                   label="State / Region"
                   value={shipping.region}
-                  onChange={(v) => setShipping((s) => ({ ...s, region: v }))}
+                  maxLength={100}
+                  onChange={(e) => setShipping((s) => ({ ...s, region: e.target.value }))}
                 />
                 <Field
                   label="Postal code"
                   value={shipping.postalCode}
-                  onChange={(v) => setShipping((s) => ({ ...s, postalCode: v }))}
+                  maxLength={20}
+                  onChange={(e) => setShipping((s) => ({ ...s, postalCode: e.target.value }))}
                   required
                 />
               </div>
               <Field
                 label="Country"
                 value={shipping.country}
-                onChange={(v) => setShipping((s) => ({ ...s, country: v }))}
+                maxLength={60}
+                onChange={(e) => setShipping((s) => ({ ...s, country: e.target.value }))}
                 required
               />
               <Button type="submit" className="mt-4">
@@ -219,8 +255,8 @@ export default function CheckoutPage() {
               </div>
               {paymentMethod === "card" && (
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <Field label="Card number" value="4242 4242 4242 4242" onChange={() => {}} disabled />
-                  <Field label="Expiry" value="12/30" onChange={() => {}} disabled />
+                  <Field label="Card number" value="4242 4242 4242 4242" disabled />
+                  <Field label="Expiry" value="12/30" disabled />
                 </div>
               )}
               <div className="flex gap-3">
@@ -235,24 +271,28 @@ export default function CheckoutPage() {
           {step === "review" && (
             <div className="space-y-6">
               <h2 className="font-display text-xl">Review &amp; Place Order</h2>
-              <div className="border border-border p-4 text-sm">
+              <Card padding="sm" className="text-sm">
                 <p className="font-semibold">{shipping.fullName}</p>
                 <p className="text-foreground-muted">
                   {shipping.line1}, {shipping.city}, {shipping.region} {shipping.postalCode},{" "}
                   {shipping.country}
                 </p>
                 <p className="text-foreground-muted">{shipping.email}</p>
-              </div>
-              <div className="border border-border p-4 text-sm">
+              </Card>
+              <Card padding="sm" className="text-sm">
                 Paying with{" "}
                 <span className="font-semibold capitalize">{paymentMethod}</span>
-              </div>
-              {submitError && <p className="text-sm text-red-600">{submitError}</p>}
+              </Card>
+              {submitError?.lines === lines && (
+                <p role="alert" className="text-sm text-danger">
+                  {submitError.message}
+                </p>
+              )}
               <div className="flex gap-3">
                 <Button variant="secondary" onClick={() => setStep("payment")}>
                   Back
                 </Button>
-                <Button onClick={handlePlaceOrder} disabled={submitting}>
+                <Button onClick={handlePlaceOrder} disabled={submitting || exceedsStock}>
                   {submitting ? "Placing Order…" : `Place Order · ${formatPrice(total)}`}
                 </Button>
               </div>
@@ -260,31 +300,35 @@ export default function CheckoutPage() {
           )}
         </div>
 
-        <aside className="border border-border p-6">
+        <Card as="aside" className="min-w-0">
           <h2 className="font-display text-lg">Order Summary</h2>
           <ul className="mt-4 space-y-3 text-sm">
             {lines.map((l) => (
-              <li key={l.variantId} className="flex justify-between">
-                <span className="text-foreground-muted">
-                  {l.name} ({l.variantLabel}) × {l.quantity}
-                </span>
+              <li key={l.sku} className="flex items-start justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="mb-2 text-foreground-muted">
+                    {l.name} ({l.variantLabel})
+                  </p>
+                  <CartLineQuantity line={l} />
+                </div>
                 <span>{formatPrice(l.priceCents * l.quantity)}</span>
               </li>
             ))}
           </ul>
 
-          <div className="mt-4 flex gap-2">
+          <form onSubmit={handleCoupon} className="mt-4 flex gap-2">
             <input
               value={couponInput}
               onChange={(e) => setCouponInput(e.target.value)}
               placeholder="Coupon code"
-              className="flex-1 border border-border px-3 py-2 text-sm outline-none focus-visible:border-primary"
+              aria-label="Coupon code"
+              className="min-w-0 flex-1 border border-control bg-transparent px-3 py-2 text-sm focus-visible:border-primary"
             />
-            <Button type="button" variant="secondary" onClick={handleCoupon}>
+            <Button type="submit" variant="secondary">
               Apply
             </Button>
-          </div>
-          {couponError && <p className="mt-1 text-xs text-red-600">{couponError}</p>}
+          </form>
+          {couponError && <p role="alert" className="mt-1 text-xs text-danger">{couponError}</p>}
           {couponCode && (
             <p className="mt-1 flex items-center justify-between text-xs text-accent">
               {couponCode} applied
@@ -318,38 +362,8 @@ export default function CheckoutPage() {
           <Link href="/shop" className="mt-6 block text-center text-xs text-foreground-muted underline">
             Continue shopping
           </Link>
-        </aside>
+        </Card>
       </div>
-    </div>
-  );
-}
-
-function Field({
-  label,
-  value,
-  onChange,
-  type = "text",
-  required,
-  disabled,
-}: {
-  label: string;
-  value: string;
-  onChange: (v: string) => void;
-  type?: string;
-  required?: boolean;
-  disabled?: boolean;
-}) {
-  return (
-    <label className="block text-sm">
-      <span className="text-foreground-muted">{label}</span>
-      <input
-        type={type}
-        value={value}
-        required={required}
-        disabled={disabled}
-        onChange={(e) => onChange(e.target.value)}
-        className="mt-1 w-full border border-border px-3 py-2 outline-none focus-visible:border-primary disabled:bg-surface disabled:text-foreground-muted"
-      />
-    </label>
+    </Container>
   );
 }

@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { DURATION, EASE_OUT } from "@/lib/motion";
 
 interface ProductGalleryProps {
   images: { url: string; alt: string }[];
@@ -15,14 +16,14 @@ export function ProductGallery({ images }: ProductGalleryProps) {
 
   return (
     <div>
-      <div className="relative aspect-square overflow-hidden bg-surface">
+      <div className="relative aspect-square overflow-hidden bg-surface ring-1 ring-border">
         <AnimatePresence mode="wait">
           <motion.div
             key={active}
             initial={{ opacity: prefersReducedMotion ? 1 : 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
+            transition={{ duration: prefersReducedMotion ? 0 : DURATION.fast, ease: EASE_OUT }}
             className="absolute inset-0"
           >
             <Image
@@ -48,7 +49,7 @@ export function ProductGallery({ images }: ProductGalleryProps) {
               aria-label={`Show image ${i + 1}`}
               aria-current={active === i}
               className={cn(
-                "relative aspect-square overflow-hidden bg-surface outline-none ring-offset-2",
+                "relative aspect-square overflow-hidden bg-surface ring-offset-2",
                 active === i ? "ring-2 ring-primary" : "opacity-70 hover:opacity-100"
               )}
             >

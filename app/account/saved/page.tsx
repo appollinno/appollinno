@@ -6,6 +6,7 @@ import { AccountNav } from "@/components/account/AccountNav";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { useSavedStore } from "@/lib/store/saved";
 import { PRODUCTS } from "@/lib/data/products";
+import { Container } from "@/components/ui/Container";
 
 export default function SavedProductsPage() {
   const [user, setUser] = useState<{ name: string } | null>(null);
@@ -33,8 +34,8 @@ export default function SavedProductsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-5 py-28 md:px-8">
-      <h1 className="font-display text-3xl">My Account</h1>
+    <Container size="5xl" className="py-page">
+      <h1 className="type-section">My Account</h1>
       <div className="mt-10 flex flex-col gap-10 md:flex-row">
         {user && <AccountNav userName={user.name} />}
         <div className="flex-1">
@@ -57,6 +58,6 @@ export default function SavedProductsPage() {
           )}
         </div>
       </div>
-    </div>
+    </Container>
   );
 }

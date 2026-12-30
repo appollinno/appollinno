@@ -3,9 +3,10 @@ import { redirect } from "next/navigation";
 import { getCurrentAdmin } from "@/lib/auth/session";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { listOrders } from "@/lib/orders";
-import { PRODUCTS } from "@/lib/data/products";
+import { listInventory } from "@/lib/inventory";
 import { listUsers } from "@/lib/auth/store";
 import { formatPrice } from "@/lib/utils";
+import { Card } from "@/components/ui/Card";
 
 async function OverviewContent() {
   const admin = await getCurrentAdmin();
@@ -26,11 +27,7 @@ async function OverviewContent() {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 5);
 
-  const lowStock = PRODUCTS.flatMap((p) =>
-    p.variants
-      .filter((v) => v.stock > 0 && v.stock <= 15)
-      .map((v) => ({ product: p.name, variant: v.label, stock: v.stock }))
-  );
+  const lowStock = listInventory().filter((row) => row.stock <= row.reorderThreshold);
 
   return (
     <AdminShell>
@@ -48,7 +45,7 @@ async function OverviewContent() {
       </div>
 
       <div className="mt-10 grid gap-8 lg:grid-cols-2">
-        <div className="border border-border p-6">
+        <Card>
           <h2 className="font-display text-lg">Top Products (by units sold)</h2>
           {topProducts.length === 0 ? (
             <p className="mt-4 text-sm text-foreground-muted">
@@ -75,9 +72,9 @@ async function OverviewContent() {
               })}
             </ul>
           )}
-        </div>
+        </Card>
 
-        <div className="border border-border p-6">
+        <Card>
           <h2 className="font-display text-lg">Low Stock Alerts</h2>
           {lowStock.length === 0 ? (
             <p className="mt-4 text-sm text-foreground-muted">
@@ -85,17 +82,18 @@ async function OverviewContent() {
             </p>
           ) : (
             <ul className="mt-4 space-y-2 text-sm">
-              {lowStock.map((item, i) => (
-                <li key={i} className="flex justify-between border-b border-border pb-2">
+              {lowStock.map((item) => (
+                <li key={item.sku} className="flex justify-between border-b border-border pb-2">
                   <span>
-                    {item.product} <span className="text-foreground-muted">({item.variant})</span>
+                    {item.productName}{" "}
+                    <span className="text-foreground-muted">({item.label})</span>
                   </span>
                   <span className="text-accent">{item.stock} left</span>
                 </li>
               ))}
             </ul>
           )}
-        </div>
+        </Card>
       </div>
     </AdminShell>
   );
@@ -103,10 +101,10 @@ async function OverviewContent() {
 
 function StatCard({ label, value }: { label: string; value: string }) {
   return (
-    <div className="border border-border p-5">
+    <Card padding="md">
       <p className="text-xs uppercase tracking-wide text-foreground-muted">{label}</p>
       <p className="mt-2 font-display text-2xl">{value}</p>
-    </div>
+    </Card>
   );
 }
 

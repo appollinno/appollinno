@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
+import { useSavedStore } from "@/lib/store/saved";
 
 const LINKS = [
   { href: "/account", label: "Profile" },
@@ -15,6 +16,8 @@ export function AccountNav({ userName }: { userName: string }) {
 
   async function handleLogout() {
     await fetch("/api/auth/logout", { method: "POST" });
+    // Stored per browser, so clear it for whoever signs in next.
+    useSavedStore.setState({ productIds: [] });
     // Hard navigation — see AuthForm.tsx for why.
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
     window.location.href = "/";

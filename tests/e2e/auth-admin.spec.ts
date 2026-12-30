@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { registerCustomer, signInAsAdmin } from "./helpers";
 
 test.describe("Customer auth", () => {
   test("can register, land on account page, and sign out", async ({ page }) => {
@@ -24,14 +25,16 @@ test.describe("Customer auth", () => {
 });
 
 test.describe("Admin dashboard", () => {
-  test("rejects a non-admin and allows the seeded admin account", async ({ page }) => {
-    await page.goto("/admin/login");
-    await page.getByLabel("Email").fill("admin@appollo.coffee");
-    await page.getByLabel("Password").fill("AppolloAdmin!2026");
-    await page.getByRole("button", { name: "Sign In" }).click();
-
-    await expect(page).toHaveURL(/\/admin$/);
+  test("lets the admin in", async ({ page }) => {
+    await signInAsAdmin(page);
     await expect(page.getByRole("heading", { name: "Sales Overview" })).toBeVisible();
+  });
+
+  test("keeps a signed-in customer out", async ({ page }) => {
+    await registerCustomer(page);
+    await page.goto("/admin/orders");
+    await expect(page).toHaveURL(/\/admin\/login$/);
+    expect((await page.request.get("/api/admin/orders")).status()).toBe(403);
   });
 
   test("admin route redirects to admin login when signed out", async ({ page }) => {

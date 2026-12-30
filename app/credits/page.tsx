@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { allCreditedImages } from "@/lib/data/images";
+import { Container } from "@/components/ui/Container";
 
 export const metadata: Metadata = {
   title: "Image Credits",
@@ -10,8 +11,8 @@ export default function CreditsPage() {
   const images = allCreditedImages();
 
   return (
-    <div className="mx-auto max-w-4xl px-5 py-28 md:px-8">
-      <h1 className="font-display text-3xl tracking-tight-display md:text-4xl">
+    <Container size="4xl" className="py-page">
+      <h1 className="type-page">
         Image Credits
       </h1>
       <p className="mt-4 text-foreground-muted">
@@ -48,6 +49,6 @@ export default function CreditsPage() {
           </li>
         ))}
       </ul>
-    </div>
+    </Container>
   );
 }

@@ -5,6 +5,7 @@ import { getCurrentAdmin } from "@/lib/auth/session";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { JOURNAL_ARTICLES } from "@/lib/data/journal";
 import { COUPONS } from "@/lib/store/cart";
+import { Card } from "@/components/ui/Card";
 
 async function ContentContent() {
   const admin = await getCurrentAdmin();
@@ -20,7 +21,7 @@ async function ContentContent() {
       </p>
 
       <div className="mt-8 grid gap-8 lg:grid-cols-2">
-        <div className="border border-border p-6">
+        <Card>
           <h2 className="font-display text-lg">Coffee Journal Articles</h2>
           <ul className="mt-4 space-y-3 text-sm">
             {JOURNAL_ARTICLES.map((a) => (
@@ -35,9 +36,9 @@ async function ContentContent() {
               </li>
             ))}
           </ul>
-        </div>
+        </Card>
 
-        <div className="border border-border p-6">
+        <Card>
           <h2 className="font-display text-lg">Active Coupons</h2>
           <ul className="mt-4 space-y-3 text-sm">
             {Object.entries(COUPONS).map(([code, rate]) => (
@@ -47,7 +48,7 @@ async function ContentContent() {
               </li>
             ))}
           </ul>
-        </div>
+        </Card>
       </div>
     </AdminShell>
   );
